@@ -36,15 +36,22 @@ python3 -m http.server 8000
 
 | File | What it is |
 | --- | --- |
-| `index.html` | Landing page: method, features, audit, interaction system, upload demo |
+| `index.html` | Landing page: method, features, audit, interaction system, forensic and stacked-profile sections, upload demo |
 | `styles.css` | Page styling |
-| `script.js` | Upload queue listing and demo analyze state (no analysis) |
+| `script.js` | Upload queue listing, demo state (no analysis), and the stacked profile rendered from `PROFILE_LAYERS` |
+| `bridge/profile.py` | Complementary Python bridge: the same seven-layer stack, observations, and profile-formation rules (stdlib only, no analysis, no diagnosis) |
+| `bridge/__init__.py` | Package marker (imports nothing, so `python3 -m bridge.profile` runs cleanly) |
+| `bridge/test_profile.py` | Tests for the bridge (24 tests, stdlib unittest) |
 | `docs/conflict-spectrum.md` | The full spectrum of conflict behavior — research constructs, descriptive categories, and the six-question profile |
 | `docs/observing-vs-inferring.md` | Observing communication vs. inferring psychology — what writing can and cannot support, sample-size framework, and research accuracy |
 | `docs/behavioral-attribution.md` | Behavioral attribution through language and digital expression — stylometry, thinking style, emotional signatures, attachments, and cross-domain authorship attribution |
 | `docs/post-translation-authorship.md` | How intelligence agencies detect authorship post-translation — cognitive stylometry, translationese, LLM fingerprints, scrubbing methods, and the limits of anonymization (author's own research note; some claims may be wrong) |
 | `docs/forensic-behavioral-analysis.md` | Forensic behavioral analysis layer (proposed, not implemented) — discourse patterns, pragmatic fingerprinting, provenance, cross-platform consistency, collaborative authorship, temporal drift, calibration, and confounds |
 | `docs/ai-detection-vs-ai-stylometry.md` | AI-generated text detection vs. AI linguistic fingerprint analysis — Pangram baseline, feature families, three-layer research design (the source called it two-layer; it lists three), and both research questions (model identity and model contribution) |
+| `docs/emotional-forensics.md` | Emotional and Affective Linguistic Forensics (EALF) — observable emotional expression, change from baseline, distinct emotional states, and why it is not diagnosis |
+| `docs/stacked-profile.md` | Stacking the layers into a profile — how the seven layers combine, with profile-formation rules and where they must not collapse |
+| `docs/neuropsych-patterns.md` | Neuropsychological and Personality-Associated Linguistic Variation — pattern-matching across NPD, BPD, autism, and ADHD as population-associated patterns, with differential interpretation, never a diagnosis |
+| `docs/reading-list.md` | Reading list across three levels (clinical, linguistic/communication, stigma and diagnostic bias) — 10 papers plus a companion paper on clinician attitudes to BPD, with an evidence-maturity table and a prohibition on assigning labels from writing alone |
 | `LICENSE` | MIT |
 
 ## The profiling tool this is working toward
@@ -60,6 +67,21 @@ See [docs/forensic-behavioral-analysis.md](docs/forensic-behavioral-analysis.md)
 ## AI detection vs. AI stylometry
 
 See [docs/ai-detection-vs-ai-stylometry.md](docs/ai-detection-vs-ai-stylometry.md) — separate detection (Pangram baseline) from linguistic fingerprint analysis, with a three-layer design (the source called it two-layer; it lists three: human authorship, machine contribution, joint provenance) and both research questions: which model produced a passage, and what AI contributed regardless of model.
+
+## Emotional forensics and the stacked profile
+
+See [docs/emotional-forensics.md](docs/emotional-forensics.md) (EALF — a separate layer: observable emotional expression and change from baseline, not diagnosis) and [docs/stacked-profile.md](docs/stacked-profile.md) (how all seven layers stack into a profile, with profile-formation rules: convergence across independent layers, baseline / threat / recovery, competing hypotheses, and no diagnosis or verdict). For pattern-matching across NPD, BPD, autism, and ADHD, see [docs/neuropsych-patterns.md](docs/neuropsych-patterns.md) — population-associated patterns with differential interpretation, co-occurrence and dimensional traits acknowledged, and the system allowed to return "consistent with several explanations", "insufficient evidence", "context-dependent", or "conflicting indicators" instead of forcing a label. The literature behind it is in [docs/reading-list.md](docs/reading-list.md) — 10 papers plus Baker & Beazley (2022) on clinician attitudes to BPD, organized by linguistic structure, emotional expression, social-pragmatic communication, and observer bias, with identifying any diagnosis from writing alone rated "insufficient" and assigning labels from writing alone explicitly prohibited.
+
+## The Python bridge (complementary, second language)
+
+The stacked profile is implemented twice, on purpose: once in JavaScript (`script.js`, `PROFILE_LAYERS`, rendered into the `#profile` section of the landing page) and once in Python (`bridge/profile.py`). Same seven layers, verbatim, in both; the Python side enforces the rules, the JavaScript side renders the list. Same guard in both — a single layer never establishes a dimension, conflicting layers force uncertainty, and the profile has no diagnosis and no verdict.
+
+```sh
+python3 -m bridge.profile demo    # illustrative stacked profile (JSON)
+python3 -m bridge.profile layers  # the seven layers
+python3 -m bridge.profile --help  # all options (demo is the default)
+python3 -m unittest discover -s bridge -v   # 24 tests
+```
 
 ## Conflict behavior
 
@@ -89,7 +111,7 @@ similar outwardly while having different mechanisms.
 
 ## Known limitations
 
-- No automated tests, linting, or CI.
+- No automated tests, linting, or CI for the site itself; the Python bridge has 24 unit tests (`bridge/test_profile.py`).
 - No real stylometry, PDF parsing, or upload endpoint.
 - There is no booking system; the header button is labelled "Try the
   demo" and scrolls to the upload / intake section.

@@ -29,6 +29,7 @@
           <a href="#audit">Audit</a>
           <a href="#conflict">Conflict spectrum</a>
           <a href="#forensic">Forensic</a>
+          <a href="#profile">Profile</a>
           <a href="#upload">Upload</a>
         </nav>
         <button class="btn btn-ghost" data-scroll-target="upload">Try the demo</button>
@@ -345,6 +346,55 @@
           <div class="cta-row section-cta">
             <a class="btn btn-secondary" href="https://github.com/1243353366/cognitive-stylometry-lab/blob/main/docs/forensic-behavioral-analysis.md">Forensic behavioral layer</a>
             <a class="btn btn-secondary" href="https://github.com/1243353366/cognitive-stylometry-lab/blob/main/docs/ai-detection-vs-ai-stylometry.md">AI detection vs. AI stylometry</a>
+          </div>
+        </div>
+      </section>
+
+      <section id="profile" class="section">
+        <div class="container">
+          <div class="section-head">
+            <span class="eyebrow">Stacked profile</span>
+            <h2>Stacked, not collapsed.</h2>
+            <p>
+              The seven layers below are rendered by the page itself from
+              the same list the Python bridge uses — one stack, two
+              languages. A profile forms only when independent layers
+              converge. Emotion stays in its own layer and is never folded
+              into identity; when layers conflict, the profile stays
+              uncertain. No diagnosis, no verdict.
+            </p>
+          </div>
+
+          <div class="method-grid">
+            <article class="method-card">
+              <h3>Emotional forensics, separate</h3>
+              <p>Writing can show observable traces of emotional activation — and change from a person's own baseline is the most valuable signal. It cannot establish actual emotional state, trauma history, or a psychological condition from text alone.</p>
+            </article>
+            <article class="method-card">
+              <h3>The Python bridge</h3>
+              <p>The same stack, complementary, in Python under <code>bridge/</code>: <code>python3 -m bridge.profile demo</code> prints an illustrative stacked profile, and <code>python3 -m unittest discover -s bridge</code> runs its tests. Stdlib only; no analysis, no diagnosis.</p>
+            </article>
+            <article class="method-card">
+              <h3>Pattern-matching, not diagnosing</h3>
+              <p>NPD, BPD, autism, and ADHD overlap considerably, and none has a unique linguistic fingerprint. The comparison layer reports population-associated patterns with competing explanations — and is allowed to return consistent with several explanations, insufficient evidence, context-dependent, or conflicting indicators rather than force a label.</p>
+            </article>
+          </div>
+
+          <ul id="profileStack" class="profile-stack">
+            <li><strong>1. Conflict spectrum</strong> — Conflict behavior: initiation, engagement, motivation, regulation, responsibility, termination. Cannot establish: A fixed personality type.</li>
+            <li><strong>2. Observing vs. inferring</strong> — Inference limits: observable behavior (high confidence) vs. tendencies (low–moderate) vs. diagnosis (very low from writing alone). Cannot establish: Intentions, private emotions, attachment, diagnosis, whether someone is consciously manipulating someone.</li>
+            <li><strong>3. Behavioral attribution</strong> — Authorship resemblance, thinking style, emotional/interpersonal signatures, cross-domain attribution (83.5% in-domain vs. 34.3% cross-domain). Cannot establish: Identity from similarity alone.</li>
+            <li><strong>4. Post-translation authorship</strong> — What survives translation: conceptual framing, argument structure, information structure; what translation destroys; anonymization limits. Cannot establish: That translation makes a text unattributable.</li>
+            <li><strong>5. Forensic behavioral analysis</strong> — Proposed: discourse patterns, pragmatic fingerprinting, provenance, cross-platform consistency, collaborative authorship, temporal drift, calibration, confounds. Cannot establish: Anything, until implemented and validated — it is a proposal.</li>
+            <li><strong>6. AI detection vs. AI stylometry</strong> — Which model produced a passage (Q1) and what AI contributed regardless of model (Q2); Pangram baseline; feature extraction. Cannot establish: A single percentage as a profile.</li>
+            <li><strong>7. Emotional forensics (EALF)</strong> — Observable emotional expression and change from baseline; possible activation with alternatives and confidence. Includes the neuropsychological and personality-pattern comparison layer (NPD, BPD, autism, ADHD) as a sub-layer of EALF, not a separate layer. Cannot establish: Actual emotional state, trauma history, or psychological condition; a diagnosis of any condition.</li>
+          </ul>
+
+          <div class="cta-row section-cta">
+            <a class="btn btn-secondary" href="https://github.com/1243353366/cognitive-stylometry-lab/blob/main/docs/emotional-forensics.md">Emotional forensics (EALF)</a>
+            <a class="btn btn-secondary" href="https://github.com/1243353366/cognitive-stylometry-lab/blob/main/docs/stacked-profile.md">The stacked profile</a>
+            <a class="btn btn-secondary" href="https://github.com/1243353366/cognitive-stylometry-lab/blob/main/docs/neuropsych-patterns.md">NPD / BPD / autism / ADHD patterns</a>
+            <a class="btn btn-secondary" href="https://github.com/1243353366/cognitive-stylometry-lab/blob/main/docs/reading-list.md">Reading list</a>
           </div>
         </div>
       </section>

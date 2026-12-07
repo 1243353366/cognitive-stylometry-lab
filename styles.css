@@ -553,6 +553,27 @@ input {
   color: var(--muted);
 }
 
+.profile-stack {
+  list-style: none;
+  margin: 24px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.profile-stack li {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 14px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.profile-stack li strong {
+  color: var(--text);
+}
+
 .full-width {
   width: 100%;
   margin-top: 18px;
