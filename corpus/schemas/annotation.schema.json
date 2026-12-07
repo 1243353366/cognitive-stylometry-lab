@@ -1,0 +1,45 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "properties": {
+    "annotator_id": {
+      "description": "Who or what produced the annotation.",
+      "type": "string"
+    },
+    "category": {
+      "description": "Annotation layer. Layers are separate and joinable at analysis time.",
+      "enum": [
+        "part_of_speech",
+        "verb_semantics",
+        "agency",
+        "tense_aspect",
+        "modality",
+        "source_attribution",
+        "evidential_status",
+        "narrative_structure",
+        "stylometry",
+        "transformation"
+      ],
+      "type": "string"
+    },
+    "confidence": {
+      "enum": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "type": "string"
+    },
+    "value": {
+      "description": "Label value, e.g. verb_semantics:perception:saw.",
+      "type": "string"
+    }
+  },
+  "required": [
+    "category",
+    "value",
+    "annotator_id",
+    "confidence"
+  ],
+  "title": "Corpus annotation",
+  "type": "object"
+}

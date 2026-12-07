@@ -1,0 +1,62 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "properties": {
+    "document_id": {
+      "description": "Unique document ID.",
+      "type": "string"
+    },
+    "document_type": {
+      "enum": [
+        "baseline",
+        "first_account",
+        "retelling",
+        "transformation",
+        "other"
+      ],
+      "type": "string"
+    },
+    "event_id": {
+      "description": "Source event ID, when the document describes a documented event.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "genre": {
+      "description": "Genre, e.g. diary entry, interview answer, message.",
+      "type": "string"
+    },
+    "language": {
+      "default": "en",
+      "type": "string"
+    },
+    "participant_id": {
+      "description": "Pseudonymous participant ID. Never a real name.",
+      "type": "string"
+    },
+    "source_category": {
+      "default": "unknown",
+      "description": "Claimed source of the information. Not a truth judgment.",
+      "enum": [
+        "firsthand",
+        "hearsay",
+        "inference",
+        "mixed",
+        "unknown"
+      ],
+      "type": "string"
+    },
+    "source_path": {
+      "description": "Path to the source text file.",
+      "type": "string"
+    }
+  },
+  "required": [
+    "document_id",
+    "participant_id",
+    "document_type",
+    "source_path"
+  ],
+  "title": "Corpus document manifest entry",
+  "type": "object"
+}

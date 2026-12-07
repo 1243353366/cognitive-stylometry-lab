@@ -151,3 +151,10 @@ vite.config.ts.timestamp-*
 # Python bytecode
 __pycache__/
 *.pyc
+
+# Generated corpus outputs (regenerable with ingest.py; source texts
+# in corpus/data/sample-*.txt and corpus/data/manifest.json are kept)
+corpus/data/raw/
+corpus/data/processed/
+corpus/data/annotated/
+corpus/data/metadata/
