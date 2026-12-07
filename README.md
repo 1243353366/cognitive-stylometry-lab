@@ -53,6 +53,8 @@ python3 -m http.server 8000
 | `docs/neuropsych-patterns.md` | Neuropsychological and Personality-Associated Linguistic Variation — pattern-matching across NPD, BPD, autism, and ADHD as population-associated patterns, with differential interpretation, never a diagnosis |
 | `docs/reading-list.md` | Reading list across three levels (clinical, linguistic/communication, stigma and diagnostic bias) — 10 papers plus a companion paper on clinician attitudes to BPD, with an evidence-maturity table and a prohibition on assigning labels from writing alone |
 | `docs/harm-communication.md` | Harm communication — allegations, threats, and suicidal communication as three separate pathways (verbs: agency, action, intentionality, temporality, modality, negation, causality, responsibility), with a support-first response and no universal risk score |
+| `docs/evidence-and-silence.md` | Evidence and silence — distinguishing personal experience from assumptions, hearsay, and inference; what silence does and does not establish; and why odd specificity is not proof (rumors gain vivid false details as they are retold) |
+| `docs/allegation-specificity.md` | Allegation structure and evidentiary specificity analysis — eight dimensions (granularity, contextual embedding, interaction detail, unusual details, source provenance, temporal stability, external verifiability, claim expansion), specificity vs. verifiability, CBCA / Reality Monitoring / narrative change, allegation genealogy and certainty inflation |
 | `LICENSE` | MIT |
 
 ## The profiling tool this is working toward
@@ -76,6 +78,14 @@ See [docs/emotional-forensics.md](docs/emotional-forensics.md) (EALF — a separ
 ## Harm communication
 
 See [docs/harm-communication.md](docs/harm-communication.md) — allegations, threats, and suicidal communication as three separate pathways with different standards of evidence, built around verbs (agency, action, intentionality, temporality, modality, negation, causality, responsibility). Primary use is a tool for someone reading a concerning message, with human review and a support-first response — not a bulk system that analyzes large collections of text to identify people. No universal risk score, no automated credibility judgments, no negative risk prediction from the absence of warning language, and no covert monitoring of private communications. When distress is detected it helps someone respond directly and compassionately, and points to 988 (US) or 911 in immediate danger. It also distinguishes outward moral outrage from inward guilt and moral injury, and adds translation-induced emotional distortion (§8): compare original and translated accounts for changes in certainty, urgency, emotional intensity, and agency — especially in multilingual investigations.
+
+## Evidence and silence
+
+See [docs/evidence-and-silence.md](docs/evidence-and-silence.md) — a source-of-knowledge layer: personal experience vs. witnessed vs. hearsay vs. assumption vs. inference, with what to record for every claim. On silence: usually very little can responsibly be concluded without context — silence is not an admission, not a denial, not consent, and not withdrawal of consent, and not evidence of emotional state. And the flipped script on specificity: rumors gain specific, vivid, false details as they are retold, so the test is not how detailed an allegation is but how much of the detail is checkable, how much was present in the earliest version, and where each detail came from.
+
+## Allegation structure and evidentiary specificity
+
+See [docs/allegation-specificity.md](docs/allegation-specificity.md) — the flip from profiling the person making an allegation to examining the structure and evidentiary quality of the allegation itself. Eight dimensions, the specificity-vs.-verifiability distinction (checkable vs. only asserted vs. changing vs. introduced by someone other than the original source), CBCA (Oberlader et al. 2016, corrected figures: 55 studies, g = 0.98, I² = 91.71% — not a lie detector), Reality Monitoring, and Peace et al.'s narrative-change study (147 sets of allegation statements), plus allegation genealogy and certainty inflation: "I heard that something happened" becoming "I know exactly what happened" with no new evidence entering the chain. Central question: how do specificity, source provenance, corroboration, and narrative transformation interact in determining the evidentiary quality of allegations?
 
 ## The Python bridge (complementary, second language)
 

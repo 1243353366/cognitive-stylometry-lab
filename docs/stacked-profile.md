@@ -30,6 +30,7 @@ The neuropsychological comparison layer is [docs/neuropsych-patterns.md](https:/
 7. **When layers conflict, the profile stays uncertain:** do not resolve a disagreement between layers by picking the one that fits the preferred conclusion. Record the conflict, lower the confidence, and say what evidence would discriminate.
 8. **No diagnosis, no verdict:** the profile is a structured summary of observable patterns with confidence levels, not a personality diagnosis, a mental-health assessment, or a verdict on who someone is.
 9. **Differential interpretation for neuropsych patterns:** when a pattern matches the EALF neuropsych comparison layer (NPD, BPD, autism, ADHD), record every competing explanation for it and use the layer's allowed returns — consistent with several explanations, insufficient evidence, context-dependent, or conflicting indicators — never a forced label. See [docs/neuropsych-patterns.md](https://github.com/1243353366/cognitive-stylometry-lab/blob/main/docs/neuropsych-patterns.md).
+10. **Record the source of every claim:** personal experience, witnessed, hearsay, assumption, or inference — and lower the confidence accordingly. A profile built on hearsay, assumption, or a reading of silence is a profile built on sand. Silence is not an admission, a denial, consent, or evidence of emotional state. See [docs/evidence-and-silence.md](https://github.com/1243353366/cognitive-stylometry-lab/blob/main/docs/evidence-and-silence.md).
 
 ## What a finished profile looks like
 
@@ -37,6 +38,7 @@ For each dimension (conflict initiation, directness, hostility, defensiveness, s
 
 * What was observed, with exact evidence
 * Which layers support it, and which do not
+* The source of every claim (personal experience, witnessed, hearsay, assumption, inference) — and the confidence lowered accordingly
 * Baseline vs. threat vs. recovery
 * Alternative explanations considered — including, for neuropsych patterns, the differential-interpretation table and the four allowed returns
 * Confidence, and what would change it

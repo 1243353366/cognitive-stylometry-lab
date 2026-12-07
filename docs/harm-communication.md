@@ -73,7 +73,7 @@ A particularly important distinction is between:
 
 These describe different sources of knowledge.
 
-Do not use grammatical confidence, narrative consistency, emotional intensity, or verb choice as a lie detector. Trauma, memory, language proficiency, disability, and ordinary memory variation can all affect narratives.
+Do not use grammatical confidence, narrative consistency, emotional intensity, or verb choice as a lie detector. Trauma, memory, language proficiency, disability, and ordinary memory variation can all affect narratives. For how to tell personal experience from assumptions, hearsay, and inference — and what silence does and does not establish, and why odd specificity is not proof — see [Evidence and silence](https://github.com/1243353366/cognitive-stylometry-lab/blob/main/docs/evidence-and-silence.md).
 
 ### B. Threats: speech acts, not just violent vocabulary
 
