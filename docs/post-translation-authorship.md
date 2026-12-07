@@ -222,6 +222,10 @@ This is the hard limit of text anonymization: You can launder style, but you can
 
 On this account, intelligence agencies know this. That's why advanced attribution doesn't ask "Who wrote this?" It asks "Whose thinking is this?" — and that question survives most laundering attempts because cognition leaks through structure, not just words.
 
+## Translation and emotional distortion
+
+Translation can also change the apparent certainty, urgency, emotional intensity, or agency of an allegation or crisis message — see [harm communication, §8](https://github.com/1243353366/cognitive-stylometry-lab/blob/main/docs/harm-communication.md). Compare original and translated accounts where both exist, and never attribute the emotion in a translated passage to the original author without that comparison. When no original is available, say so, lower the confidence, and treat the emotional reading as a reading of the translation, not of the writer.
+
 ## How this fits the profiling tool
 
 This note is the adversarial / anonymization side of the tool this repo is working toward: if cognition leaks through structure, then a profiler must test how much of a profile survives translation, paraphrase, and genre shift — and a would-be author must change the thinking, not just the wording, to escape it. The same limits from [observing vs. inferring](observing-vs-inferring.md) apply here: authorship is not identity, similarity is not proof, and no diagnosis follows from writing alone.

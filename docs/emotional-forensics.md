@@ -76,6 +76,18 @@ Don't collapse these into one negative-emotion score.
 
 Moral outrage deserves its own category. Research on moral-emotional language shows that moral and emotional content can influence how information spreads through social networks. [Brady et al. (2017), "Emotion shapes the diffusion of moralized content in social networks," *PNAS* 114(28):7313–7318, DOI: 10.1073/pnas.1618923114.](https://pubmed.ncbi.nlm.nih.gov/28652356/) In that study, moral-emotional words increased diffusion by about 20% per word in the abstract's headline finding, with the effect stronger within ideological groups than between them.
 
+### Moral outrage (outward) vs. guilt and moral injury (inward)
+
+Do not collapse these into one moral-emotion score. They point in opposite directions, and confusing them misreads the writer's position entirely.
+
+| Direction | State | What it centers on | Linguistic patterns worth examining |
+| --- | --- | --- | --- |
+| Outward | Moral outrage | Another person's wrongdoing | Moral condemnation, injustice framing, responsibility attributed to others, calls for accountability |
+| Inward | Guilt | One's own wrongdoing | Self-blame, reparative language, concern about one's own actions, attempts to make amends |
+| Inward | Moral injury | A violation of one's own values, often by what one did, witnessed, or failed to prevent | Shame, loss of trust, persistent distress, disrupted sense of self, avoidance of reminders |
+
+Guilt and moral injury are not the same thing: guilt is tied to a specific act and can motivate repair; moral injury is a broader, more persistent disruption after a value violation, and it is a construct, not a diagnosis. The definitions here follow [Litz et al. (2009), "Moral injury and moral repair in war veterans: A preliminary model and intervention strategy," *Clinical Psychology Review* 29(8):695–706](https://pubmed.ncbi.nlm.nih.gov/19683376/) — moral injury as the lasting distress that can follow perpetrating, failing to prevent, or bearing witness to acts that transgress deeply held moral beliefs and expectations, with guilt and shame as hallmark responses. Note that Litz et al. called their model preliminary, and there is still no consensus definition of moral injury, so treat these as working definitions, not settled diagnostic categories. Neither can be established from text alone — the same inward-looking language can also reflect shame, grief, or ordinary regret, and the same outward condemnation can reflect anger, fear, or rhetorical positioning. Record the direction (outward vs. inward), the target of blame, and the competing explanations, as with every other EALF dimension.
+
 ## 4. Research foundations
 
 One particularly relevant paper:

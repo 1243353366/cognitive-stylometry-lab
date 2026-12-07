@@ -173,6 +173,21 @@ Can changes in verb usage, tense, agency, modality, and first-person reference h
 
 That gives a measurable research project with a real potential benefit.
 
+## 7. Moral outrage (outward) vs. guilt and moral injury (inward)
+
+Do not collapse these into one moral-emotion score — see [emotional forensics](https://github.com/1243353366/cognitive-stylometry-lab/blob/main/docs/emotional-forensics.md). Moral outrage is directed at others: condemnation, injustice framing, responsibility attributed to someone else. Guilt is directed inward at one's own actions: self-blame, reparative language. Moral injury is also inward, but broader and more persistent: a violation of one's own values — by what one did, witnessed, or failed to prevent — with shame, loss of trust, and a disrupted sense of self. The definitions follow [Litz et al. (2009), *Clinical Psychology Review* 29(8):695–706](https://pubmed.ncbi.nlm.nih.gov/19683376/), a preliminary model with no consensus definition yet, so treat them as working definitions. In an allegation or crisis message, the direction matters — outrage accuses someone else, guilt and moral injury implicate the writer — and the competing explanations split by direction too: inward-looking language can also reflect shame, grief, or ordinary regret, while outward condemnation can reflect anger, fear, or rhetorical positioning. Record the direction, the target of blame, and the competing explanations; none of these states can be established from text alone, and moral injury is a construct, not a diagnosis.
+
+## 8. Translation-induced emotional distortion
+
+Compare the original and the translated account of the same allegation or crisis message. Does translation change the apparent:
+
+* **Certainty** — hedges, modal verbs, and qualifiers gained or lost?
+* **Urgency** — temporal markers, immediacy, and imminence strengthened or softened?
+* **Emotional intensity** — intensifiers, evaluative language, and repetition amplified or flattened?
+* **Agency** — who is described as acting, in active or passive voice, with responsibility shifted?
+
+This is especially relevant to multilingual investigations, where the version an investigator reads may not be the version the writer wrote. A translator, editor, or AI system can shift apparent intent — and, as with [post-translation authorship](https://github.com/1243353366/cognitive-stylometry-lab/blob/main/docs/post-translation-authorship.md), translationese and explicitation can add or remove exactly the features this module reads as emotional signals. So: never attribute the emotion in a translated passage to the original author without comparing it against the original, and never treat the translated version as the writer's own wording. When no original is available, say so, lower the confidence, and treat the emotional reading as a reading of the translation, not of the writer. The comparison method itself is not yet specified — this section states what to compare, not how to compare it, and no worked example or threshold for when a shift matters is given yet.
+
 ## Ethical requirement
 
 People who report abuse, make threats, or express suicidal thoughts should not be treated as interchangeable forensic subjects. The first needs to be heard and assessed fairly; the second may require a safety assessment; the third may need immediate care.
