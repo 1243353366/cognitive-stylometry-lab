@@ -126,6 +126,7 @@ That gives a way to study false rumors without accidentally treating every alleg
 
 * This is the evidentiary-quality layer for [evidence and silence](https://github.com/1243353366/cognitive-stylometry-lab/blob/main/docs/evidence-and-silence.md) (source of knowledge, silence, and the flipped script on specificity) and for [harm communication, Track A (allegations)](https://github.com/1243353366/cognitive-stylometry-lab/blob/main/docs/harm-communication.md).
 * It extends [observing vs. inferring](https://github.com/1243353366/cognitive-stylometry-lab/blob/main/docs/observing-vs-inferring.md): an inference about credibility is only as good as the evidence and the step from evidence to conclusion.
+* The three-layer synthesis — stylometric baseline, narrative/source monitoring, and action-verb/agency analysis, plus narrative agency drift — is in [Forensic linguistic analysis of allegation provenance and narrative construction](https://github.com/1243353366/cognitive-stylometry-lab/blob/main/docs/forensic-linguistic-provenance.md).
 
 ## Status
 
