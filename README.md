@@ -43,6 +43,8 @@ python3 -m http.server 8000
 | `docs/observing-vs-inferring.md` | Observing communication vs. inferring psychology — what writing can and cannot support, sample-size framework, and research accuracy |
 | `docs/behavioral-attribution.md` | Behavioral attribution through language and digital expression — stylometry, thinking style, emotional signatures, attachments, and cross-domain authorship attribution |
 | `docs/post-translation-authorship.md` | How intelligence agencies detect authorship post-translation — cognitive stylometry, translationese, LLM fingerprints, scrubbing methods, and the limits of anonymization (author's own research note; some claims may be wrong) |
+| `docs/forensic-behavioral-analysis.md` | Forensic behavioral analysis layer (proposed, not implemented) — discourse patterns, pragmatic fingerprinting, provenance, cross-platform consistency, collaborative authorship, temporal drift, calibration, and confounds |
+| `docs/ai-detection-vs-ai-stylometry.md` | AI-generated text detection vs. AI linguistic fingerprint analysis — Pangram baseline, feature families, three-layer research design (the source called it two-layer; it lists three), and both research questions (model identity and model contribution) |
 | `LICENSE` | MIT |
 
 ## The profiling tool this is working toward
@@ -50,6 +52,14 @@ python3 -m http.server 8000
 A tool that profiles how someone thinks and acts from what they wrote —
 not a diagnosis. Observations first, tendencies only with frequency and
 context, and no personality or mental-health diagnosis from writing alone.
+
+## Forensic behavioral analysis
+
+See [docs/forensic-behavioral-analysis.md](docs/forensic-behavioral-analysis.md) — a proposed layer, not implemented: discourse patterns, pragmatic fingerprinting, provenance, cross-platform consistency, collaborative authorship, temporal drift, calibration, and confounds, with authorship, profiling, identity, provenance, and behavioral interpretation kept as separate propositions.
+
+## AI detection vs. AI stylometry
+
+See [docs/ai-detection-vs-ai-stylometry.md](docs/ai-detection-vs-ai-stylometry.md) — separate detection (Pangram baseline) from linguistic fingerprint analysis, with a three-layer design (the source called it two-layer; it lists three: human authorship, machine contribution, joint provenance) and both research questions: which model produced a passage, and what AI contributed regardless of model.
 
 ## Conflict behavior
 
