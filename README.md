@@ -52,6 +52,7 @@ python3 -m http.server 8000
 | `docs/stacked-profile.md` | Stacking the layers into a profile — how the seven layers combine, with profile-formation rules and where they must not collapse |
 | `docs/neuropsych-patterns.md` | Neuropsychological and Personality-Associated Linguistic Variation — pattern-matching across NPD, BPD, autism, and ADHD as population-associated patterns, with differential interpretation, never a diagnosis |
 | `docs/reading-list.md` | Reading list across three levels (clinical, linguistic/communication, stigma and diagnostic bias) — 10 papers plus a companion paper on clinician attitudes to BPD, with an evidence-maturity table and a prohibition on assigning labels from writing alone |
+| `docs/harm-communication.md` | Harm communication — allegations, threats, and suicidal communication as three separate pathways (verbs: agency, action, intentionality, temporality, modality, negation, causality, responsibility), with a support-first response and no universal risk score |
 | `LICENSE` | MIT |
 
 ## The profiling tool this is working toward
@@ -71,6 +72,10 @@ See [docs/ai-detection-vs-ai-stylometry.md](docs/ai-detection-vs-ai-stylometry.m
 ## Emotional forensics and the stacked profile
 
 See [docs/emotional-forensics.md](docs/emotional-forensics.md) (EALF — a separate layer: observable emotional expression and change from baseline, not diagnosis) and [docs/stacked-profile.md](docs/stacked-profile.md) (how all seven layers stack into a profile, with profile-formation rules: convergence across independent layers, baseline / threat / recovery, competing hypotheses, and no diagnosis or verdict). For pattern-matching across NPD, BPD, autism, and ADHD, see [docs/neuropsych-patterns.md](docs/neuropsych-patterns.md) — population-associated patterns with differential interpretation, co-occurrence and dimensional traits acknowledged, and the system allowed to return "consistent with several explanations", "insufficient evidence", "context-dependent", or "conflicting indicators" instead of forcing a label. The literature behind it is in [docs/reading-list.md](docs/reading-list.md) — 10 papers plus Baker & Beazley (2022) on clinician attitudes to BPD, organized by linguistic structure, emotional expression, social-pragmatic communication, and observer bias, with identifying any diagnosis from writing alone rated "insufficient" and assigning labels from writing alone explicitly prohibited.
+
+## Harm communication
+
+See [docs/harm-communication.md](docs/harm-communication.md) — allegations, threats, and suicidal communication as three separate pathways with different standards of evidence, built around verbs (agency, action, intentionality, temporality, modality, negation, causality, responsibility). Primary use is a tool for someone reading a concerning message, with human review and a support-first response — not a bulk system that analyzes large collections of text to identify people. No universal risk score, no automated credibility judgments, no negative risk prediction from the absence of warning language, and no covert monitoring of private communications. When distress is detected it helps someone respond directly and compassionately, and points to 988 (US) or 911 in immediate danger.
 
 ## The Python bridge (complementary, second language)
 
