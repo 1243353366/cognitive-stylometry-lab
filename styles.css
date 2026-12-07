@@ -90,6 +90,7 @@ input {
 }
 
 .btn {
+  display: inline-block;
   border: 1px solid var(--border);
   border-radius: 12px;
   background: rgba(255, 255, 255, 0.02);
@@ -310,6 +311,17 @@ input {
   letter-spacing: -0.06em;
 }
 
+.section-head p {
+  max-width: 720px;
+  margin: 14px 0 0;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.section-cta {
+  margin-top: 24px;
+}
+
 .method-grid,
 .feature-grid,
 .audit-grid,
@@ -445,7 +457,16 @@ input {
 }
 
 .dropzone input {
-  display: none;
+  /* Visually hidden but still focusable, so keyboard users can reach it. */
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.dropzone:focus-within {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
 }
 
 .dropzone-inner {
@@ -522,6 +543,13 @@ input {
   border: 1px solid rgba(255, 255, 255, 0.04);
   border-radius: 10px;
   padding: 10px 12px;
+}
+
+.illustrative-note {
+  margin: 14px 0 0;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--muted);
 }
 
 .full-width {

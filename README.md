@@ -1,69 +1,89 @@
-const fileInput = document.getElementById('fileInput');
-const fileList = document.getElementById('fileList');
-const analyzeBtn = document.getElementById('analyzeBtn');
-const status = document.querySelector('.status');
+# cognitive-stylometry-lab
 
-const scrollButtons = document.querySelectorAll('[data-scroll-target]');
+Landing page and demo for cognitive stylometry analysis, with PDF and
+screenshot uploads.
 
-scrollButtons.forEach((button) => {
-  button.addEventListener('click', () => {
-    const targetId = button.getAttribute('data-scroll-target');
-    const target = document.getElementById(targetId);
-    if (target) {
-      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-  });
-});
+> **What this repo actually is:** a static landing page
+> (`index.html` + `styles.css` + `script.js`). It is a demo front end only.
+> No file is uploaded, read, or analysed in the browser — selecting files
+> only lists their names and sizes locally, and "Run demo" runs a timed
+> demo state that says so throughout. There is no backend, no Stylo / LLM
+> analysis code, and no test suite yet. GitHub Pages is not currently
+> enabled for this repo — the Pages URL returned 404 on 2026-12-07 —
+> so view it locally (below) or in the repo itself.
 
-const renderFiles = (files) => {
-  if (!files || files.length === 0) {
-    fileList.innerHTML = '<li>No files selected</li>';
-    return;
-  }
+## The idea
 
-  fileList.innerHTML = Array.from(files)
-    .map((file) => `<li>${file.name}</li>`)
-    .join('');
-};
+CogniTrace combines forensic linguistics, cognitive process mapping,
+discourse analysis, and adversarial review to study how writing reflects
+reasoning, narrative control, and interaction patterns — with competing
+hypotheses, counterevidence, and a bias audit, so a profile is testable
+rather than self-reinforcing.
 
-fileInput.addEventListener('change', (event) => {
-  const files = event.target.files;
-  renderFiles(files);
-  status.textContent = files.length > 0 ? `${files.length} files queued` : 'Ready';
-  status.className = 'status idle';
-});
+A strong stylometric match is not proof of identity. It is one piece of
+evidence that requires verification, calibration, and skepticism.
 
-analyzeBtn.addEventListener('click', () => {
-  const files = fileInput.files;
+## View it
 
-  if (!files || files.length === 0) {
-    status.textContent = 'Select files first';
-    status.className = 'status idle';
-    return;
-  }
+Open `index.html` in a browser, or serve the folder:
 
-  status.textContent = 'Analyzing…';
-  status.className = 'status idle';
+```sh
+python3 -m http.server 8000
+# then open http://localhost:8000/
+```
 
-  analyzeBtn.textContent = 'Processing…';
-  analyzeBtn.disabled = true;
+## Files
 
-  setTimeout(() => {
-    status.textContent = 'Ready for review';
-    status.className = 'status idle';
-    analyzeBtn.textContent = 'Analyze evidence';
-    analyzeBtn.disabled = false;
+| File | What it is |
+| --- | --- |
+| `index.html` | Landing page: method, features, audit, interaction system, upload demo |
+| `styles.css` | Page styling |
+| `script.js` | Upload queue listing and demo analyze state (no analysis) |
+| `docs/conflict-spectrum.md` | The full spectrum of conflict behavior — research constructs, descriptive categories, and the six-question profile |
+| `docs/observing-vs-inferring.md` | Observing communication vs. inferring psychology — what writing can and cannot support, sample-size framework, and research accuracy |
+| `docs/behavioral-attribution.md` | Behavioral attribution through language and digital expression — stylometry, thinking style, emotional signatures, attachments, and cross-domain authorship attribution |
+| `LICENSE` | MIT |
 
-    const cards = document.querySelectorAll('.result-card');
-    cards.forEach((card, index) => {
-      card.style.transform = 'translateY(-3px)';
-      card.style.transition = '180ms ease';
-      setTimeout(() => {
-        card.style.transform = 'translateY(0)';
-      }, 160 + index * 60);
-    });
-  }, 1400);
-});
+## The profiling tool this is working toward
+
+A tool that profiles how someone thinks and acts from what they wrote —
+not a diagnosis. Observations first, tendencies only with frequency and
+context, and no personality or mental-health diagnosis from writing alone.
+
+## Conflict behavior
+
+See [docs/conflict-spectrum.md](docs/conflict-spectrum.md),
+[docs/observing-vs-inferring.md](docs/observing-vs-inferring.md), and
+[docs/behavioral-attribution.md](docs/behavioral-attribution.md).
+
+It separates established research constructs (Thomas–Kilmann / Dual
+Concern Model, Gottman's Four Horsemen, attachment, hostile attribution
+bias, emotional regulation) from useful descriptive categories, and
+profiles conflict by six independent questions — initiation, engagement,
+motivation, emotional regulation, responsibility, and termination —
+instead of assigning a fixed personality label. In particular it
+distinguishes conflict *engagement* (addressing something wrong),
+conflict *seeking* (challenging / testing / provoking), and conflict
+*escalation* (raising pressure, stakes, or intensity), which can look
+similar outwardly while having different mechanisms.
+
+## Honesty notes
+
+- The hero-panel percentages (82% interpretive confidence, etc.) are
+  **illustrative demo values for layout only**. No analysis has run to
+  produce them; the page now says so on the panel itself.
+- The upload demo lists file names and sizes locally. Nothing leaves
+  the browser.
+
+## Known limitations
+
+- No automated tests, linting, or CI.
+- No real stylometry, PDF parsing, or upload endpoint.
+- There is no booking system; the header button is labelled "Try the
+  demo" and scrolls to the upload / intake section.
+- The landing-page doc links point at the GitHub repo view, not at
+  relative `.md` files, because GitHub Pages is not enabled and a
+  Pages deployment would convert `.md` to `.html`.
 
 ---
 

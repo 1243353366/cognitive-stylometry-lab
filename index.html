@@ -27,9 +27,10 @@
           <a href="#method">Method</a>
           <a href="#features">Features</a>
           <a href="#audit">Audit</a>
+          <a href="#conflict">Conflict spectrum</a>
           <a href="#upload">Upload</a>
         </nav>
-        <button class="btn btn-ghost">Book demo</button>
+        <button class="btn btn-ghost" data-scroll-target="upload">Try the demo</button>
       </div>
     </header>
 
@@ -44,14 +45,15 @@
               and adversarial review to study how writing reflects reasoning, narrative control, and interaction patterns.
             </p>
             <div class="cta-row">
-              <button class="btn btn-primary">Upload evidence</button>
-              <button class="btn btn-secondary">See method</button>
+              <button class="btn btn-primary" data-scroll-target="upload">Upload evidence</button>
+              <button class="btn btn-secondary" data-scroll-target="method">See method</button>
             </div>
             <ul class="hero-points">
               <li>Forensic linguistics</li>
               <li>Competing hypotheses</li>
               <li>Mirror test</li>
             </ul>
+            <p class="illustrative-note">Demo landing page only — no files are analysed and no profile is produced here.</p>
           </div>
 
           <div class="hero-panel">
@@ -63,10 +65,10 @@
 
               <div class="score-block">
                 <div>
-                  <div class="label">Interpretive confidence</div>
+                  <div class="label">Interpretive confidence (illustrative)</div>
                   <div class="score">82%</div>
                 </div>
-                <span class="pill success">Audit-ready</span>
+                <span class="pill">Demo only</span>
               </div>
 
               <div class="meter-block">
@@ -92,6 +94,8 @@
                 </div>
                 <div class="meter warn"><i style="width: 91%"></i></div>
               </div>
+
+              <p class="illustrative-note">Illustrative demo values for layout only — no analysis has run to produce them.</p>
             </div>
           </div>
         </div>
@@ -251,6 +255,56 @@
         </div>
       </section>
 
+      <section id="conflict" class="section">
+        <div class="container">
+          <div class="section-head">
+            <span class="eyebrow">Conflict behavior</span>
+            <h2>The full spectrum of conflict behavior.</h2>
+            <p>
+              There is no single validated conflict personality type. The
+              reference in this repo separates established research
+              constructs from descriptive categories, and profiles conflict
+              by initiation, engagement, motivation, emotional regulation,
+              responsibility, and termination — instead of labelling a person
+              aggressive, avoidant, or argumentative.
+            </p>
+          </div>
+
+          <div class="method-grid">
+            <article class="method-card">
+              <h3>Engagement, not just style</h3>
+              <p>Thomas–Kilmann's five modes — avoidant, accommodating, compromising, collaborative, competitive — are strategies that change by situation, organised by assertiveness and cooperativeness.</p>
+            </article>
+            <article class="method-card">
+              <h3>Seeking is not aggression</h3>
+              <p>Conflict-seeking can be epistemic (testing an argument), instrumental (changing an outcome, establishing accountability), or emotional (discharging anger, regaining control). Same outward behavior, different mechanism.</p>
+            </article>
+            <article class="method-card">
+              <h3>Engagement vs. seeking vs. escalation</h3>
+              <p>Engagement addresses something wrong. Seeking challenges, tests, or provokes a response. Escalation raises pressure, stakes, or intensity. They overlap, but they are not equivalent.</p>
+            </article>
+            <article class="method-card">
+              <h3>The Four Horsemen</h3>
+              <p>Gottman's destructive patterns — criticism, contempt, defensiveness, stonewalling — can reinforce one another. Contempt is not anger: anger says "I'm upset with what you did," contempt says "I'm above you."</p>
+            </article>
+            <article class="method-card">
+              <h3>Same author? Not proof</h3>
+              <p>Cross-domain authorship attribution is far harder than in-domain: Overdorf &amp; Greenstadt (2016) reported 83.5% in-domain versus 34.3% cross-domain. Similarity is not identity — authorship, psychological characterization, and identity attribution are three separate questions.</p>
+            </article>
+            <article class="method-card">
+              <h3>What writing can't prove</h3>
+              <p>Writing shows observable behavior and communication style well, psychological tendencies only weakly, and personality or diagnosis very poorly from writing alone. See the inference-limits reference for the evidence and the numbers.</p>
+            </article>
+          </div>
+
+          <div class="cta-row section-cta">
+            <a class="btn btn-secondary" href="https://github.com/1243353366/cognitive-stylometry-lab/blob/main/docs/conflict-spectrum.md">Read the full spectrum</a>
+            <a class="btn btn-secondary" href="https://github.com/1243353366/cognitive-stylometry-lab/blob/main/docs/observing-vs-inferring.md">What writing can — and can't — prove</a>
+            <a class="btn btn-secondary" href="https://github.com/1243353366/cognitive-stylometry-lab/blob/main/docs/behavioral-attribution.md">Behavioral attribution</a>
+          </div>
+        </div>
+      </section>
+
       <section class="section alt-bg">
         <div class="container">
           <div class="section-head">
@@ -298,11 +352,14 @@
             <div class="note-box">
               Recommended sample: 20–50 pages, 2–5 documents, or a transcript with timeline context and surrounding conversation.
             </div>
+            <div class="note-box">
+              Demo only: files are listed locally in your browser. Nothing is uploaded or analysed.
+            </div>
           </div>
 
           <div class="upload-box">
             <label class="dropzone" for="fileInput">
-              <input id="fileInput" type="file" multiple accept=".pdf,image/*" />
+              <input id="fileInput" type="file" multiple accept=".pdf,image/*,.txt,.md" />
               <div class="dropzone-inner">
                 <div class="upload-icon">⇪</div>
                 <h3>Drop files here</h3>
@@ -321,7 +378,7 @@
               </ul>
             </div>
 
-            <button class="btn btn-primary full-width" id="analyzeBtn">Analyze evidence</button>
+            <button class="btn btn-primary full-width" id="analyzeBtn">Run demo</button>
           </div>
         </div>
       </section>
