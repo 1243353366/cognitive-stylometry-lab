@@ -42,6 +42,7 @@ python3 -m http.server 8000
 | `docs/conflict-spectrum.md` | The full spectrum of conflict behavior — research constructs, descriptive categories, and the six-question profile |
 | `docs/observing-vs-inferring.md` | Observing communication vs. inferring psychology — what writing can and cannot support, sample-size framework, and research accuracy |
 | `docs/behavioral-attribution.md` | Behavioral attribution through language and digital expression — stylometry, thinking style, emotional signatures, attachments, and cross-domain authorship attribution |
+| `docs/post-translation-authorship.md` | How intelligence agencies detect authorship post-translation — cognitive stylometry, translationese, LLM fingerprints, scrubbing methods, and the limits of anonymization (author's own research note; some claims may be wrong) |
 | `LICENSE` | MIT |
 
 ## The profiling tool this is working toward
@@ -53,8 +54,9 @@ context, and no personality or mental-health diagnosis from writing alone.
 ## Conflict behavior
 
 See [docs/conflict-spectrum.md](docs/conflict-spectrum.md),
-[docs/observing-vs-inferring.md](docs/observing-vs-inferring.md), and
-[docs/behavioral-attribution.md](docs/behavioral-attribution.md).
+[docs/observing-vs-inferring.md](docs/observing-vs-inferring.md),
+[docs/behavioral-attribution.md](docs/behavioral-attribution.md), and
+[docs/post-translation-authorship.md](docs/post-translation-authorship.md).
 
 It separates established research constructs (Thomas–Kilmann / Dual
 Concern Model, Gottman's Four Horsemen, attachment, hostile attribution
