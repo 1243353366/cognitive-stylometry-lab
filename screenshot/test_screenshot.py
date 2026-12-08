@@ -1,0 +1,324 @@
+"""Tests for screenshot ingestion and the plain-language explainer."""
+
+import hashlib
+import json
+import tempfile
+import unittest
+from pathlib import Path
+
+from screenshot.explain import compare, explain, render_text
+from screenshot.ingest import best_evidence_tier, parse_record
+
+REPO = Path(__file__).resolve().parent.parent
+
+FIRST_ACCOUNT = "I saw him take the phone from the table."
+RETELLING = "Someone told me he took the phone."
+
+
+def record(**overrides):
+    base = {
+        "screenshot_id": "SHOT-001",
+        "supplied_by": "reader",
+        "supplied_at": "2026-12-07",
+        "transcription": FIRST_ACCOUNT,
+        "source_claim": "screenshot of a message",
+        "has_metadata": False,
+        "is_cropped": False,
+        "original_available": False,
+        "full_context": False,
+    }
+    base.update(overrides)
+    return base
+
+
+class TierTests(unittest.TestCase):
+    def test_tier_0_no_text_no_hash(self):
+        tier = best_evidence_tier({"transcription": "", "file_hash": ""})
+        self.assertEqual(tier["tier"], 0)
+
+    def test_tier_1_screenshot_only(self):
+        tier = best_evidence_tier(record())
+        self.assertEqual(tier["tier"], 1)
+
+    def test_tier_2_original_available(self):
+        tier = best_evidence_tier(record(original_available=True))
+        self.assertEqual(tier["tier"], 2)
+
+    def test_tier_3_full_record(self):
+        tier = best_evidence_tier(record(
+            original_available=True, has_metadata=True, full_context=True
+        ))
+        self.assertEqual(tier["tier"], 3)
+
+    def test_hearsay_flag_is_a_flag_not_a_finding(self):
+        tier = best_evidence_tier(record(transcription='He said "I did it."'))
+        self.assertTrue(tier["hearsay_flag"])
+        self.assertIn("Not a finding", tier["hearsay_note"])
+
+
+class ParseTests(unittest.TestCase):
+    def test_missing_fields_are_reported_not_filled_in(self):
+        ingested = parse_record({"screenshot_id": "SHOT-002"})
+        self.assertIn("transcription", ingested["missing"])
+        self.assertIn("supplied_by", ingested["missing"])
+        self.assertIn("source_claim", ingested["missing"])
+
+    def test_transcription_preserved_verbatim_and_labelled_as_supplied(self):
+        ingested = parse_record(record())
+        self.assertEqual(ingested["transcription"], FIRST_ACCOUNT)
+        self.assertIn("no OCR", ingested["transcription_source"])
+
+    def test_hash_computed_from_image_file(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            image = Path(tmp) / "shot.png"
+            image.write_bytes(b"fake image bytes")
+            ingested = parse_record(
+                record(image_path="shot.png"), base_dir=Path(tmp)
+            )
+            self.assertEqual(
+                ingested["file_hash"],
+                hashlib.sha256(b"fake image bytes").hexdigest(),
+            )
+
+    def test_missing_image_file_flagged_not_crashed(self):
+        ingested = parse_record(record(image_path="no-such-file.png"))
+        self.assertTrue(ingested["image_missing"])
+        self.assertTrue(any("not found" in m for m in ingested["missing"]))
+
+    def test_causation_shaped_record_scores_by_its_tier_not_zero(self):
+        causation_record = {
+            "screenshot_id": "SHOT-C",
+            "text": FIRST_ACCOUNT,
+            "sha256": "abc123",
+        }
+        ingested = parse_record(causation_record)
+        self.assertEqual(ingested["transcription"], FIRST_ACCOUNT)
+        self.assertEqual(ingested["best_evidence"]["tier"], 1)
+        self.assertEqual(ingested["file_hash"], "abc123")
+        self.assertEqual(
+            ingested["file_hash_source"],
+            "as supplied by the caller — not checked against a file",
+        )
+
+    def test_blank_transcription_counts_as_missing(self):
+        ingested = parse_record(record(transcription=""))
+        self.assertIn("transcription is empty", ingested["missing"])
+        self.assertEqual(ingested["best_evidence"]["tier"], 0)
+
+    def test_blank_screenshot_id_counts_as_missing(self):
+        ingested = parse_record(record(screenshot_id=""))
+        self.assertIn("screenshot_id", ingested["missing"])
+
+    def test_no_authenticity_claim(self):
+        ingested = parse_record(record(
+            original_available=True, has_metadata=True, full_context=True
+        ))
+        self.assertIn("No authenticity claim", ingested["authenticity"])
+
+    def test_annotations_run_on_supplied_text(self):
+        ingested = parse_record(record())
+        self.assertEqual(len(ingested["segments"]), 1)
+        categories = {
+            ann["category"] for ann in ingested["segments"][0]["annotations"]
+        }
+        self.assertIn("source_attribution", categories)
+        values = {
+            ann["value"]
+            for ann in ingested["segments"][0]["annotations"]
+            if ann["category"] == "source_attribution"
+        }
+        self.assertIn("firsthand claimed", values)
+        evidential = {
+            ann["value"]
+            for ann in ingested["segments"][0]["annotations"]
+            if ann["category"] == "evidential_status"
+        }
+        self.assertEqual(evidential, {"unavailable"})
+
+
+class ExplainerTests(unittest.TestCase):
+    def _explained(self, **overrides):
+        return explain(parse_record(record(**overrides)))
+
+    def test_seven_sections_present(self):
+        explained = self._explained()
+        for section in (
+            "original_statement", "action_structure", "information_source",
+            "evidence", "narrative_changes", "uncertainty", "next_steps",
+        ):
+            self.assertIn(section, explained)
+            self.assertIsInstance(explained[section], list)
+
+    def test_principle_is_verbatim(self):
+        explained = self._explained()
+        self.assertEqual(
+            explained["principle"],
+            "Help people understand what was said, what is known, "
+            "what is inferred, and what remains unknown.",
+        )
+
+    def test_original_statement_quotes_the_transcription(self):
+        explained = self._explained()
+        self.assertEqual(explained["original_statement"], [FIRST_ACCOUNT])
+
+    def test_information_source_keeps_firsthand_and_hearsay_distinct(self):
+        explained = self._explained()
+        joined = " ".join(explained["information_source"])
+        self.assertIn("firsthand claimed", joined)
+
+    def test_evidence_says_nothing_independently_supports_or_disputes(self):
+        explained = self._explained()
+        joined = " ".join(explained["evidence"])
+        self.assertIn("Nothing in this record independently supports or disputes", joined)
+        self.assertIn("unavailable", joined)
+
+    def test_single_record_has_no_narrative_changes_to_show(self):
+        explained = self._explained()
+        self.assertTrue(any("Only one account" in item for item in explained["narrative_changes"]))
+
+    def test_uncertainty_labels_what_is_unknown(self):
+        explained = self._explained()
+        joined = " ".join(explained["uncertainty"])
+        self.assertIn("Whether the transcription matches", joined)
+        self.assertIn("Whether the screenshot is genuine", joined)
+        self.assertIn("Whether the claims in the text are true", joined)
+
+    def test_next_steps_point_to_human_support_not_classification(self):
+        explained = self._explained()
+        joined = " ".join(explained["next_steps"])
+        self.assertIn("human support", joined)
+        self.assertIn("Ask the person who wrote it", joined)
+
+    def test_rendered_text_states_limits_and_guardrail(self):
+        text = render_text(self._explained())
+        self.assertIn("does not decide what is true", text)
+        self.assertIn("does not diagnose", text)
+        self.assertIn("does not assign credibility", text)
+        self.assertIn("never produce a credibility score", text)
+        for heading in (
+            "Original statement:", "Action structure:", "Information source:",
+            "Evidence:", "Narrative changes:", "Uncertainty:", "Next steps:",
+        ):
+            self.assertIn(heading, text)
+
+    def test_rendered_text_contains_no_numeric_score(self):
+        text = render_text(self._explained())
+        self.assertNotIn("%", text)
+        for phrase in ("is lying", "is dangerous", "is mentally ill", "is trustworthy"):
+            self.assertNotIn(phrase, text)
+
+    def test_verbs_rendered_in_plain_words_not_codes(self):
+        text = render_text(self._explained())
+        self.assertNotIn("perception:saw", text)
+        self.assertIn("a perception verb, 'saw'", text)
+
+    def test_evidence_states_labels_are_low_confidence_demo_output(self):
+        text = render_text(self._explained())
+        self.assertIn("rule-based demo labels at low confidence", text)
+
+    def test_next_steps_carry_support_resources(self):
+        text = render_text(self._explained())
+        self.assertIn("988", text)
+        self.assertIn("911", text)
+        self.assertIn("harm-communication.md", text)
+
+    def test_malformed_tier_fails_readably_not_with_traceback(self):
+        with self.assertRaises(ValueError):
+            explain({"screenshot_id": "X", "best_evidence": {"tier": None}})
+        with self.assertRaises(ValueError):
+            explain({"screenshot_id": "X", "best_evidence": {"tier": "1"}})
+
+    def test_missing_id_renders_fallback_heading(self):
+        explained = explain(parse_record(record(screenshot_id="")))
+        text = render_text(explained)
+        self.assertIn("Screenshot (no id supplied)", text)
+        self.assertNotIn("Screenshot None", text)
+
+    def test_supplied_only_hash_labelled_as_supplied(self):
+        explained = explain(parse_record(record()))
+        text = render_text(explained)
+        self.assertIn("No image file hash was supplied or computed.", text)
+        explained = explain(parse_record(
+            {"screenshot_id": "S", "transcription": FIRST_ACCOUNT, "file_hash": "abc123"}
+        ))
+        text = render_text(explained)
+        self.assertIn("as supplied by the caller", text)
+
+    def test_public_output_does_not_expose_computed_stylometry(self):
+        text = render_text(self._explained())
+        self.assertNotIn("type_token_ratio", text)
+        self.assertNotIn("function_word_share", text)
+
+
+class CompareTests(unittest.TestCase):
+    def test_source_claim_change_is_reported_as_difference_not_deception(self):
+        first = parse_record(record(screenshot_id="SHOT-001", transcription=FIRST_ACCOUNT))
+        second = parse_record(record(screenshot_id="SHOT-002", transcription=RETELLING))
+        result = compare(first, second)
+        joined = " ".join(result["narrative_changes"])
+        self.assertIn("source claim changed", joined)
+        self.assertIn("not evidence that either version is true or false", joined)
+        self.assertNotIn("lying", joined)
+
+    def test_identical_records_show_no_change(self):
+        first = parse_record(record(screenshot_id="SHOT-001", transcription=FIRST_ACCOUNT))
+        second = parse_record(record(screenshot_id="SHOT-002", transcription=FIRST_ACCOUNT))
+        result = compare(first, second)
+        self.assertTrue(any("no change" in item for item in result["narrative_changes"]))
+
+    def test_unmatched_segments_are_listed_not_dropped(self):
+        first = parse_record(record(
+            screenshot_id="SHOT-001",
+            transcription=FIRST_ACCOUNT + " " + RETELLING,
+        ))
+        second = parse_record(record(screenshot_id="SHOT-002", transcription=RETELLING))
+        result = compare(first, second)
+        joined = " ".join(result["narrative_changes"])
+        self.assertIn("Present in the first account but not the second", joined)
+        self.assertIn(RETELLING, joined)
+
+    def test_different_event_ids_warn(self):
+        first = parse_record(record(
+            screenshot_id="SHOT-001", transcription=FIRST_ACCOUNT, event_id="EVT-001",
+        ))
+        second = parse_record(record(
+            screenshot_id="SHOT-002", transcription=RETELLING, event_id="EVT-002",
+        ))
+        result = compare(first, second)
+        joined = " ".join(result["narrative_changes"])
+        self.assertIn("different events", joined)
+
+    def test_empty_comparison_renders_fallback(self):
+        from screenshot.explain import render_comparison_text
+        result = compare(
+            parse_record({"screenshot_id": "A", "transcription": ""}),
+            parse_record({"screenshot_id": "B", "transcription": ""}),
+        )
+        text = render_comparison_text(result)
+        self.assertIn("Nothing to show here.", text)
+
+    def test_render_with_partial_dict_does_not_raise(self):
+        from screenshot.explain import render_comparison_text
+        text = render_text({"screenshot_id": "X"})
+        self.assertIn("Screenshot X", text)
+        text = render_comparison_text({"first_id": "A", "second_id": "B"})
+        self.assertIn("Narrative changes: A → B", text)
+
+
+class InferenceLabellingTests(unittest.TestCase):
+    def test_wording_readings_are_marked_inferred(self):
+        explained = explain(parse_record(record()))
+        joined = " ".join(explained["action_structure"] + explained["information_source"])
+        self.assertIn("Inferred, not established", joined)
+
+    def test_no_annotator_jargon_in_plain_language_output(self):
+        explained = explain(parse_record(record(transcription="Hello.")))
+        text = render_text(explained)
+        self.assertNotIn("unspecified", text)
+        self.assertNotIn("presented as unknown", text)
+        self.assertIn("no action verb or agency pattern was observed", text)
+        self.assertIn("no source claim was observed", text)
+
+
+if __name__ == "__main__":
+    unittest.main()

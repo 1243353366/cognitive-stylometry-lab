@@ -17,9 +17,16 @@
 > Lao et al., on Reddit posts) predate this rule, and their
 > data-consent status is not discussed here.
 >
-> **Status: proposed, not implemented.** No system or code for this
-> module exists in this repo. What follows is a design to build and
-> test, not a working tool.
+> **Status: proposed, not implemented — except for one working
+> piece.** No full system for this module exists in this repo. What
+> follows is a design to build and test, not a working tool. The
+> first working piece is
+> [screenshot ingestion and the plain-language explainer](https://github.com/1243353366/cognitive-stylometry-lab/blob/main/docs/screenshot-ingestion-and-explainer.md):
+> it ingests a screenshot record of a concerning message and explains
+> it in four buckets — what was said, what is known, what is inferred,
+> what remains unknown — for the human reader this module is built
+> for. It does not change this module's status: the design below is
+> still proposed, not implemented.
 
 ## Three kinds of communication
 

@@ -42,6 +42,48 @@ writes, where they say their information came from, and how they
 describe what happened. That combination is the proposal here, not
 an established finding.
 
+## Who this is for
+
+Five ordinary use cases, not niche intelligence problems:
+
+1. **Someone receives an alarming allegation** and needs to separate
+   firsthand information from hearsay.
+2. **Someone is trying to understand how a rumor changed as it
+   spread.**
+3. **Someone receives a threatening message** and needs to preserve
+   its context without jumping to conclusions.
+4. **Someone is supporting a person in crisis** and needs to
+   distinguish what that person explicitly communicated from what an
+   observer inferred.
+5. **Someone is trying to understand why two people remember the
+   same event differently.**
+
+The central principle of this project is:
+
+> Help people understand what was said, what is known, what is inferred, and what remains unknown.
+
+Every output sorts into four buckets — **said / known / inferred /
+unknown** — and the three layers below exist to serve those buckets.
+The public-facing output renders them as seven sections: Original
+statement, Action structure, Information source, Evidence, Narrative
+changes, Uncertainty, Next steps.
+
+The crisis-support use is covered in depth in the
+[harm-communication doc](https://github.com/1243353366/cognitive-stylometry-lab/blob/main/docs/harm-communication.md),
+which is a reader-side support tool, not a bulk identification
+system; this doc builds on it. Screenshot ingestion and a
+plain-language explainer that renders the seven sections are in
+[docs/screenshot-ingestion-and-explainer.md](https://github.com/1243353366/cognitive-stylometry-lab/blob/main/docs/screenshot-ingestion-and-explainer.md).
+
+What this will never do — a hard guardrail, on the same level as no
+diagnosis, no verdict, and no credibility assignment: never a
+credibility score, never a lie / danger / mental-illness /
+trustworthiness classification, or anything that functions as one
+under another name. A person with fragmented writing might be
+telling the truth; a polished person might be fabricating. Someone
+in crisis needs human support, not a linguistic classification. The
+tool improves the quality of human judgment; it does not replace it.
+
 ## 1. Connect the three research layers
 
 ### Layer 1 — Stylometric baseline

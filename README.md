@@ -4,13 +4,78 @@ Landing page and demo for cognitive stylometry analysis, with PDF and
 screenshot uploads.
 
 > **What this repo actually is:** a static landing page
-> (`index.html` + `styles.css` + `script.js`). It is a demo front end only.
-> No file is uploaded, read, or analysed in the browser — selecting files
-> only lists their names and sizes locally, and "Run demo" runs a timed
-> demo state that says so throughout. There is no backend, no Stylo / LLM
-> analysis code, and no test suite yet. GitHub Pages is not currently
-> enabled for this repo — the Pages URL returned 404 on 2026-12-07 —
-> so view it locally (below) or in the repo itself.
+> (`index.html` + `styles.css` + `script.js`) that is a demo front end
+> only, plus Python modules (`bridge/`, `corpus/`, `screenshot/`) that
+> do the actual work locally. No file is uploaded, read, or analysed
+> in the browser — selecting files only lists their names and sizes
+> locally, and "Run demo" runs a timed demo state that says so
+> throughout. There is no backend and no language model. GitHub Pages
+> is not currently enabled for this repo — the Pages URL returned 404
+> on 2026-12-07 — so view it locally (below) or in the repo itself.
+
+## Who this is for
+
+Five ordinary use cases, not niche intelligence problems:
+
+1. **Someone receives an alarming allegation** and needs to separate
+   firsthand information from hearsay.
+2. **Someone is trying to understand how a rumor changed as it
+   spread** — what the first account said, and what changed in each
+   retelling.
+3. **Someone receives a threatening message** and needs to preserve
+   its context without jumping to conclusions.
+4. **Someone is supporting a person in crisis** and needs to
+   distinguish what that person explicitly communicated from what an
+   observer inferred. The message says "I can't do this anymore" —
+   that is what was said. That the person intends to harm themselves
+   is an inference, and a dangerous one to treat as known.
+5. **Someone is trying to understand why two people remember the
+   same event differently.** One says "I saw him take the phone";
+   the other says "Someone told me he took it." Those are different
+   kinds of claims — firsthand vs. hearsay — and the difference is
+   visible in the wording itself, before anyone asks who is right.
+
+## The central principle
+
+> Help people understand what was said, what is known, what is inferred, and what remains unknown.
+
+Every output sorts into four buckets — **said / known / inferred /
+unknown** — and the layers exist to serve those buckets. Inferred
+items are labelled as inferred and never upgraded to known; unknowns
+stay unknown until new evidence arrives. The public-facing output
+renders those buckets as seven sections: Original statement, Action
+structure, Information source, Evidence, Narrative changes,
+Uncertainty, Next steps.
+
+## What this will never do
+
+A hard guardrail, on the same level as no diagnosis, no verdict, and
+no credibility assignment: this tool must never produce a credibility
+score, a lie / danger / mental-illness / trustworthiness
+classification, or anything that functions as one of those under
+another name. A person with fragmented writing might be telling the
+truth. A polished person might be fabricating. Someone experiencing
+suicidal thoughts needs human support, not a linguistic
+classification. The tool should improve the quality of human
+judgment, not replace it.
+
+## Two audiences
+
+The public-facing version is built around communication clarity and
+evidence provenance, with the more technical stylometry research
+underneath it:
+
+- **Ordinary people** who need help understanding complicated
+  communications. They see what is established, what is reported,
+  and what is still uncertain. They do not see a 40-feature
+  linguistic profile.
+- **Researchers and forensic linguists** who need rigorous
+  methodology. They get the layers, the corpus and database, the
+  annotator's full feature set, and the Further Reading.
+
+Making careful reasoning accessible without pretending that human
+behavior can be reduced to a score — that is the practical
+opportunity here.
 
 ## The idea
 
@@ -21,7 +86,8 @@ hypotheses, counterevidence, and a bias audit, so a profile is testable
 rather than self-reinforcing.
 
 A strong stylometric match is not proof of identity. It is one piece of
-evidence that requires verification, calibration, and skepticism.
+evidence that requires verification, calibration, and skepticism. Nothing
+here diagnoses anyone, issues a verdict, or assigns credibility.
 
 ## View it
 
@@ -57,7 +123,9 @@ python3 -m http.server 8000
 | `docs/allegation-specificity.md` | Allegation structure and evidentiary specificity analysis — eight dimensions (granularity, contextual embedding, interaction detail, unusual details, source provenance, temporal stability, external verifiability, claim expansion), specificity vs. verifiability, CBCA / Reality Monitoring / narrative change, allegation genealogy and certainty inflation |
 | `docs/forensic-linguistic-provenance.md` | Forensic linguistic analysis of allegation provenance and narrative construction — three layers (stylometric baseline, narrative/source monitoring, action-verb/agency analysis), verb categories and feature matrix, stylometric control, experimental design, narrative agency drift |
 | `docs/corpus-and-database.md` | Research corpus and relational database — two connected systems (UTF-8 corpus + PostgreSQL provenance), four collections, annotation layers, pilot of ~120 samples, QA, build order |
-| `corpus/` | Working implementation: PostgreSQL schema, Python ingestion pipeline (stdlib only), codebook, data dictionary, JSON schemas, synthetic sample data, 11 tests |
+| `docs/screenshot-ingestion-and-explainer.md` | Screenshot ingestion and the plain-language explainer — caller-supplied records, best-evidence tiers 0–3, no OCR, no authenticity claim, seven public sections over the four buckets (said / known / inferred / unknown), guardrail and two audiences |
+| `corpus/` | Working implementation: PostgreSQL schema, Python ingestion pipeline (stdlib only), codebook, data dictionary, JSON schemas, synthetic sample data, 18 tests |
+| `screenshot/` | Screenshot ingestion (`ingest.py`: record, SHA-256, tiers, annotations of the supplied transcription) and the plain-language explainer (`explain.py`: rule-based, seven sections, limits and guardrail stated, plus two-record comparison) — 39 tests |
 | `LICENSE` | MIT |
 
 ## The profiling tool this is working toward
@@ -95,6 +163,17 @@ The three-layer synthesis is in [docs/forensic-linguistic-provenance.md](docs/fo
 ## Corpus and database
 
 See [docs/corpus-and-database.md](docs/corpus-and-database.md) and the working implementation in [`corpus/`](corpus/README.md): a research corpus (UTF-8 text files, never overwritten) plus a PostgreSQL database recording provenance, annotations, and analysis (9 tables). Four collections — baseline, first-account, retelling, transformation — with a pilot target of ~120 samples, separate annotation layers (source attribution kept separate from evidential status), and a build order that puts the codebook and schema before any statistical modelling. Run it with `python3 -m unittest discover -s corpus -v`, then `python3 -m corpus.scripts.ingest --manifest corpus/data/manifest.json --corpus-dir corpus`.
+
+## Screenshot ingestion and the plain-language explainer
+
+See [docs/screenshot-ingestion-and-explainer.md](docs/screenshot-ingestion-and-explainer.md). The caller supplies a screenshot record (a JSON object with a transcription of what the screenshot shows); the module records what was supplied and what was missing, computes a SHA-256 of the image file when one is given, assigns a best-evidence tier 0–3 (mirroring Causation's intake module), and runs the supplied transcription through the corpus annotator. There is **no OCR** — the transcription is as supplied by the caller, and **no authenticity claim** is made. The explainer then renders the result for a non-technical reader in seven sections — Original statement, Action structure, Information source, Evidence, Narrative changes, Uncertainty, Next steps — with the limits and the guardrail stated. It is rule-based and template-driven, not a language model, and it cannot add new knowledge. A second record can be compared to show narrative changes between accounts.
+
+```sh
+python3 -m screenshot.ingest --input record.json --out ingested.json
+python3 -m screenshot.explain --input ingested.json
+python3 -m screenshot.explain --input first.json --compare second.json
+python3 -m unittest discover -s screenshot -v   # 39 tests
+```
 
 ## The Python bridge (complementary, second language)
 
