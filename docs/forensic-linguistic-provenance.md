@@ -12,9 +12,11 @@
 
 ## Why this was built — in plain words
 
-I'm curious about how people think. The words people choose — their
-lexicon — and the verbs they use say a lot about the person, and
-about the feeling they feel.
+I'm curious about how people think. Lexical choices, grammatical
+structures, and action verbs provide observable evidence about how a
+person constructs and communicates an account. Their relationship to
+stable individual characteristics and emotional states must be
+established empirically.
 
 When someone tells you something happened, they don't just hand you
 the facts. They choose which words to use, who did what, how sure
