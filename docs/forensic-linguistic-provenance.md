@@ -10,6 +10,36 @@
 > The combined subject could be called forensic linguistic analysis
 > of allegation provenance and narrative construction.
 
+## Why this was built — in plain words
+
+I'm curious about how people think. The words people choose — their
+lexicon — and the verbs they use say a lot about the person, and
+about the feeling they feel.
+
+When someone tells you something happened, they don't just hand you
+the facts. They choose which words to use, who did what, how sure
+they sound, and where they say they learned it. Those choices leave
+a pattern. This project reads that pattern: how the account is told,
+where the information supposedly came from, and how actions and
+responsibility are described.
+
+It does not read whether the account is true. A confident story can
+be wrong, and a hesitant story can be right. What it does is keep
+the telling separate from the truth of the telling, so the telling
+itself can be studied honestly.
+
+One thing to be clear about: stylometry is already a whole
+established thing. The way people characteristically use words has
+been studied for decades — see Pennebaker, Mehl & Niederhoffer
+(2003), a review of earlier text-analysis work. The other sources in
+§6 below cover the other two layers, not the history of stylometry.
+This project does not invent stylometry. What this project adds is
+combining it with source monitoring and action-verb analysis, so the
+three are read together instead of separately: how someone usually
+writes, where they say their information came from, and how they
+describe what happened. That combination is the proposal here, not
+an established finding.
+
 ## 1. Connect the three research layers
 
 ### Layer 1 — Stylometric baseline
