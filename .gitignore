@@ -158,3 +158,6 @@ corpus/data/raw/
 corpus/data/processed/
 corpus/data/annotated/
 corpus/data/metadata/
+
+# Ruff cache
+.ruff_cache/

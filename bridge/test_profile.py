@@ -3,7 +3,6 @@
 Run from the repo root:  python3 -m unittest discover -s bridge -v
 """
 
-import json
 import pathlib
 import unittest
 

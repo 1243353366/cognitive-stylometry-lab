@@ -1,0 +1,50 @@
+# Validation gate. Install once with `pip install pre-commit`, then
+# `pre-commit install`. Run everything with `pre-commit run --all-files`.
+# All hooks are free and open source. The live-page checks (WAVE, W3C
+# HTML/CSS validators, PageSpeed Insights) run against the public URL
+# after GitHub Pages is enabled; they cannot run pre-commit.
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: check-json
+      - id: check-yaml
+      - id: check-merge-conflict
+      - id: detect-private-key
+      - id: end-of-file-fixer
+      - id: trailing-whitespace
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.6
+    hooks:
+      - id: ruff-check
+  - repo: https://github.com/sqlfluff/sqlfluff
+    rev: 4.6.0
+    hooks:
+      - id: sqlfluff-lint
+  - repo: https://github.com/DavidAnson/markdownlint-cli2
+    rev: v0.24.2
+    hooks:
+      - id: markdownlint-cli2
+  - repo: https://github.com/pre-commit/mirrors-eslint
+    rev: v10.16.0
+    hooks:
+      - id: eslint
+        additional_dependencies:
+          - "eslint@10.16.0"
+  - repo: local
+    hooks:
+      - id: node-check
+        name: node --check script.js
+        entry: node --check script.js
+        language: system
+        files: ^script\.js$
+        pass_filenames: false
+      - id: python-tests
+        name: python unit tests (bridge, screenshot, corpus)
+        entry: >-
+          sh -c 'python3 -m unittest discover -s bridge -p "test_*.py" &&
+          python3 -m unittest discover -s screenshot -p "test_*.py" &&
+          python3 -m unittest discover -s corpus -p "test_*.py"'
+        language: system
+        files: (\.py$|^corpus/data/manifest\.json$|^corpus/database/schema\.sql$|^corpus/schemas/)
+        pass_filenames: false

@@ -181,9 +181,8 @@ def parse_record(record: dict, base_dir: Path | None = None) -> dict:
     # supplied value. The same blank check applies to every required
     # or recommended field.
     for field in ("screenshot_id", "supplied_by", "source_claim"):
-        if not str(record.get(field, "") or "").strip():
-            if field not in missing:
-                missing.append(field)
+        if not str(record.get(field, "") or "").strip() and field not in missing:
+            missing.append(field)
     # "transcription" is alias-aware: a "text" field counts. A blank
     # transcription is reported below as "transcription is empty".
     transcription = resolve_text(record)

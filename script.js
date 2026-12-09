@@ -1,7 +1,7 @@
 const fileInput = document.getElementById('fileInput');
 const fileList = document.getElementById('fileList');
 const analyzeBtn = document.getElementById('analyzeBtn');
-const status = document.querySelector('.status');
+const statusEl = document.querySelector('.status');
 
 // The stacked profile, in the browser. Mirrors bridge/profile.py
 // (LAYERS) and docs/stacked-profile.md — keep all three in sync.
@@ -80,29 +80,29 @@ const renderFiles = (files) => {
   });
 };
 
-if (fileInput && status) {
+if (fileInput && statusEl) {
   fileInput.addEventListener('change', (event) => {
     const files = event.target.files;
     renderFiles(files);
-    status.textContent = files && files.length > 0 ? `${files.length} files queued` : 'Ready';
+    statusEl.textContent = files && files.length > 0 ? `${files.length} files queued` : 'Ready';
   });
 }
 
-if (analyzeBtn && fileInput && status) {
+if (analyzeBtn && fileInput && statusEl) {
   analyzeBtn.addEventListener('click', () => {
     if (!fileInput.files || fileInput.files.length === 0) {
-      status.textContent = 'Select files first';
+      statusEl.textContent = 'Select files first';
       return;
     }
 
     // Demo only: no file is uploaded, read, or analysed. The timer
     // simulates the demo flow, and every state during it says so.
-    status.textContent = 'Demo running — no files are read or analysed';
+    statusEl.textContent = 'Demo running — no files are read or analysed';
     analyzeBtn.textContent = 'Demo running…';
     analyzeBtn.disabled = true;
 
     setTimeout(() => {
-      status.textContent = 'Demo complete — no analysis ran';
+      statusEl.textContent = 'Demo complete — no analysis ran';
       analyzeBtn.textContent = 'Run demo';
       analyzeBtn.disabled = false;
     }, 1200);

@@ -4,7 +4,6 @@ Standard library only. Run from the repo root:
     python3 -m unittest discover -s corpus -v
 """
 
-import hashlib
 import json
 import tempfile
 import unittest

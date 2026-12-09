@@ -15,7 +15,7 @@
   --success: #8ef0c8;
   --warning: #ffbb6a;
   --danger: #ff7d8f;
-  --shadow: rgba(5, 12, 18, 0.5);
+  --shadow: 0 18px 40px rgba(5, 12, 18, 0.5);
 }
 
 html {
@@ -274,6 +274,19 @@ input {
   background: linear-gradient(90deg, var(--warning), var(--danger));
 }
 
+/* Illustrative demo meter widths (see the note on the panel). */
+.meter .meter-fill-89 {
+  width: 89%;
+}
+
+.meter .meter-fill-76 {
+  width: 76%;
+}
+
+.meter .meter-fill-91 {
+  width: 91%;
+}
+
 .logo-strip {
   border-top: 1px solid rgba(162, 195, 232, 0.08);
   border-bottom: 1px solid rgba(162, 195, 232, 0.08);
@@ -453,8 +466,6 @@ input {
   border: 1px dashed rgba(123, 216, 255, 0.4);
   background: rgba(123, 216, 255, 0.03);
   border-radius: 18px;
-  padding: 20px;
-  cursor: pointer;
 }
 
 .dropzone input {
@@ -471,7 +482,10 @@ input {
 }
 
 .dropzone-inner {
+  display: block;
+  padding: 20px;
   text-align: center;
+  cursor: pointer;
 }
 
 .upload-icon {
@@ -486,17 +500,20 @@ input {
   font-size: 1.7rem;
 }
 
-.dropzone h3 {
+.dropzone-title {
+  display: block;
   margin: 0;
   font-size: 1.35rem;
+  font-weight: 700;
 }
 
-.dropzone p {
+.dropzone-text {
+  display: block;
   margin: 8px 0 12px;
   color: var(--muted);
 }
 
-.dropzone span {
+.dropzone .browse-btn {
   display: inline-block;
   padding: 0.7rem 1rem;
   border-radius: 10px;

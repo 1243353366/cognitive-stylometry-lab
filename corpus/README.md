@@ -9,7 +9,7 @@ Design doc: [`docs/corpus-and-database.md`](https://github.com/1243353366/cognit
 
 ## Layout
 
-- `database/schema.sql` — PostgreSQL schema (9 tables). Apply with `psql -d allegation_linguistics -f corpus/database/schema.sql`.
+- `database/schema.sql` — PostgreSQL schema (10 tables). Apply with `psql -d allegation_linguistics -f corpus/database/schema.sql`.
 - `scripts/ingest.py` — ingestion: raw copy (never overwritten), normalized processed copy, segments, rule-based annotations, metadata.
 - `scripts/normalize.py` — NFC + whitespace normalization, with a recorded list of changes.
 - `scripts/annotate.py` — rule-based demo annotator (verb semantics, agency, modality, tense/aspect, source attribution, part of speech, stylometry, evidential status). Every annotation is marked `rule-based-demo`, confidence `low`. spaCy is planned, not yet wired in — there is no POS tagging beyond a word-list heuristic yet. Narrative structure and transformation are not emitted by the segment annotator (human annotation and version-level data respectively).

@@ -1,0 +1,10 @@
+config:
+  # Long lines are intentional: the docs are prose and tables, and
+  # hard-wrapping them would churn every file without improving the
+  # rendered result.
+  MD013: false
+  # Reference lists continue numbering across subheadings on purpose
+  # (e.g. Further Reading 1-30), so list prefixes are not restarted.
+  MD029: false
+  # Bold lead-ins are used as labels inside sections, not as headings.
+  MD036: false

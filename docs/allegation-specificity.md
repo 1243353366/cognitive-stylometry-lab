@@ -81,6 +81,7 @@ Separate three constructs that are often mistakenly treated as one:
 | Memory conformity (the author's term for this framing — no source cited for it here) | Has another person's account influenced what the individual now remembers? |
 
 The third is particularly important for rumor propagation.
+
 * **Narrative change over time:** A study published online in 2014 of 147 sets of allegation statements examined how details changed across retellings. It illustrates why ordinary memory variation must be distinguished from direct contradiction. [Peace et al., "Tall Tales Across Time: Narrative Analysis of True and False Allegations," *Journal of Investigative Psychology and Offender Profiling* 12:171–184 (published online 17 June 2014; journal volume dated 2015), DOI: 10.1002/jip.1421.](https://doi.org/10.1002/jip.1421) True allegations contained more consistent details, omissions, and commissions, with variable rates of change; direct contradictions were more prevalent in false allegations, and false claims were more stable over time, suggesting "script-like" processing. (The page range is as supplied and was not independently verified — the full text was not available to the reviewer.)
 
 One important caution: a person can be truthful and vague, inconsistent, or unable to recall details. A fabricated account can be extremely specific. Trauma, age, language, interview conditions, and memory all affect reporting.

@@ -8,7 +8,10 @@
 -- guarantee anonymity.
 --
 -- This file is not executed by the repo's test suite (no PostgreSQL
--- server is assumed). The tests check it statically. To apply:
+-- server is assumed); the tests check it statically. It was executed
+-- against PostgreSQL 16.2 on 2026-12-08 (all 10 tables created, and
+-- a second run succeeded; IF NOT EXISTS makes re-running safe, but
+-- changed definitions are not applied). To apply:
 --   psql -d allegation_linguistics -f corpus/database/schema.sql
 
 BEGIN;
@@ -25,7 +28,7 @@ CREATE TABLE IF NOT EXISTS events (
     event_id TEXT PRIMARY KEY,
     event_type TEXT NOT NULL DEFAULT '',
     event_date_precision TEXT NOT NULL DEFAULT 'unknown'
-        CHECK (event_date_precision IN ('exact', 'day', 'month', 'year', 'unknown'))
+    CHECK (event_date_precision IN ('exact', 'day', 'month', 'year', 'unknown'))
 );
 
 CREATE TABLE IF NOT EXISTS documents (
@@ -33,11 +36,11 @@ CREATE TABLE IF NOT EXISTS documents (
     participant_id TEXT NOT NULL REFERENCES participants (participant_id),
     event_id TEXT REFERENCES events (event_id),
     document_type TEXT NOT NULL DEFAULT ''
-        CHECK (document_type IN ('baseline', 'first_account', 'retelling', 'transformation', 'other')),
+    CHECK (document_type IN ('baseline', 'first_account', 'retelling', 'transformation', 'other')),
     genre TEXT NOT NULL DEFAULT '',
     language TEXT NOT NULL DEFAULT 'en',
     source_category TEXT NOT NULL DEFAULT 'unknown'
-        CHECK (source_category IN ('firsthand', 'hearsay', 'inference', 'mixed', 'unknown')),
+    CHECK (source_category IN ('firsthand', 'hearsay', 'inference', 'mixed', 'unknown')),
     created_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 
@@ -46,7 +49,7 @@ CREATE TABLE IF NOT EXISTS versions (
     document_id TEXT NOT NULL REFERENCES documents (document_id),
     parent_version_id TEXT REFERENCES versions (version_id),
     transformation_type TEXT NOT NULL DEFAULT 'original'
-        CHECK (transformation_type IN ('original', 'translation', 'paraphrase', 'revision', 'retelling')),
+    CHECK (transformation_type IN ('original', 'translation', 'paraphrase', 'revision', 'retelling')),
     raw_path TEXT NOT NULL,
     processed_path TEXT NOT NULL,
     sha256 TEXT NOT NULL,
@@ -74,7 +77,7 @@ CREATE TABLE IF NOT EXISTS annotations (
     value TEXT NOT NULL,
     annotator_id TEXT NOT NULL DEFAULT 'rule-based-demo',
     confidence TEXT NOT NULL DEFAULT 'low'
-        CHECK (confidence IN ('low', 'medium', 'high')),
+    CHECK (confidence IN ('low', 'medium', 'high')),
     created_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 

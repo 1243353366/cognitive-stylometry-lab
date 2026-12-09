@@ -268,8 +268,10 @@ def explain(ingested: dict) -> dict:
         "information_source": _information_source(ingested),
         "evidence": _evidence(ingested),
         "narrative_changes": [
-            "Only one account was supplied, so no changes between "
-            "accounts can be shown. Supply a second account to compare."
+            (
+                "Only one account was supplied, so no changes between "
+                "accounts can be shown. Supply a second account to compare."
+            )
         ],
         "uncertainty": _uncertainty(ingested),
         "next_steps": _next_steps(ingested),

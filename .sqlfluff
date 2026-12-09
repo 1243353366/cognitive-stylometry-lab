@@ -1,0 +1,8 @@
+[sqlfluff]
+dialect = postgres
+# Long CHECK constraint lines are kept on one line for readability.
+max_line_length = 120
+# references.keywords: `language`, `text`, and `value` are
+# non-reserved words in PostgreSQL and are part of the documented
+# schema; renaming them to satisfy the linter would break the API.
+exclude_rules = references.keywords

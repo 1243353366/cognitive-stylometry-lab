@@ -162,7 +162,7 @@ The three-layer synthesis is in [docs/forensic-linguistic-provenance.md](docs/fo
 
 ## Corpus and database
 
-See [docs/corpus-and-database.md](docs/corpus-and-database.md) and the working implementation in [`corpus/`](corpus/README.md): a research corpus (UTF-8 text files, never overwritten) plus a PostgreSQL database recording provenance, annotations, and analysis (9 tables). Four collections — baseline, first-account, retelling, transformation — with a pilot target of ~120 samples, separate annotation layers (source attribution kept separate from evidential status), and a build order that puts the codebook and schema before any statistical modelling. Run it with `python3 -m unittest discover -s corpus -v`, then `python3 -m corpus.scripts.ingest --manifest corpus/data/manifest.json --corpus-dir corpus`.
+See [docs/corpus-and-database.md](docs/corpus-and-database.md) and the working implementation in [`corpus/`](corpus/README.md): a research corpus (UTF-8 text files, never overwritten) plus a PostgreSQL database recording provenance, annotations, and analysis (10 tables). Four collections — baseline, first-account, retelling, transformation — with a pilot target of ~120 samples, separate annotation layers (source attribution kept separate from evidential status), and a build order that puts the codebook and schema before any statistical modelling. Run it with `python3 -m unittest discover -s corpus -v`, then `python3 -m corpus.scripts.ingest --manifest corpus/data/manifest.json --corpus-dir corpus`.
 
 ## Screenshot ingestion and the plain-language explainer
 
@@ -212,9 +212,34 @@ similar outwardly while having different mechanisms.
 - The upload demo lists file names and sizes locally. Nothing leaves
   the browser.
 
+## Validation
+
+Free, open-source checks gate commits via pre-commit
+(`.pre-commit-config.yaml`): Ruff for Python, SQLFluff (PostgreSQL
+dialect) for the schema, markdownlint for the docs, JSON/YAML syntax,
+private-key detection, ESLint and `node --check` for `script.js`,
+and the 81
+Python unit tests (bridge, screenshot, corpus). Enable with
+`pip install pre-commit && pre-commit install` (needs `node`,
+`python3`, and `sh` on PATH for the local hooks); run everything
+with `pre-commit run --all-files`.
+
+The corpus schema was executed against PostgreSQL 16.2 on
+2026-12-08: all 10 tables created, and a second run succeeded
+(`IF NOT EXISTS` throughout, so re-running is safe, though it will
+not apply changed table definitions). The test suite still checks it statically only,
+because no PostgreSQL server is assumed.
+
+HTML and CSS are not gated locally (no Node project in this repo);
+they were checked with html-validate, stylelint, and axe on
+2026-12-08. Live-page checks (WAVE, the W3C HTML and CSS
+validators, PageSpeed Insights) run against the public URL once
+GitHub Pages is enabled; they cannot run pre-commit.
+
 ## Known limitations
 
-- No automated tests, linting, or CI for the site itself; the Python bridge has 24 unit tests (`bridge/test_profile.py`).
+- No CI yet; validation is the local pre-commit gate above, plus the
+  live-page checks once Pages is enabled.
 - No real stylometry, PDF parsing, or upload endpoint.
 - There is no booking system; the header button is labelled "Try the
   demo" and scrolls to the upload / intake section.

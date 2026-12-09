@@ -138,9 +138,9 @@ record every transformation.
 
 The LADAL corpus-compilation tutorial provides a practical workflow
 for cleaning, organizing, annotating, and validating corpus data.
-(Link as supplied: https://ladal.edu.au/tutorials/repro/repro.html —
+(Link as supplied: <https://ladal.edu.au/tutorials/repro/repro.html> —
 checked 2026-12-07, it redirects to
-https://ladal.edu.au/tutorials/reproducibility/reproducibility.html.)
+<https://ladal.edu.au/tutorials/reproducibility/reproducibility.html>.)
 
 ## 5. Recommended technology
 

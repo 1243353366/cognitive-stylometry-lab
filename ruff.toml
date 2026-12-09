@@ -1,0 +1,10 @@
+# Ruff configuration. Lint only; formatting is not enforced, so the
+# existing hand-wrapped style stays readable in diffs.
+[lint]
+ignore = [
+    # TRY004: the screenshot modules deliberately raise ValueError for
+    # malformed caller-supplied records (including a non-integer tier
+    # read from arbitrary JSON), so CLI users get one readable error
+    # type. Tests assert ValueError for the malformed-tier case.
+    "TRY004",
+]

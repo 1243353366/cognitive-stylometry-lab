@@ -1,7 +1,6 @@
 """Tests for screenshot ingestion and the plain-language explainer."""
 
 import hashlib
-import json
 import tempfile
 import unittest
 from pathlib import Path
