@@ -10,8 +10,8 @@ screenshot uploads.
 > in the browser — selecting files only lists their names and sizes
 > locally, and "Run demo" runs a timed demo state that says so
 > throughout. There is no backend and no language model. GitHub Pages
-> is not currently enabled for this repo — the Pages URL returned 404
-> on 2026-12-07 — so view it locally (below) or in the repo itself.
+> is enabled (manually, 2026-12-09):
+> <https://1243353366.github.io/cognitive-stylometry-lab/>
 
 ## Who this is for
 
@@ -43,7 +43,7 @@ Every output sorts into four buckets — **said / known / inferred /
 unknown** — and the layers exist to serve those buckets. Inferred
 items are labelled as inferred and never upgraded to known; unknowns
 stay unknown until new evidence arrives. The public-facing output
-renders those buckets as seven sections: Original statement, Action
+renders those buckets as a summary plus seven sections: Original statement, Action
 structure, Information source, Evidence, Narrative changes,
 Uncertainty, Next steps.
 
@@ -123,9 +123,9 @@ python3 -m http.server 8000
 | `docs/allegation-specificity.md` | Allegation structure and evidentiary specificity analysis — eight dimensions (granularity, contextual embedding, interaction detail, unusual details, source provenance, temporal stability, external verifiability, claim expansion), specificity vs. verifiability, CBCA / Reality Monitoring / narrative change, allegation genealogy and certainty inflation |
 | `docs/forensic-linguistic-provenance.md` | Forensic linguistic analysis of allegation provenance and narrative construction — three layers (stylometric baseline, narrative/source monitoring, action-verb/agency analysis), verb categories and feature matrix, stylometric control, experimental design, narrative agency drift |
 | `docs/corpus-and-database.md` | Research corpus and relational database — two connected systems (UTF-8 corpus + PostgreSQL provenance), four collections, annotation layers, pilot of ~120 samples, QA, build order |
-| `docs/screenshot-ingestion-and-explainer.md` | Screenshot ingestion and the plain-language explainer — caller-supplied records, best-evidence tiers 0–3, no OCR, no authenticity claim, seven public sections over the four buckets (said / known / inferred / unknown), guardrail and two audiences |
+| `docs/screenshot-ingestion-and-explainer.md` | Screenshot ingestion and the plain-language explainer — caller-supplied records, best-evidence tiers 0–3, no OCR, no authenticity claim, summary plus seven public sections over the four buckets (said / known / inferred / unknown), guardrail and two audiences |
 | `corpus/` | Working implementation: PostgreSQL schema, Python ingestion pipeline (stdlib only), codebook, data dictionary, JSON schemas, synthetic sample data, 18 tests |
-| `screenshot/` | Screenshot ingestion (`ingest.py`: record, SHA-256, tiers, annotations of the supplied transcription) and the plain-language explainer (`explain.py`: rule-based, seven sections, limits and guardrail stated, plus two-record comparison) — 39 tests |
+| `screenshot/` | Screenshot ingestion (`ingest.py`: record, SHA-256, tiers, annotations of the supplied transcription) and the plain-language explainer (`explain.py`: rule-based, seven sections, limits and guardrail stated, plus summary and two-record comparison) — 52 tests |
 | `LICENSE` | MIT |
 
 ## The profiling tool this is working toward
@@ -166,13 +166,13 @@ See [docs/corpus-and-database.md](docs/corpus-and-database.md) and the working i
 
 ## Screenshot ingestion and the plain-language explainer
 
-See [docs/screenshot-ingestion-and-explainer.md](docs/screenshot-ingestion-and-explainer.md). The caller supplies a screenshot record (a JSON object with a transcription of what the screenshot shows); the module records what was supplied and what was missing, computes a SHA-256 of the image file when one is given, assigns a best-evidence tier 0–3 (mirroring Causation's intake module), and runs the supplied transcription through the corpus annotator. There is **no OCR** — the transcription is as supplied by the caller, and **no authenticity claim** is made. The explainer then renders the result for a non-technical reader in seven sections — Original statement, Action structure, Information source, Evidence, Narrative changes, Uncertainty, Next steps — with the limits and the guardrail stated. It is rule-based and template-driven, not a language model, and it cannot add new knowledge. A second record can be compared to show narrative changes between accounts.
+See [docs/screenshot-ingestion-and-explainer.md](docs/screenshot-ingestion-and-explainer.md). The caller supplies a screenshot record (a JSON object with a transcription of what the screenshot shows); the module records what was supplied and what was missing, computes a SHA-256 of the image file when one is given, assigns a best-evidence tier 0–3 (mirroring Causation's intake module), and runs the supplied transcription through the corpus annotator. There is **no OCR** — the transcription is as supplied by the caller, and **no authenticity claim** is made. The explainer then sums the whole record up in plain words — what was said, what is known, what is inferred, what remains unknown — and renders the result for a non-technical reader in seven sections — Original statement, Action structure, Information source, Evidence, Narrative changes, Uncertainty, Next steps — with the limits and the guardrail stated. It is rule-based and template-driven, not a language model, and it cannot add new knowledge. A second record can be compared to show narrative changes between accounts.
 
 ```sh
 python3 -m screenshot.ingest --input record.json --out ingested.json
 python3 -m screenshot.explain --input ingested.json
 python3 -m screenshot.explain --input first.json --compare second.json
-python3 -m unittest discover -s screenshot -v   # 39 tests
+python3 -m unittest discover -s screenshot -v   # 52 tests
 ```
 
 ## The Python bridge (complementary, second language)
@@ -218,7 +218,7 @@ Free, open-source checks gate commits via pre-commit
 (`.pre-commit-config.yaml`): Ruff for Python, SQLFluff (PostgreSQL
 dialect) for the schema, markdownlint for the docs, JSON/YAML syntax,
 private-key detection, ESLint and `node --check` for `script.js`,
-and the 81
+and the 94
 Python unit tests (bridge, screenshot, corpus). Enable with
 `pip install pre-commit && pre-commit install` (needs `node`,
 `python3`, and `sh` on PATH for the local hooks); run everything
@@ -233,19 +233,19 @@ because no PostgreSQL server is assumed.
 HTML and CSS are not gated locally (no Node project in this repo);
 they were checked with html-validate, stylelint, and axe on
 2026-12-08. Live-page checks (WAVE, the W3C HTML and CSS
-validators, PageSpeed Insights) run against the public URL once
-GitHub Pages is enabled; they cannot run pre-commit.
+validators, PageSpeed Insights) run against the public Pages URL;
+they cannot run pre-commit.
 
 ## Known limitations
 
-- No CI yet; validation is the local pre-commit gate above, plus the
-  live-page checks once Pages is enabled.
+- No CI yet; validation is the local pre-commit gate above, plus
+  live-page checks against the Pages URL.
 - No real stylometry, PDF parsing, or upload endpoint.
 - There is no booking system; the header button is labelled "Try the
   demo" and scrolls to the upload / intake section.
 - The landing-page doc links point at the GitHub repo view, not at
-  relative `.md` files, because GitHub Pages is not enabled and a
-  Pages deployment would convert `.md` to `.html`.
+  relative `.md` files, because a Pages deployment would convert
+  `.md` to `.html`.
 
 ---
 

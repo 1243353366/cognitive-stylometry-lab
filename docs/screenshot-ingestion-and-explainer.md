@@ -29,7 +29,7 @@ Five ordinary use cases, not niche intelligence problems:
    which is the reader-side support tool for this situation: a tool
    for someone reading a concerning message, not a bulk system for
    identifying people. This module builds on it — it ingests the
-   screenshot and explains the seven sections below — it does not
+   screenshot, sums it up, and explains the seven sections below — it does not
    duplicate or contradict it.
 5. **Someone is trying to understand why two people remember the
    same event differently.** One says "I saw him take the phone";
@@ -61,7 +61,7 @@ evidence provenance, with the more technical stylometry research
 underneath it:
 
 - **Ordinary people** who need help understanding complicated
-  communications. They see the seven sections below: what is
+  communications. They see the summary and the seven sections below: what is
   established, what is reported, and what is still uncertain. They
   do not see a 40-feature linguistic profile.
 - **Researchers and forensic linguists** who need rigorous
@@ -145,8 +145,19 @@ hash. The tier meanings already matched; the field names now do too.
 
 `python3 -m screenshot.explain --input ingested.json`
 
-The explainer takes an ingested record and explains it for a
-non-technical reader, in seven sections:
+The explainer takes an ingested record, sums the whole thing up in
+plain words, and explains it for a non-technical reader. The summary
+comes first, sorted by the central principle — **what was said**
+(the transcription, verbatim), **what is known** (facts about the
+record itself: what was supplied, the best-evidence tier, the hash —
+never facts about the event described), **what is inferred**
+(readings of the wording, labelled inferred and low-confidence), and
+**what remains unknown**. The summary sits alongside the seven
+sections below, not replacing them. It is rule-based and
+template-driven like the rest of the explainer — standard library
+only, not a language model and not AI — and it adds no new knowledge.
+
+The seven sections:
 
 | Section | What a person sees |
 | --- | --- |
@@ -226,7 +237,11 @@ Ingestion: tier 1 (screenshot only, cropped, no original, no hash),
 (perception: saw); the second as hearsay claimed (communication:
 told). Evidential status "unavailable" for both.
 
-The explainer renders this in the seven sections:
+The explainer renders the summary first (said: the two sentences;
+known: tier 1, no hash, nothing independently supports or disputes;
+inferred: across the segments, source claims observed include
+firsthand claimed and hearsay claimed; unknown: transcription
+accuracy, authenticity, truth), then the seven sections:
 
 - **Original statement:** the two sentences, quoted verbatim.
 - **Action structure:** the first segment's verbs are perception

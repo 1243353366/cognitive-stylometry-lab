@@ -12,7 +12,7 @@ non-technical reader, in seven sections:
 6. Uncertainty — what cannot responsibly be concluded.
 7. Next steps — what information or human support is needed.
 
-The seven sections are the public output. Underneath them sits the
+The summary and the seven sections are the public output. Underneath them sits the
 organizing principle — "Help people understand what was said, what
 is known, what is inferred, and what remains unknown" — which the
 sections map onto: the original statement is what was said; action
@@ -30,7 +30,7 @@ polished person might be fabricating. Someone experiencing suicidal
 thoughts needs human support, not a linguistic classification. The
 tool improves the quality of human judgment; it does not replace it.
 
-The public surface shows only these seven sections. The technical
+The public surface shows only the summary and these seven sections. The technical
 stylometry underneath — the annotator's full feature set, computed
 measurements like type-token ratio — is for researchers and forensic
 linguists, not for ordinary users. The public does not need to see a
@@ -44,6 +44,14 @@ model-backed explainer would be a different component, and would
 need its own honesty checks — chiefly, that it never upgrades an
 inference to a known — before it could be trusted with these
 sections.
+
+After ingestion, ``explain`` also sums the whole record up in a
+plain-language summary sorted by the same principle — what was said,
+what is known, what is inferred, what remains unknown — presented
+alongside the seven sections, not replacing them. The summary is
+rule-based and template-driven like the rest of this module: it
+restates the record and the annotator's labels and adds no new
+knowledge. It is not a language model and must not be called AI.
 
 ``compare(first, second)`` explains narrative changes between two
 ingested records of the same event (for example a first account and
@@ -85,11 +93,16 @@ GUARDRAIL = (
 
 
 def _values(segment: dict, category: str) -> list[str]:
+    annotations = segment.get("annotations", [])
+    if not isinstance(annotations, list):
+        return []
     return sorted(
         {
             ann["value"]
-            for ann in segment.get("annotations", [])
-            if ann.get("category") == category
+            for ann in annotations
+            if isinstance(ann, dict)
+            and ann.get("category") == category
+            and isinstance(ann.get("value"), str)
         }
     )
 
@@ -256,13 +269,155 @@ def _next_steps(ingested: dict) -> list[str]:
     return steps
 
 
+SUMMARY_METHOD = (
+    "Rule-based template summary (standard library only, not a "
+    "language model and not AI): it restates the supplied record "
+    "and the annotator's low-confidence labels, sorted by what was "
+    "said, what is known, what is inferred, and what remains "
+    "unknown. It adds no new knowledge."
+)
+
+
+def _summary(ingested: dict) -> dict:
+    """Sum the whole ingested record up in plain words.
+
+    Four buckets, in principle order. "Known" holds only facts about
+    the record itself (what was supplied, the tier, the hash) — never
+    facts about the event described. Readings of the wording stay in
+    "inferred", labelled as inferred. Anything the record cannot
+    settle stays in "unknown".
+    """
+    segments = ingested.get("segments", [])
+    said = [segment.get("text", "") for segment in segments if segment.get("text")]
+    if not said:
+        said = ["No transcription segments were supplied, so there is nothing quoted to sum up."]
+
+    tier = ingested.get("best_evidence", {})
+    # Caller-supplied labels are claims, not facts: quote them and
+    # mark them unverified, so the known bucket never speaks a
+    # caller's assertion in the tool's own voice.
+    supplied = (
+        f"The record was supplied with source claim "
+        f"{ingested.get('source_claim')!r}"
+        if ingested.get("source_claim")
+        else "The record was supplied with no source claim"
+    )
+    if ingested.get("supplied_by"):
+        supplied += f" by {ingested['supplied_by']!r}"
+    supplied += (
+        " (as supplied, not verified), with "
+        f"{len(segments)} transcribed segment(s)."
+    )
+    known = [
+        supplied,
+        f"Best-evidence tier {tier.get('tier')}"
+        + (f" — {tier['tier_label']}" if tier.get("tier_label") else "")
+        + ".",
+    ]
+    if ingested.get("file_hash"):
+        source = ingested.get("file_hash_source") or "as supplied by the caller — not checked against a file"
+        known.append(f"An image file SHA-256 is recorded ({source}).")
+    else:
+        known.append("No image file hash was supplied or computed.")
+    missing = ingested.get("missing")
+    if isinstance(missing, list) and missing:
+        known.append(
+            "Missing or flagged in the record: "
+            + "; ".join(str(item) for item in missing)
+            + "."
+        )
+    known.append(
+        "Nothing in this record independently supports or disputes "
+        "the claims in the text."
+    )
+
+    claims = sorted(
+        {
+            claim
+            for segment in segments
+            for claim in _values(segment, "source_attribution")
+            if claim != "unknown"
+        }
+    )
+    modalities = sorted(
+        {m for segment in segments for m in _values(segment, "modality")}
+    )
+    verbs = sorted(
+        {v for segment in segments for v in _values(segment, "verb_semantics")}
+    )
+    inferred = []
+    if claims:
+        inferred.append(
+            "Inferred, not established: across the segments, source "
+            "claims observed include "
+            + ", ".join(claims)
+            + " (readings of the wording, at low confidence; see "
+            "Information source for which segment carries which claim)."
+        )
+    else:
+        inferred.append(
+            "Inferred, not established: no source claim was observed "
+            "in the wording."
+        )
+    if modalities:
+        inferred.append(
+            "Inferred, not established: across the segments, modality "
+            "markers observed include "
+            + "; ".join(_MODALITY_WORDS.get(m, m) for m in modalities)
+            + " (each marker belongs to its own segment, not the "
+            "whole account)."
+        )
+    if verbs:
+        inferred.append(
+            "Inferred, not established: across the segments, the "
+            "action verbs used include "
+            + _plain_verbs(verbs)
+            + "."
+        )
+
+    unknown = _uncertainty(ingested)
+    # The summary is the surface most likely to be extracted on its
+    # own, so the human-support pointer travels with it, not only in
+    # Next steps: crisis material gets support, not classification.
+    unknown.append(
+        "If someone in this material is in distress, offer human "
+        "support — in the US, call or text 988; if there is immediate "
+        "danger, call 911."
+    )
+    return {
+        "method": SUMMARY_METHOD,
+        "said": said,
+        "known": known,
+        "inferred": inferred,
+        "unknown": unknown,
+    }
+
+
 def explain(ingested: dict) -> dict:
-    """Explain one ingested screenshot record in the seven sections."""
+    """Explain one ingested screenshot record.
+
+    Returns the plain-language summary (said / known / inferred /
+    unknown) alongside the seven sections.
+    """
     if not isinstance(ingested, dict):
         raise ValueError("ingested record must be a dict")
+    segments = ingested.get("segments", [])
+    if not isinstance(segments, list) or not all(
+        isinstance(segment, dict) for segment in segments
+    ):
+        raise ValueError(
+            "ingested record segments must be a list of objects; "
+            "re-ingest the record to produce a valid file"
+        )
+    if not isinstance(ingested.get("best_evidence", {}), dict):
+        raise ValueError(
+            "ingested record best_evidence must be an object; "
+            "re-ingest the record to produce a valid file"
+        )
     return {
         "screenshot_id": ingested.get("screenshot_id"),
         "principle": PRINCIPLE,
+        "summary": _summary(ingested),
         "original_statement": _original_statement(ingested),
         "action_structure": _action_structure(ingested),
         "information_source": _information_source(ingested),
@@ -387,6 +542,24 @@ def render_text(explanation: dict) -> str:
     """Render an explanation as plain text for a non-technical reader."""
     screenshot_id = explanation.get("screenshot_id") or "(no id supplied)"
     lines = [f"Screenshot {screenshot_id}", ""]
+    summary = explanation.get("summary")
+    if summary:
+        lines.append("Summary:")
+        lines.append(f"  {summary.get('method', SUMMARY_METHOD)}")
+        for label, key in (
+            ("What was said", "said"),
+            ("What is known", "known"),
+            ("What is inferred", "inferred"),
+            ("What remains unknown", "unknown"),
+        ):
+            lines.append(f"  {label}:")
+            items = summary.get(key, [])
+            if items:
+                for item in items:
+                    lines.append(f"    - {item}")
+            else:
+                lines.append("    - Nothing to show here.")
+        lines.append("")
     for heading, key in SECTIONS:
         lines.append(f"{heading}:")
         items = explanation.get(key, [])

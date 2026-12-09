@@ -319,5 +319,132 @@ class InferenceLabellingTests(unittest.TestCase):
         self.assertIn("no source claim was observed", text)
 
 
+class SummaryTests(unittest.TestCase):
+    def test_summary_buckets_in_principle_order(self):
+        explained = explain(parse_record(record()))
+        summary = explained["summary"]
+        self.assertEqual(
+            list(summary), ["method", "said", "known", "inferred", "unknown"]
+        )
+        self.assertIn(FIRST_ACCOUNT, summary["said"])
+        self.assertTrue(any("tier" in item.lower() for item in summary["known"]))
+        self.assertTrue(
+            all(item.startswith("Inferred, not established") for item in summary["inferred"])
+        )
+        self.assertTrue(any("true" in item for item in summary["unknown"]))
+
+    def test_summary_method_labelled_rule_based_not_ai(self):
+        summary = explain(parse_record(record()))["summary"]
+        self.assertIn("Rule-based template summary", summary["method"])
+        self.assertIn("not a language model and not AI", summary["method"])
+        self.assertIn("adds no new knowledge", summary["method"])
+
+    def test_hearsay_summary_known_does_not_claim_event(self):
+        explained = explain(parse_record(record(transcription=RETELLING)))
+        summary = explained["summary"]
+        known = " ".join(summary["known"])
+        self.assertNotIn("took the phone", known)
+        self.assertIn("Nothing in this record independently supports", known)
+        inferred = " ".join(summary["inferred"])
+        self.assertIn("hearsay claimed", inferred)
+
+    def test_empty_transcription_summary(self):
+        explained = explain(parse_record(record(transcription="")))
+        summary = explained["summary"]
+        self.assertIn("No transcription segments", summary["said"][0])
+        self.assertTrue(summary["unknown"])
+
+    def test_malformed_record_still_fails_readably(self):
+        with self.assertRaises(ValueError):
+            explain({"screenshot_id": "X", "best_evidence": {"tier": "1"}})
+        with self.assertRaises(ValueError):
+            explain("not a dict")
+
+    def test_crisis_content_gets_support_not_classification(self):
+        text = "I don't want to be here anymore. Nobody would miss me."
+        explained = explain(parse_record(record(transcription=text)))
+        rendered = render_text(explained)
+        self.assertIn("988", rendered)
+        self.assertIn("911", rendered)
+        # The guardrail governs the tool's own wording; "said" quotes
+        # the transcription verbatim and is excluded on purpose.
+        summary_text = " ".join(
+            item
+            for key in ("known", "inferred", "unknown")
+            for item in explained["summary"][key]
+        ).lower()
+        for banned in ("suicidal", "mentally ill", "dangerous", "credibility score"):
+            self.assertNotIn(banned, summary_text)
+
+    def test_summary_has_no_score_or_classification(self):
+        explained = explain(parse_record(record()))
+        summary = explained["summary"]
+        for key in ("known", "inferred", "unknown"):
+            for item in summary[key]:
+                self.assertNotRegex(item, r"\b\d+(\.\d+)?%")
+                self.assertNotIn("is lying", item)
+                self.assertNotIn("is trustworthy", item)
+
+
+    def test_caller_claims_quoted_not_spoken_as_known(self):
+        explained = explain(
+            parse_record(
+                record(
+                    source_claim="verified police evidence that he stole it",
+                    supplied_by="the court",
+                )
+            )
+        )
+        known = " ".join(explained["summary"]["known"])
+        self.assertIn("'verified police evidence that he stole it'", known)
+        self.assertIn("'the court'", known)
+        self.assertIn("as supplied, not verified", known)
+        self.assertNotIn("supplied as verified", known)
+
+    def test_mixed_source_aggregation_keeps_segment_scope(self):
+        text = "Someone told me he took it. I saw him leave. Maybe he will return."
+        explained = explain(parse_record(record(transcription=text)))
+        inferred = " ".join(explained["summary"]["inferred"])
+        self.assertIn("across the segments", inferred)
+        self.assertIn("which segment carries which claim", inferred)
+        self.assertIn("not the whole account", inferred)
+
+    def test_summary_carries_support_pointer(self):
+        summary = explain(parse_record(record()))["summary"]
+        unknown = " ".join(summary["unknown"])
+        self.assertIn("988", unknown)
+        self.assertIn("911", unknown)
+
+    def test_hash_mismatch_flagged_in_summary(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            image = Path(tmp) / "shot.png"
+            image.write_bytes(b"fake image bytes")
+            ingested = parse_record(
+                record(image_path="shot.png", file_hash="0" * 64),
+                base_dir=Path(tmp),
+            )
+        summary = explain(ingested)["summary"]
+        self.assertIn("does not match", " ".join(summary["known"]))
+
+    def test_malformed_shapes_fail_readably(self):
+        with self.assertRaises(ValueError):
+            explain({"segments": "not a list", "best_evidence": {"tier": 1}})
+        with self.assertRaises(ValueError):
+            explain({"segments": ["not a dict"], "best_evidence": {"tier": 1}})
+        with self.assertRaises(ValueError):
+            explain({"segments": [], "best_evidence": "not a dict"})
+
+    def test_render_puts_summary_before_seven_sections(self):
+        rendered = render_text(explain(parse_record(record())))
+        self.assertLess(rendered.index("Summary:"), rendered.index("Original statement:"))
+        for label in (
+            "What was said:",
+            "What is known:",
+            "What is inferred:",
+            "What remains unknown:",
+        ):
+            self.assertIn(label, rendered)
+
+
 if __name__ == "__main__":
     unittest.main()
