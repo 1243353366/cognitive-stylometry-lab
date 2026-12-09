@@ -125,7 +125,7 @@ python3 -m http.server 8000
 | `docs/corpus-and-database.md` | Research corpus and relational database — two connected systems (UTF-8 corpus + PostgreSQL provenance), four collections, annotation layers, pilot of ~120 samples, QA, build order |
 | `docs/screenshot-ingestion-and-explainer.md` | Screenshot ingestion and the plain-language explainer — caller-supplied records, best-evidence tiers 0–3, no OCR, no authenticity claim, summary plus seven public sections over the four buckets (said / known / inferred / unknown), guardrail and two audiences |
 | `corpus/` | Working implementation: PostgreSQL schema, Python ingestion pipeline (stdlib only), codebook, data dictionary, JSON schemas, synthetic sample data, 18 tests |
-| `screenshot/` | Screenshot ingestion (`ingest.py`: record, SHA-256, tiers, annotations of the supplied transcription) and the plain-language explainer (`explain.py`: rule-based, seven sections, limits and guardrail stated, plus summary and two-record comparison) — 52 tests |
+| `screenshot/` | Screenshot ingestion (`ingest.py`: record, SHA-256, tiers, annotations of the supplied transcription) and the plain-language explainer (`explain.py`: rule-based, seven sections, limits and guardrail stated, plus summary and two-record comparison, 200-word minimum) — 58 tests |
 | `LICENSE` | MIT |
 
 ## The profiling tool this is working toward
@@ -166,13 +166,13 @@ See [docs/corpus-and-database.md](docs/corpus-and-database.md) and the working i
 
 ## Screenshot ingestion and the plain-language explainer
 
-See [docs/screenshot-ingestion-and-explainer.md](docs/screenshot-ingestion-and-explainer.md). The caller supplies a screenshot record (a JSON object with a transcription of what the screenshot shows); the module records what was supplied and what was missing, computes a SHA-256 of the image file when one is given, assigns a best-evidence tier 0–3 (mirroring Causation's intake module), and runs the supplied transcription through the corpus annotator. There is **no OCR** — the transcription is as supplied by the caller, and **no authenticity claim** is made. The explainer then sums the whole record up in plain words — what was said, what is known, what is inferred, what remains unknown — and renders the result for a non-technical reader in seven sections — Original statement, Action structure, Information source, Evidence, Narrative changes, Uncertainty, Next steps — with the limits and the guardrail stated. It is rule-based and template-driven, not a language model, and it cannot add new knowledge. A second record can be compared to show narrative changes between accounts.
+See [docs/screenshot-ingestion-and-explainer.md](docs/screenshot-ingestion-and-explainer.md). The caller supplies a screenshot record (a JSON object with a transcription of what the screenshot shows); the module records what was supplied and what was missing, computes a SHA-256 of the image file when one is given, assigns a best-evidence tier 0–3 (mirroring Causation's intake module), and runs the supplied transcription through the corpus annotator. There is **no OCR** — the transcription is as supplied by the caller, and **no authenticity claim** is made. **Minimum sample: 200 words** — this method is meant for more than a couple of sentences, so a shorter transcription does not run and fails with "we need more context. Please provide a bigger sample." The landing page enforces the same minimum on typed text and text files, counted locally in the browser. The explainer then sums the whole record up in plain words — what was said, what is known, what is inferred, what remains unknown — and renders the result for a non-technical reader in seven sections — Original statement, Action structure, Information source, Evidence, Narrative changes, Uncertainty, Next steps — with the limits and the guardrail stated. It is rule-based and template-driven, not a language model, and it cannot add new knowledge. A second record can be compared to show narrative changes between accounts.
 
 ```sh
 python3 -m screenshot.ingest --input record.json --out ingested.json
 python3 -m screenshot.explain --input ingested.json
 python3 -m screenshot.explain --input first.json --compare second.json
-python3 -m unittest discover -s screenshot -v   # 52 tests
+python3 -m unittest discover -s screenshot -v   # 58 tests
 ```
 
 ## The Python bridge (complementary, second language)
@@ -218,7 +218,7 @@ Free, open-source checks gate commits via pre-commit
 (`.pre-commit-config.yaml`): Ruff for Python, SQLFluff (PostgreSQL
 dialect) for the schema, markdownlint for the docs, JSON/YAML syntax,
 private-key detection, ESLint and `node --check` for `script.js`,
-and the 94
+and the 100
 Python unit tests (bridge, screenshot, corpus). Enable with
 `pip install pre-commit && pre-commit install` (needs `node`,
 `python3`, and `sh` on PATH for the local hooks); run everything

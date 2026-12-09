@@ -141,6 +141,33 @@ record can genuinely move between the two projects: `text` or
 `transcribed_text` for the transcription, `sha256` for the file
 hash. The tier meanings already matched; the field names now do too.
 
+## Minimum sample: 200 words
+
+The method is meant for more than a couple of sentences. A sample
+under **200 words** does not run. Ingestion, the explainer, and
+comparison all fail with the same message:
+
+> we need more context. Please provide a bigger sample.
+
+Word counting is defined once and used everywhere (Python and the
+landing page): whitespace-separated tokens that contain at least one
+letter or digit. Hyphenated words count as one, numbers count, and
+punctuation-only tokens do not. Unspaced scripts (Chinese,
+Japanese) count as one token per unbroken run, so the minimum is
+effectively unreachable for unspaced prose — a known limit of a
+whitespace definition, stated rather than hidden. On the landing
+page, typed text and
+uploaded text files (`.txt`, `.md`) are counted locally in the
+browser; PDFs and screenshots cannot be word-counted on a static
+demo page, so the page says so and asks for pasted text or a text
+file. Nothing is uploaded or analysed on the page.
+
+The library functions take an explicit `enforce_minimum=False`
+opt-out for unit tests and research fixtures with deliberately short
+synthetic samples. The CLIs and the page always enforce. The corpus
+pipeline is a separate research entry point and does not apply this
+gate; its pilot documents are governed by the corpus codebook.
+
 ## The plain-language explainer
 
 `python3 -m screenshot.explain --input ingested.json`
@@ -227,6 +254,14 @@ honesty checks — chiefly, that it never upgrades an inference to a
 known — before it could be trusted with these sections.
 
 ## Worked example
+
+This example is deliberately short to show the mechanics in two
+sentences; as a real submission it is under the 200-word minimum
+and the CLIs would reject it. The same tension applies to the
+single-message use cases above — one threatening or crisis message
+is under the minimum and does not run. That is the rule as set: the
+method is meant for more than a couple of sentences, and short
+material needs a bigger sample around it, not an exception.
 
 Record (transcription as supplied by the caller):
 

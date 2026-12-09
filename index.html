@@ -484,14 +484,23 @@
               The strongest results come from longer samples, multiple sources, and comparable context. The right workflow does not stop at a single stylometric match.
             </p>
             <div class="note-box">
-              Recommended sample: 20–50 pages, 2–5 documents, or a transcript with timeline context and surrounding conversation.
+              Minimum sample: 200 words — this method is meant for more than a couple of sentences. Recommended: 20–50 pages, 2–5 documents, or a transcript with timeline context and surrounding conversation.
             </div>
             <div class="note-box">
-              Demo only: files are listed locally in your browser. Nothing is uploaded or analysed.
+              Demo only: typed text and text files are counted locally in your browser to check the 200-word minimum. Nothing is uploaded or analysed.
             </div>
           </div>
 
           <div class="upload-box">
+            <div class="sample-box">
+              <label class="sample-label" for="sampleText">Type or paste your sample</label>
+              <textarea id="sampleText" rows="6" aria-describedby="sampleHint sampleCount" placeholder="Paste at least 200 words of writing here…"></textarea>
+              <p class="sample-hint" id="sampleHint">Minimum 200 words. Counted locally in your browser; nothing is uploaded or analysed in this demo.</p>
+              <p class="sample-count" id="sampleCount">0 / 200 words</p>
+            </div>
+
+            <p class="or-divider" aria-hidden="true">or upload files</p>
+
             <div class="dropzone">
               <input id="fileInput" type="file" multiple accept=".pdf,image/*,.txt,.md">
               <label class="dropzone-inner" for="fileInput">
@@ -511,6 +520,8 @@
                 <li>No files selected</li>
               </ul>
             </div>
+
+            <p class="sample-error" id="sampleError" role="alert" tabindex="-1" hidden></p>
 
             <button type="button" class="btn btn-primary full-width" id="analyzeBtn">Run demo</button>
           </div>

@@ -2,6 +2,59 @@ const fileInput = document.getElementById('fileInput');
 const fileList = document.getElementById('fileList');
 const analyzeBtn = document.getElementById('analyzeBtn');
 const statusEl = document.querySelector('.status');
+const sampleText = document.getElementById('sampleText');
+const sampleCount = document.getElementById('sampleCount');
+const sampleError = document.getElementById('sampleError');
+
+// Minimum sample gate. The method is meant for more than a couple of
+// sentences: under 200 words does not run. Word counting matches
+// screenshot/ingest.py count_words: whitespace-separated tokens
+// containing at least one letter or digit (hyphenated = one word,
+// numbers count, punctuation-only tokens do not).
+const MIN_SAMPLE_WORDS = 200;
+const SAMPLE_TOO_SHORT_MESSAGE =
+  'we need more context. Please provide a bigger sample.';
+
+// Whitespace class matches Python str.split() exactly, so the page
+// and the backend count the same sample the same way.
+const countWords = (text, limit = MIN_SAMPLE_WORDS) => {
+  let count = 0;
+  for (const token of String(text || '').split(
+    // eslint-disable-next-line no-control-regex -- Python whitespace parity
+    /[\t\n\v\f\r \u001c-\u001f\u0085\u00a0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000]+/,
+  )) {
+    if (/[\p{L}\p{N}]/u.test(token)) {
+      count += 1;
+      if (count >= limit) break;
+    }
+  }
+  return count;
+};
+
+let fileWordCount = 0;
+let uncountableFiles = 0;
+let countingFiles = null;
+let selectionGeneration = 0;
+
+const totalWords = () =>
+  countWords(sampleText ? sampleText.value : '', Infinity) + fileWordCount;
+
+const updateSampleCount = () => {
+  if (sampleCount) {
+    sampleCount.textContent = `${totalWords()} / ${MIN_SAMPLE_WORDS} words`;
+  }
+  if (sampleError && !sampleError.hidden && totalWords() >= MIN_SAMPLE_WORDS) {
+    const hadFocus = document.activeElement === sampleError;
+    sampleError.hidden = true;
+    sampleError.textContent = '';
+    if (hadFocus && analyzeBtn) analyzeBtn.focus({ preventScroll: true });
+  }
+};
+
+if (sampleText) {
+  sampleText.addEventListener('input', updateSampleCount);
+  updateSampleCount();
+}
 
 // The stacked profile, in the browser. Mirrors bridge/profile.py
 // (LAYERS) and docs/stacked-profile.md — keep all three in sync.
@@ -87,26 +140,77 @@ const renderFiles = (files) => {
 };
 
 if (fileInput && statusEl) {
-  fileInput.addEventListener('change', (event) => {
-    const files = event.target.files;
+  fileInput.addEventListener('change', async (event) => {
+    const files = Array.from(event.target.files || []);
+    const generation = ++selectionGeneration;
     renderFiles(files);
+    fileWordCount = 0;
+    uncountableFiles = 0;
+    // Run demo awaits this, so a click during counting cannot read
+    // a stale partial total.
+    countingFiles = (async () => {
+      let counted = 0;
+      let uncountable = 0;
+    // Text files are read locally, only to count words against the
+    // minimum. Nothing is uploaded or analysed in this demo. PDFs
+    // and screenshots cannot be word-counted on this page.
+    for (const file of files) {
+      const isText =
+        file.type.startsWith('text/') || /\.(txt|md)$/i.test(file.name);
+      if (isText) {
+        try {
+          // Read at most the first megabyte: far more than 200
+          // words, and a huge file cannot hang the tab.
+          counted += countWords(await file.slice(0, 1000000).text());
+        } catch {
+          uncountable += 1;
+        }
+      } else {
+        uncountable += 1;
+      }
+    }
+      return { counted, uncountable };
+    })();
+    const result = await countingFiles;
+    // A newer selection supersedes this one; stale results must
+    // not overwrite its counts or status.
+    if (generation !== selectionGeneration) return;
+    fileWordCount = result.counted;
+    uncountableFiles = result.uncountable;
+    updateSampleCount();
     statusEl.textContent =
-      files && files.length > 0
+      files.length > 0
         ? `${files.length} file${files.length === 1 ? '' : 's'} queued`
         : 'Ready';
   });
 }
 
-if (analyzeBtn && fileInput && statusEl) {
-  analyzeBtn.addEventListener('click', () => {
-    if (!fileInput.files || fileInput.files.length === 0) {
-      statusEl.textContent = 'Select files first';
+if (analyzeBtn && statusEl) {
+  analyzeBtn.addEventListener('click', async () => {
+    if (countingFiles) await countingFiles;
+    if (totalWords() < MIN_SAMPLE_WORDS) {
+      if (sampleError) {
+        sampleError.textContent = SAMPLE_TOO_SHORT_MESSAGE;
+        sampleError.hidden = false;
+        sampleError.focus({ preventScroll: true });
+      }
+      // The alert + focus move announce the error; the status line
+      // only adds the uncountable-file explanation, never a repeat.
+      if (uncountableFiles > 0) {
+        statusEl.textContent =
+          'PDFs and screenshots cannot be word-counted in this demo — paste the text or add a .txt/.md file.';
+      }
       return;
     }
+    if (sampleError) {
+      sampleError.hidden = true;
+      sampleError.textContent = '';
+    }
 
-    // Demo only: no file is uploaded, read, or analysed. The timer
+    // Demo only: nothing is uploaded or analysed; typed text and
+    // text files were counted locally for the minimum. The timer
     // simulates the demo flow, and every state during it says so.
-    statusEl.textContent = 'Demo running — no files are read or analysed';
+    statusEl.textContent = 'Demo running — nothing is uploaded or analysed';
     analyzeBtn.textContent = 'Demo running…';
     analyzeBtn.disabled = true;
     // Disabling the focused button drops keyboard focus to <body>;

@@ -32,6 +32,13 @@ without its tier changing meaning:
   Even tier 3 is only "best evidence satisfied as far as this tool
   can assess" — a court decides admissibility.
 
+Minimum sample: the method is meant for more than a couple of
+sentences. A transcription under 200 words does not run — ingestion
+fails with "we need more context. Please provide a bigger sample."
+Word counting, here and on the landing page: whitespace-separated
+tokens that contain at least one letter or digit. Hyphenated words
+count as one, numbers count, punctuation-only tokens do not.
+
 Standard library only. Run from the repo root:
 
     python3 -m screenshot.ingest --input record.json --out ingested.json
@@ -53,13 +60,38 @@ REQUIRED_FIELDS = {"screenshot_id", "transcription"}
 # module writes "transcription", and "sha256" where it writes
 # "file_hash". Without these aliases a Causation record scored tier 0
 # here for having no text at all.
+MIN_SAMPLE_WORDS = 200
+SAMPLE_TOO_SHORT_MESSAGE = (
+    "we need more context. Please provide a bigger sample."
+)
+
+
+def count_words(text: str) -> int:
+    """Words in a sample: whitespace-separated tokens containing at
+    least one letter or digit. Hyphenated words count as one,
+    numbers count, punctuation-only tokens do not. The landing page
+    counts the same way."""
+    return sum(
+        1
+        for token in str(text or "").split()
+        if any(char.isalnum() for char in token)
+    )
+
+
 TEXT_ALIASES = ("transcription", "transcribed_text", "text")
 HASH_ALIASES = ("file_hash", "sha256")
 
 
 def resolve_text(record: dict) -> str:
     for field in TEXT_ALIASES:
-        value = str(record.get(field, "") or "")
+        value = record.get(field, "")
+        if value is None or value == "":
+            continue
+        if not isinstance(value, str):
+            raise ValueError(
+                f"screenshot record {field} must be text, "
+                f"not {type(value).__name__}"
+            )
         if value.strip():
             return value
     return ""
@@ -165,7 +197,11 @@ def best_evidence_tier(record: dict) -> dict:
     }
 
 
-def parse_record(record: dict, base_dir: Path | None = None) -> dict:
+def parse_record(
+    record: dict,
+    base_dir: Path | None = None,
+    enforce_minimum: bool = True,
+) -> dict:
     """Ingest one caller-supplied screenshot record.
 
     Returns the ingested record: supplied vs missing fields, file
@@ -173,6 +209,13 @@ def parse_record(record: dict, base_dir: Path | None = None) -> dict:
     transcription. The transcription is preserved verbatim and
     labelled as supplied by the caller — this module never claims to
     have read the image.
+
+    A transcription under MIN_SAMPLE_WORDS words raises ValueError
+    with SAMPLE_TOO_SHORT_MESSAGE: the method needs more than a
+    couple of sentences to say anything responsible. The explicit
+    enforce_minimum=False opt-out exists for unit tests and research
+    fixtures with deliberately short synthetic samples; the CLI and
+    the landing page always enforce.
     """
     if not isinstance(record, dict):
         raise ValueError("screenshot record must be a dict")
@@ -186,6 +229,8 @@ def parse_record(record: dict, base_dir: Path | None = None) -> dict:
     # "transcription" is alias-aware: a "text" field counts. A blank
     # transcription is reported below as "transcription is empty".
     transcription = resolve_text(record)
+    if enforce_minimum and count_words(transcription) < MIN_SAMPLE_WORDS:
+        raise ValueError(SAMPLE_TOO_SHORT_MESSAGE)
     if not transcription.strip() and "transcription" not in missing:
         missing.append("transcription is empty")
     file_hash = resolve_hash(record).strip()
@@ -225,6 +270,7 @@ def parse_record(record: dict, base_dir: Path | None = None) -> dict:
         "source_claim": record.get("source_claim"),
         "transcription": transcription,
         "transcription_source": "as supplied by the caller — no OCR, no verification",
+        "word_count": count_words(transcription),
         "image_path": image_path or None,
         "image_missing": image_missing,
         "file_hash": file_hash or None,
@@ -247,7 +293,10 @@ def main() -> None:
     args = parser.parse_args()
     input_path = Path(args.input)
     record = json.loads(input_path.read_text(encoding="utf-8"))
-    ingested = parse_record(record, base_dir=input_path.parent)
+    try:
+        ingested = parse_record(record, base_dir=input_path.parent)
+    except ValueError as error:
+        parser.exit(2, f"error: {error}\n")
     Path(args.out).write_text(json.dumps(ingested, indent=2) + "\n", encoding="utf-8")
     print(
         f"{ingested['screenshot_id']}: tier {ingested['best_evidence']['tier']} "

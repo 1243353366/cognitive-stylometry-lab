@@ -5,8 +5,35 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from screenshot.explain import compare, explain, render_text
-from screenshot.ingest import best_evidence_tier, parse_record
+from screenshot.explain import compare as _compare
+from screenshot.explain import explain as _explain
+from screenshot.explain import render_text
+from screenshot.ingest import (
+    MIN_SAMPLE_WORDS,
+    SAMPLE_TOO_SHORT_MESSAGE,
+    best_evidence_tier,
+    count_words,
+)
+from screenshot.ingest import parse_record as _parse_record
+
+
+# The 200-word minimum is enforced by default in the tool. These
+# unit fixtures are deliberately short synthetic samples that test
+# segment-level behaviour, so they use the documented explicit
+# opt-out; MinimumSampleTests below exercises the real default.
+def parse_record(*args, **kwargs):
+    kwargs.setdefault("enforce_minimum", False)
+    return _parse_record(*args, **kwargs)
+
+
+def explain(*args, **kwargs):
+    kwargs.setdefault("enforce_minimum", False)
+    return _explain(*args, **kwargs)
+
+
+def compare(*args, **kwargs):
+    kwargs.setdefault("enforce_minimum", False)
+    return _compare(*args, **kwargs)
 
 REPO = Path(__file__).resolve().parent.parent
 
@@ -444,6 +471,55 @@ class SummaryTests(unittest.TestCase):
             "What remains unknown:",
         ):
             self.assertIn(label, rendered)
+
+
+class MinimumSampleTests(unittest.TestCase):
+    def words(self, n):
+        return " ".join(["word"] * n)
+
+    def test_exact_message_and_minimum(self):
+        self.assertEqual(MIN_SAMPLE_WORDS, 200)
+        self.assertEqual(
+            SAMPLE_TOO_SHORT_MESSAGE,
+            "we need more context. Please provide a bigger sample.",
+        )
+
+    def test_199_words_rejected_200_runs(self):
+        with self.assertRaises(ValueError) as caught:
+            _parse_record(record(transcription=self.words(199)))
+        self.assertEqual(str(caught.exception), SAMPLE_TOO_SHORT_MESSAGE)
+        ingested = _parse_record(record(transcription=self.words(200)))
+        self.assertEqual(ingested["word_count"], 200)
+        explained = _explain(ingested)
+        self.assertIn("summary", explained)
+
+    def test_empty_and_whitespace_rejected(self):
+        for text in ("", "   \n\t  ", "— … !!!"):
+            with self.assertRaises(ValueError):
+                _parse_record(record(transcription=text))
+
+    def test_explain_and_compare_enforce_on_ingested(self):
+        short = parse_record(record())  # fixture opt-out
+        with self.assertRaises(ValueError) as caught:
+            _explain(short)
+        self.assertEqual(str(caught.exception), SAMPLE_TOO_SHORT_MESSAGE)
+        long = _parse_record(record(transcription=self.words(200)))
+        with self.assertRaises(ValueError):
+            _compare(long, short)
+
+    def test_non_text_transcription_rejected_not_stringified(self):
+        with self.assertRaises(ValueError):
+            _parse_record(record(transcription=["word"] * 200))
+
+    def test_word_counting_definition(self):
+        # Whitespace tokens with a letter or digit: hyphenated = 1,
+        # numbers count, punctuation-only does not.
+        self.assertEqual(count_words("well-known fact"), 2)
+        self.assertEqual(count_words("in 2026, 3 times"), 4)
+        self.assertEqual(count_words("hello — world … !"), 2)
+        self.assertEqual(count_words("don't stop"), 2)
+        self.assertEqual(count_words("café naïve"), 2)
+        self.assertEqual(count_words(""), 0)
 
 
 if __name__ == "__main__":

@@ -69,6 +69,12 @@ import argparse
 import json
 from pathlib import Path
 
+from screenshot.ingest import (
+    MIN_SAMPLE_WORDS,
+    SAMPLE_TOO_SHORT_MESSAGE,
+    count_words,
+)
+
 PRINCIPLE = (
     "Help people understand what was said, what is known, "
     "what is inferred, and what remains unknown."
@@ -393,11 +399,26 @@ def _summary(ingested: dict) -> dict:
     }
 
 
-def explain(ingested: dict) -> dict:
+def _enforce_minimum(ingested: dict) -> None:
+    segments = ingested.get("segments", [])
+    text = " ".join(
+        str(segment.get("text", ""))
+        for segment in segments
+        if isinstance(segment, dict)
+    ) or str(ingested.get("transcription", "") or "")
+    if count_words(text) < MIN_SAMPLE_WORDS:
+        raise ValueError(SAMPLE_TOO_SHORT_MESSAGE)
+
+
+def explain(ingested: dict, enforce_minimum: bool = True) -> dict:
     """Explain one ingested screenshot record.
 
     Returns the plain-language summary (said / known / inferred /
-    unknown) alongside the seven sections.
+    unknown) alongside the seven sections. A sample under
+    MIN_SAMPLE_WORDS words raises ValueError with
+    SAMPLE_TOO_SHORT_MESSAGE, same as ingestion; the explicit
+    enforce_minimum=False opt-out is for unit tests and research
+    fixtures, and the CLI always enforces.
     """
     if not isinstance(ingested, dict):
         raise ValueError("ingested record must be a dict")
@@ -414,6 +435,8 @@ def explain(ingested: dict) -> dict:
             "ingested record best_evidence must be an object; "
             "re-ingest the record to produce a valid file"
         )
+    if enforce_minimum:
+        _enforce_minimum(ingested)
     return {
         "screenshot_id": ingested.get("screenshot_id"),
         "principle": PRINCIPLE,
@@ -435,7 +458,9 @@ def explain(ingested: dict) -> dict:
     }
 
 
-def compare(first: dict, second: dict) -> dict:
+def compare(
+    first: dict, second: dict, enforce_minimum: bool = True
+) -> dict:
     """Explain narrative changes between two ingested records.
 
     Segments are aligned in order. Reported differences are observed
@@ -444,6 +469,9 @@ def compare(first: dict, second: dict) -> dict:
     """
     if not isinstance(first, dict) or not isinstance(second, dict):
         raise ValueError("both records must be dicts")
+    if enforce_minimum:
+        _enforce_minimum(first)
+        _enforce_minimum(second)
     first_segments = first.get("segments", [])
     second_segments = second.get("segments", [])
     changes = []
@@ -601,11 +629,16 @@ def main() -> None:
     parser.add_argument("--compare", help="Second ingested record JSON file to compare against --input")
     args = parser.parse_args()
     first = json.loads(Path(args.input).read_text(encoding="utf-8"))
-    if args.compare:
-        second = json.loads(Path(args.compare).read_text(encoding="utf-8"))
-        print(render_comparison_text(compare(first, second)), end="")
-    else:
-        print(render_text(explain(first)), end="")
+    try:
+        if args.compare:
+            second = json.loads(
+                Path(args.compare).read_text(encoding="utf-8")
+            )
+            print(render_comparison_text(compare(first, second)), end="")
+        else:
+            print(render_text(explain(first)), end="")
+    except ValueError as error:
+        parser.exit(2, f"error: {error}\n")
 
 
 if __name__ == "__main__":
