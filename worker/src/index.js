@@ -9,8 +9,8 @@
 //   no existence oracle, no enumerable access to others' data.
 // - Lose the token, lose access. Anonymous submission has no
 //   identity to recover against; the UI says so.
-// - Retention is RETENTION_DAYS (default 30, pending owner's final
-//   decision); expired submissions are deleted lazily on access
+// - Retention is RETENTION_DAYS (30 days, settled by the owner
+//   2026-12-09); expired submissions are deleted lazily on access
 //   and by the scheduled cleanup. Owners can delete anytime.
 // - Submitted text is never logged. Rate limiting stores only a
 //   hash of the client address.

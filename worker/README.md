@@ -42,8 +42,8 @@ the export.
   only its SHA-256 hash stored. Wrong/absent token and unknown ID
   return the identical 404 — no existence oracle. Lose the token,
   lose access; there is no account and no recovery.
-- Retention: `RETENTION_DAYS` in `wrangler.toml` (default 30,
-  pending the owner's final decision). Expired submissions are
+- Retention: `RETENTION_DAYS` in `wrangler.toml` — 30 days,
+  settled by the owner 2026-12-09. Expired submissions are
   deleted on access and by a daily scheduled cleanup. Owners can
   delete anytime with their token.
 - Submitted text is never logged. Rate limiting (30/hour per

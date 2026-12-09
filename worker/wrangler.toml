@@ -8,7 +8,8 @@ main = "src/index.js"
 compatibility_date = "2025-01-01"
 
 [vars]
-# Retention pending owner's final decision; submissions auto-delete
+# Retention settled at 30 days by the owner 2026-12-09; submissions
+# auto-delete
 # after this many days and owners can delete anytime before that.
 RETENTION_DAYS = "30"
 ALLOWED_ORIGINS = "https://1243353366.github.io,https://cognitive-stylometry-lab.aadishankar1999.workers.dev"
