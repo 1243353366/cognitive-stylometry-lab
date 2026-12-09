@@ -31,7 +31,13 @@ const countWords = (text, limit = MIN_SAMPLE_WORDS) => {
   return count;
 };
 
+// Backend base URL. Empty until the Worker is deployed; while empty
+// the page runs the 200-word check only and says so. Set this to the
+// deployed Worker origin (no trailing slash) to go live.
+const API_BASE = '';
+
 let fileWordCount = 0;
+let fileText = '';
 let uncountableFiles = 0;
 let countingFiles = null;
 let selectionGeneration = 0;
@@ -151,17 +157,26 @@ if (fileInput && statusEl) {
     countingFiles = (async () => {
       let counted = 0;
       let uncountable = 0;
-    // Text files are read locally, only to count words against the
-    // minimum. Nothing is uploaded or analysed in this demo. PDFs
-    // and screenshots cannot be word-counted on this page.
+      let collected = '';
+    // Text files are read locally to count words against the
+    // minimum and, when the backend is connected, to submit their
+    // text for analysis. PDFs and screenshots cannot be
+    // word-counted on this page.
     for (const file of files) {
       const isText =
         file.type.startsWith('text/') || /\.(txt|md)$/i.test(file.name);
+      if (isText && file.size > 1000000) {
+        // Never silently truncate and call the result the original.
+        uncountable += 1;
+        collected = '';
+        counted = 0;
+        return { counted, uncountable, collected, oversized: true };
+      }
       if (isText) {
         try {
-          // Read at most the first megabyte: far more than 200
-          // words, and a huge file cannot hang the tab.
-          counted += countWords(await file.slice(0, 1000000).text());
+          const content = await file.text();
+          counted += countWords(content, Infinity);
+          collected += (collected ? '\n\n' : '') + content;
         } catch {
           uncountable += 1;
         }
@@ -169,7 +184,7 @@ if (fileInput && statusEl) {
         uncountable += 1;
       }
     }
-      return { counted, uncountable };
+      return { counted, uncountable, collected, oversized: false };
     })();
     const result = await countingFiles;
     // A newer selection supersedes this one; stale results must
@@ -177,6 +192,12 @@ if (fileInput && statusEl) {
     if (generation !== selectionGeneration) return;
     fileWordCount = result.counted;
     uncountableFiles = result.uncountable;
+    fileText = result.collected;
+    if (result.oversized) {
+      statusEl.textContent =
+        'That text file is over 1 MB and was not read — paste a smaller excerpt of at least 200 words instead.';
+      return;
+    }
     updateSampleCount();
     statusEl.textContent =
       files.length > 0
@@ -207,21 +228,167 @@ if (analyzeBtn && statusEl) {
       sampleError.textContent = '';
     }
 
-    // Demo only: nothing is uploaded or analysed; typed text and
-    // text files were counted locally for the minimum. The timer
-    // simulates the demo flow, and every state during it says so.
-    statusEl.textContent = 'Demo running — nothing is uploaded or analysed';
-    analyzeBtn.textContent = 'Demo running…';
+    const submittedText = [sampleText ? sampleText.value : '', fileText]
+      .filter((part) => part && part.trim())
+      .join('\n\n');
+    if (new TextEncoder().encode(submittedText).length > 190000) {
+      statusEl.textContent =
+        'That sample is too large to submit (over ~190 KB of text). Submit a smaller excerpt of at least 200 words.';
+      return;
+    }
+    if (!API_BASE) {
+      statusEl.textContent =
+        'Minimum met. The backend is not deployed yet, so nothing was uploaded or analysed.';
+      return;
+    }
+    statusEl.textContent = 'Analyzing on the server…';
     analyzeBtn.disabled = true;
-    // Disabling the focused button drops keyboard focus to <body>;
-    // move it to the status so tab order resumes from here.
     statusEl.setAttribute('tabindex', '-1');
     statusEl.focus({ preventScroll: true });
-
-    setTimeout(() => {
-      statusEl.textContent = 'Demo complete — no analysis ran';
-      analyzeBtn.textContent = 'Run demo';
+    try {
+      const response = await fetch(`${API_BASE}/api/analyze`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ text: submittedText }),
+      });
+      const body = await response.json().catch(() => ({}));
+      if (!response.ok) {
+        statusEl.textContent = body.error || 'Analysis failed. Try again.';
+        return;
+      }
+      showResults(body.id, body.retrieval_token, body.export_text, body.expires_at);
+      statusEl.textContent =
+        'Analysis complete. Save your retrieval token below.';
+    } catch {
+      statusEl.textContent = 'Could not reach the backend. Try again.';
+    } finally {
       analyzeBtn.disabled = false;
-    }, 1200);
+    }
+  });
+}
+
+
+// --- Results, retrieval, export, delete ---------------------------
+
+const resultsBox = document.getElementById('resultsBox');
+const submissionIdEl = document.getElementById('submissionId');
+const retrievalTokenEl = document.getElementById('retrievalToken');
+const exportTextEl = document.getElementById('exportText');
+const resultsStatus = document.getElementById('resultsStatus');
+let currentSubmission = null;
+
+const showResults = (id, token, exportText, expiresAt) => {
+  currentSubmission = { id, token };
+  if (submissionIdEl) submissionIdEl.textContent = id;
+  if (retrievalTokenEl) retrievalTokenEl.textContent = token;
+  if (exportTextEl) exportTextEl.value = exportText;
+  const expiryNote = document.getElementById('expiryNote');
+  if (expiryNote) {
+    expiryNote.textContent = expiresAt
+      ? `Stored until ${new Date(expiresAt).toLocaleDateString()}, then deleted. Delete anytime with your token.`
+      : '';
+  }
+  if (resultsBox) {
+    resultsBox.hidden = false;
+    const reducedMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)',
+    ).matches;
+    resultsBox.scrollIntoView({
+      block: 'start',
+      behavior: reducedMotion ? 'auto' : 'smooth',
+    });
+    resultsBox.setAttribute('tabindex', '-1');
+    resultsBox.focus({ preventScroll: true });
+  }
+};
+
+const copyExportBtn = document.getElementById('copyExportBtn');
+if (copyExportBtn && exportTextEl) {
+  copyExportBtn.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(exportTextEl.value);
+      if (resultsStatus) resultsStatus.textContent = 'Export copied.';
+    } catch {
+      exportTextEl.select();
+      if (resultsStatus) {
+        resultsStatus.textContent =
+          'Copy failed — the export is selected, copy it manually.';
+      }
+    }
+  });
+}
+
+const deleteBtn = document.getElementById('deleteSubmissionBtn');
+if (deleteBtn) {
+  deleteBtn.addEventListener('click', async () => {
+    if (!API_BASE || !currentSubmission) return;
+    try {
+      const response = await fetch(
+        `${API_BASE}/api/submissions/${currentSubmission.id}`,
+        {
+          method: 'DELETE',
+          headers: { 'X-Retrieval-Token': currentSubmission.token },
+        },
+      );
+      if (resultsStatus) {
+        resultsStatus.textContent = response.ok
+          ? 'Submission deleted from the server.'
+          : 'Delete failed — submission not found.';
+      }
+      if (response.ok) {
+        currentSubmission = null;
+        if (retrievalTokenEl) retrievalTokenEl.textContent = '(deleted)';
+        if (resultsStatus) {
+          resultsStatus.textContent =
+            'Submission deleted from the server. The export above is now the only copy — copy it before leaving if you want to keep it.';
+        }
+      }
+    } catch {
+      if (resultsStatus) {
+        resultsStatus.textContent = 'Could not reach the backend.';
+      }
+    }
+  });
+}
+
+const retrieveBtn = document.getElementById('retrieveBtn');
+if (retrieveBtn) {
+  retrieveBtn.addEventListener('click', async () => {
+    const retrieveStatus = document.getElementById('retrieveStatus');
+    const id = document.getElementById('retrieveId')?.value.trim();
+    const token = document.getElementById('retrieveToken')?.value.trim();
+    if (!API_BASE) {
+      if (retrieveStatus) {
+        retrieveStatus.textContent =
+          'The backend is not deployed yet, so retrieval is unavailable.';
+      }
+      return;
+    }
+    if (!id || !token) {
+      if (retrieveStatus) {
+        retrieveStatus.textContent =
+          'Enter both the submission ID and your retrieval token.';
+      }
+      return;
+    }
+    try {
+      const response = await fetch(`${API_BASE}/api/submissions/${id}`, {
+        headers: { 'X-Retrieval-Token': token },
+      });
+      const body = await response.json().catch(() => ({}));
+      if (!response.ok) {
+        if (retrieveStatus) {
+          retrieveStatus.textContent =
+            'Not found. Check the ID and token — without the token, a submission cannot be retrieved.';
+        }
+        return;
+      }
+      showResults(body.id, token, body.export_text, body.expires_at);
+      if (retrieveStatus) retrieveStatus.textContent = 'Submission retrieved.';
+    } catch {
+      if (retrieveStatus) {
+        retrieveStatus.textContent = 'Could not reach the backend.';
+      }
+    }
   });
 }

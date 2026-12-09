@@ -516,6 +516,41 @@ main:focus {
   padding: 22px;
 }
 
+.results-box {
+  margin-top: 28px;
+  padding: 22px;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border);
+}
+
+.results-box textarea,
+.results-box input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 14px;
+  margin-bottom: 14px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: rgba(5, 12, 18, 0.48);
+  color: var(--text);
+  font: inherit;
+}
+
+.token-note {
+  color: var(--warning);
+}
+
+.token-line code {
+  overflow-wrap: anywhere;
+}
+
+.results-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
 .sample-box {
   margin-bottom: 6px;
 }
@@ -536,11 +571,6 @@ main:focus {
   color: var(--text);
   font: inherit;
   resize: vertical;
-}
-
-.sample-box textarea:focus-visible {
-  outline: 2px solid var(--primary);
-  outline-offset: 3px;
 }
 
 .sample-hint {
@@ -589,6 +619,14 @@ main:focus {
   outline: 2px solid var(--primary);
   outline-offset: 2px;
 }
+
+.sample-box textarea:focus-visible,
+.results-box textarea:focus-visible,
+.results-box input:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+}
+
 
 .dropzone-inner {
   display: block;

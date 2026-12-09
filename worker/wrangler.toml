@@ -1,0 +1,21 @@
+# Deploy-ready configuration. Nothing here is live until the owner
+# creates the D1 database, fills in database_id, and deploys with
+# their own Cloudflare account credentials.
+name = "cognitive-stylometry-lab"
+main = "src/index.js"
+compatibility_date = "2026-12-09"
+
+[vars]
+# Retention pending owner's final decision; submissions auto-delete
+# after this many days and owners can delete anytime before that.
+RETENTION_DAYS = "30"
+ALLOWED_ORIGINS = "https://1243353366.github.io"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "cognitive-stylometry-lab"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"
+migrations_dir = "migrations"
+
+[triggers]
+crons = ["17 3 * * *"]

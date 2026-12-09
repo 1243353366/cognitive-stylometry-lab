@@ -48,3 +48,10 @@ repos:
         language: system
         files: (\.py$|^corpus/data/manifest\.json$|^corpus/database/schema\.sql$|^corpus/schemas/)
         pass_filenames: false
+
+      - id: worker-tests
+        name: worker tests (api + python parity)
+        entry: node --test worker/test/api.test.mjs worker/test/parity.test.mjs
+        language: system
+        pass_filenames: false
+        files: ^worker/

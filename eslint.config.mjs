@@ -15,6 +15,7 @@ const browserGlobals = Object.fromEntries(
     "setInterval",
     "clearInterval",
     "fetch",
+    "TextEncoder",
     "localStorage",
     "sessionStorage",
     "navigator",
@@ -53,6 +54,30 @@ export default [
       "no-constant-condition": "error",
       "use-isnan": "error",
       "valid-typeof": "error",
+      eqeqeq: "error",
+    },
+  },
+  {
+    // Worker backend modules (ES modules, Workers runtime globals).
+    files: ["worker/src/*.js"],
+    languageOptions: {
+      ecmaVersion: 2022,
+      sourceType: "module",
+      globals: {
+        crypto: "readonly",
+        Request: "readonly",
+        Response: "readonly",
+        URL: "readonly",
+        btoa: "readonly",
+        TextEncoder: "readonly",
+        console: "readonly",
+      },
+    },
+    rules: {
+      "no-undef": "error",
+      "no-unused-vars": "error",
+      "no-redeclare": "error",
+      "no-unreachable": "error",
       eqeqeq: "error",
     },
   },

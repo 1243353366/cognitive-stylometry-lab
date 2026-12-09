@@ -238,6 +238,11 @@ they cannot run pre-commit.
 
 ## Known limitations
 
+- Backend (`worker/`): Cloudflare Worker + D1 analysis API with
+  owner retrieval by token and copy-paste export — deploy-ready and
+  tested locally, **not deployed yet**. The page runs the 200-word
+  check only until `API_BASE` is set to the deployed Worker origin.
+  See [worker/README.md](worker/README.md).
 - No CI yet; validation is the local pre-commit gate above, plus
   live-page checks against the Pages URL.
 - No real stylometry, PDF parsing, or upload endpoint.
