@@ -217,12 +217,22 @@ similar outwardly while having different mechanisms.
 
 ## Validation
 
+- Calibration pass 1 on synthetic samples (2026-12-09): 45 labelled
+  segments + 3 whole samples, ground truth by construction, no user
+  submissions ever used. Source accuracy 0.822 with zero false
+  claims (all 8 misses fall to "unknown"; majority-class baseline
+  0.533, claimed-class-only accuracy 0.619), agency recall 0.821,
+  modality recall 0.786, blind-rater agreement 0.87–1.00 pairwise.
+  Synthetic numbers, not real-world performance. See
+  [docs/calibration-pass-1.md](docs/calibration-pass-1.md); dataset
+  and runner in `calibration/`.
+
 Free, open-source checks gate commits via pre-commit
 (`.pre-commit-config.yaml`): Ruff for Python, SQLFluff (PostgreSQL
 dialect) for the schema, markdownlint for the docs, JSON/YAML syntax,
 private-key detection, ESLint and `node --check` for `script.js`,
-and the 100
-Python unit tests (bridge, screenshot, corpus). Enable with
+and the 104
+Python unit tests (bridge, screenshot, corpus, calibration). Enable with
 `pip install pre-commit && pre-commit install` (needs `node`,
 `python3`, and `sh` on PATH for the local hooks); run everything
 with `pre-commit run --all-files`.

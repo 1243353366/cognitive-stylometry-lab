@@ -40,13 +40,14 @@ repos:
         files: ^script\.js$
         pass_filenames: false
       - id: python-tests
-        name: python unit tests (bridge, screenshot, corpus)
+        name: python unit tests (bridge, screenshot, corpus, calibration)
         entry: >-
           sh -c 'python3 -m unittest discover -s bridge -p "test_*.py" &&
           python3 -m unittest discover -s screenshot -p "test_*.py" &&
-          python3 -m unittest discover -s corpus -p "test_*.py"'
+          python3 -m unittest discover -s corpus -p "test_*.py" &&
+          python3 -m unittest discover -s calibration -p "test_*.py"'
         language: system
-        files: (\.py$|^corpus/data/manifest\.json$|^corpus/database/schema\.sql$|^corpus/schemas/)
+        files: (\.py$|^corpus/data/manifest\.json$|^corpus/database/schema\.sql$|^corpus/schemas/|^calibration/)
         pass_filenames: false
 
       - id: worker-tests

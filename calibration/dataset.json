@@ -1,0 +1,576 @@
+{
+  "name": "calibration-pass-1-synthetic",
+  "boundary": "Synthetic samples only, ground truth known by construction. No real user submissions are used in calibration, ever: submissions are token-owned with 30-day retention, and that privacy architecture is not a data source.",
+  "engine": "Python annotator (corpus/scripts/annotate.py annotate_segment) + explainer (screenshot/explain.py); JS engine parity with Python is covered by worker parity tests, so Python results stand for both.",
+  "samples": [
+    {
+      "id": "seg-01",
+      "text": "I saw him take the phone from the table.",
+      "labels": {
+        "source": "firsthand claimed",
+        "agency_contains": [
+          "actor",
+          "experiencer"
+        ],
+        "modality_contains": []
+      },
+      "construction_note": "canonical"
+    },
+    {
+      "id": "seg-02",
+      "text": "We noticed the door standing open when we arrived.",
+      "labels": {
+        "source": "firsthand claimed",
+        "agency_contains": [
+          "actor",
+          "experiencer"
+        ],
+        "modality_contains": []
+      },
+      "construction_note": "canonical"
+    },
+    {
+      "id": "seg-03",
+      "text": "I heard the glass break in the next room.",
+      "labels": {
+        "source": "firsthand claimed",
+        "agency_contains": [
+          "actor",
+          "experiencer"
+        ],
+        "modality_contains": []
+      },
+      "construction_note": "bare heard = perception"
+    },
+    {
+      "id": "seg-04",
+      "text": "I watched him leave through the side gate.",
+      "labels": {
+        "source": "firsthand claimed",
+        "agency_contains": [
+          "actor"
+        ],
+        "modality_contains": []
+      },
+      "construction_note": "watched not in pattern"
+    },
+    {
+      "id": "seg-05",
+      "text": "My own eyes were on the register the whole time.",
+      "labels": {
+        "source": "firsthand claimed",
+        "agency_contains": [],
+        "modality_contains": []
+      },
+      "construction_note": "no pattern verb"
+    },
+    {
+      "id": "seg-06",
+      "text": "Standing there, the whole argument unfolded in front of me.",
+      "labels": {
+        "source": "firsthand claimed",
+        "agency_contains": [
+          "recipient"
+        ],
+        "modality_contains": []
+      },
+      "construction_note": "no I-verb"
+    },
+    {
+      "id": "seg-07",
+      "text": "She told me he took the phone from the table.",
+      "labels": {
+        "source": "hearsay claimed",
+        "agency_contains": [
+          "recipient"
+        ],
+        "modality_contains": []
+      },
+      "construction_note": "canonical told me"
+    },
+    {
+      "id": "seg-08",
+      "text": "I heard that he took the phone from the table.",
+      "labels": {
+        "source": "hearsay claimed",
+        "agency_contains": [
+          "actor"
+        ],
+        "modality_contains": []
+      },
+      "construction_note": "heard that"
+    },
+    {
+      "id": "seg-09",
+      "text": "Someone said the meeting had been cancelled.",
+      "labels": {
+        "source": "hearsay claimed",
+        "agency_contains": [],
+        "modality_contains": []
+      },
+      "construction_note": "someone said"
+    },
+    {
+      "id": "seg-10",
+      "text": "According to Sarah, he left before noon.",
+      "labels": {
+        "source": "hearsay claimed",
+        "agency_contains": [
+          "actor"
+        ],
+        "modality_contains": []
+      },
+      "construction_note": "according-to not in pattern"
+    },
+    {
+      "id": "seg-11",
+      "text": "My neighbor mentioned that the gate was left open.",
+      "labels": {
+        "source": "hearsay claimed",
+        "agency_contains": [],
+        "modality_contains": []
+      },
+      "construction_note": "mentioned not in pattern"
+    },
+    {
+      "id": "seg-12",
+      "text": "Word around the office is that the budget was cut.",
+      "labels": {
+        "source": "hearsay claimed",
+        "agency_contains": [],
+        "modality_contains": []
+      },
+      "construction_note": "rumor framing"
+    },
+    {
+      "id": "seg-13",
+      "text": "People are saying the manager resigned yesterday.",
+      "labels": {
+        "source": "hearsay claimed",
+        "agency_contains": [],
+        "modality_contains": []
+      },
+      "construction_note": "people are saying"
+    },
+    {
+      "id": "seg-14",
+      "text": "I thought he took the phone because he needed money.",
+      "labels": {
+        "source": "inference",
+        "agency_contains": [
+          "actor",
+          "experiencer"
+        ],
+        "modality_contains": []
+      },
+      "construction_note": "canonical"
+    },
+    {
+      "id": "seg-15",
+      "text": "We suspected the door had been forced.",
+      "labels": {
+        "source": "inference",
+        "agency_contains": [
+          "actor",
+          "experiencer"
+        ],
+        "modality_contains": []
+      },
+      "construction_note": "canonical"
+    },
+    {
+      "id": "seg-16",
+      "text": "I assumed she already knew about the change.",
+      "labels": {
+        "source": "inference",
+        "agency_contains": [
+          "actor"
+        ],
+        "modality_contains": []
+      },
+      "construction_note": "assumed"
+    },
+    {
+      "id": "seg-17",
+      "text": "It seemed to me that he was avoiding the question.",
+      "labels": {
+        "source": "inference",
+        "agency_contains": [
+          "recipient"
+        ],
+        "modality_contains": []
+      },
+      "construction_note": "seemed not in pattern"
+    },
+    {
+      "id": "seg-18",
+      "text": "Probably the package arrived while we were out.",
+      "labels": {
+        "source": "unknown",
+        "agency_contains": [
+          "actor"
+        ],
+        "modality_contains": [
+          "possible"
+        ]
+      },
+      "construction_note": "inference by modality only"
+    },
+    {
+      "id": "seg-19",
+      "text": "He must have left early, given the empty desk.",
+      "labels": {
+        "source": "unknown",
+        "agency_contains": [
+          "actor"
+        ],
+        "modality_contains": []
+      },
+      "construction_note": "must-have inference"
+    },
+    {
+      "id": "seg-20",
+      "text": "The meeting starts at nine in the morning.",
+      "labels": {
+        "source": "unknown",
+        "agency_contains": [],
+        "modality_contains": []
+      },
+      "construction_note": "neutral fact"
+    },
+    {
+      "id": "seg-21",
+      "text": "The report contains twelve pages and three tables.",
+      "labels": {
+        "source": "unknown",
+        "agency_contains": [],
+        "modality_contains": []
+      },
+      "construction_note": "neutral fact"
+    },
+    {
+      "id": "seg-22",
+      "text": "Rain fell on the roof throughout the night.",
+      "labels": {
+        "source": "unknown",
+        "agency_contains": [],
+        "modality_contains": []
+      },
+      "construction_note": "neutral"
+    },
+    {
+      "id": "seg-23",
+      "text": "He pushed her against the wall.",
+      "labels": {
+        "source": "unknown",
+        "agency_contains": [
+          "actor",
+          "recipient"
+        ],
+        "modality_contains": []
+      },
+      "construction_note": "active"
+    },
+    {
+      "id": "seg-24",
+      "text": "She was pushed against the wall by him.",
+      "labels": {
+        "source": "unknown",
+        "agency_contains": [],
+        "modality_contains": []
+      },
+      "construction_note": "passive with agent"
+    },
+    {
+      "id": "seg-25",
+      "text": "She was pushed against the wall.",
+      "labels": {
+        "source": "unknown",
+        "agency_contains": [],
+        "modality_contains": []
+      },
+      "construction_note": "passive agentless"
+    },
+    {
+      "id": "seg-26",
+      "text": "Mistakes were made during the rollout.",
+      "labels": {
+        "source": "unknown",
+        "agency_contains": [],
+        "modality_contains": []
+      },
+      "construction_note": "agentless classic"
+    },
+    {
+      "id": "seg-27",
+      "text": "They delivered the package to us.",
+      "labels": {
+        "source": "unknown",
+        "agency_contains": [
+          "actor",
+          "recipient"
+        ],
+        "modality_contains": []
+      },
+      "construction_note": "active"
+    },
+    {
+      "id": "seg-28",
+      "text": "The package was delivered yesterday.",
+      "labels": {
+        "source": "unknown",
+        "agency_contains": [],
+        "modality_contains": []
+      },
+      "construction_note": "passive agentless"
+    },
+    {
+      "id": "seg-29",
+      "text": "I gave them the keys at the front desk.",
+      "labels": {
+        "source": "unknown",
+        "agency_contains": [
+          "actor",
+          "recipient"
+        ],
+        "modality_contains": []
+      },
+      "construction_note": "active"
+    },
+    {
+      "id": "seg-30",
+      "text": "He definitely took the phone.",
+      "labels": {
+        "source": "unknown",
+        "agency_contains": [
+          "actor"
+        ],
+        "modality_contains": [
+          "certain"
+        ]
+      },
+      "construction_note": "canonical certain"
+    },
+    {
+      "id": "seg-31",
+      "text": "Clearly the door was forced open.",
+      "labels": {
+        "source": "unknown",
+        "agency_contains": [],
+        "modality_contains": [
+          "certain"
+        ]
+      },
+      "construction_note": "canonical certain"
+    },
+    {
+      "id": "seg-32",
+      "text": "Obviously he took the phone.",
+      "labels": {
+        "source": "unknown",
+        "agency_contains": [
+          "actor"
+        ],
+        "modality_contains": [
+          "certain"
+        ]
+      },
+      "construction_note": "obviously not a marker"
+    },
+    {
+      "id": "seg-33",
+      "text": "Undoubtedly she knew about it beforehand.",
+      "labels": {
+        "source": "unknown",
+        "agency_contains": [],
+        "modality_contains": [
+          "certain"
+        ]
+      },
+      "construction_note": "undoubtedly not a marker"
+    },
+    {
+      "id": "seg-34",
+      "text": "Maybe he took the phone by mistake.",
+      "labels": {
+        "source": "unknown",
+        "agency_contains": [
+          "actor"
+        ],
+        "modality_contains": [
+          "possible"
+        ]
+      },
+      "construction_note": "canonical possible"
+    },
+    {
+      "id": "seg-35",
+      "text": "Perhaps she left through the side gate.",
+      "labels": {
+        "source": "unknown",
+        "agency_contains": [],
+        "modality_contains": [
+          "possible"
+        ]
+      },
+      "construction_note": "perhaps not a marker"
+    },
+    {
+      "id": "seg-36",
+      "text": "He might return the keys tomorrow.",
+      "labels": {
+        "source": "unknown",
+        "agency_contains": [
+          "actor"
+        ],
+        "modality_contains": [
+          "possible"
+        ]
+      },
+      "construction_note": "might"
+    },
+    {
+      "id": "seg-37",
+      "text": "She planned to leave before the meeting ended.",
+      "labels": {
+        "source": "unknown",
+        "agency_contains": [],
+        "modality_contains": [
+          "intended"
+        ]
+      },
+      "construction_note": "planned"
+    },
+    {
+      "id": "seg-38",
+      "text": "He deliberately hid the letter from them.",
+      "labels": {
+        "source": "unknown",
+        "agency_contains": [
+          "actor",
+          "recipient"
+        ],
+        "modality_contains": [
+          "intended"
+        ]
+      },
+      "construction_note": "deliberately = intent"
+    },
+    {
+      "id": "seg-39",
+      "text": "If he returns, we would ask him directly.",
+      "labels": {
+        "source": "unknown",
+        "agency_contains": [
+          "actor"
+        ],
+        "modality_contains": [
+          "hypothetical"
+        ]
+      },
+      "construction_note": "if/would"
+    },
+    {
+      "id": "seg-40",
+      "text": "Suppose the gate was open all night.",
+      "labels": {
+        "source": "unknown",
+        "agency_contains": [],
+        "modality_contains": [
+          "hypothetical"
+        ]
+      },
+      "construction_note": "suppose"
+    },
+    {
+      "id": "seg-41",
+      "text": "Someone said he might have borrowed the car.",
+      "labels": {
+        "source": "hearsay claimed",
+        "agency_contains": [
+          "actor"
+        ],
+        "modality_contains": [
+          "possible"
+        ]
+      },
+      "construction_note": "rumor v1 hedged"
+    },
+    {
+      "id": "seg-42",
+      "text": "Someone said he took the car without asking.",
+      "labels": {
+        "source": "hearsay claimed",
+        "agency_contains": [
+          "actor"
+        ],
+        "modality_contains": []
+      },
+      "construction_note": "rumor v2 hedge dropped"
+    },
+    {
+      "id": "seg-43",
+      "text": "He definitely stole the car.",
+      "labels": {
+        "source": "unknown",
+        "agency_contains": [
+          "actor"
+        ],
+        "modality_contains": [
+          "certain"
+        ]
+      },
+      "construction_note": "rumor v3 certainty inflated, source dropped"
+    },
+    {
+      "id": "seg-44",
+      "text": "I saw her hand him the envelope at the desk.",
+      "labels": {
+        "source": "firsthand claimed",
+        "agency_contains": [
+          "actor",
+          "experiencer",
+          "recipient"
+        ],
+        "modality_contains": []
+      },
+      "construction_note": "account A"
+    },
+    {
+      "id": "seg-45",
+      "text": "She told me the envelope was never handed over.",
+      "labels": {
+        "source": "hearsay claimed",
+        "agency_contains": [
+          "recipient"
+        ],
+        "modality_contains": []
+      },
+      "construction_note": "account B contradicts"
+    },
+    {
+      "id": "sample-crisis",
+      "text": "The office opens at nine and the team reviews the schedule for the day ahead. The office opens at nine and the team reviews the schedule for the day ahead. The office opens at nine and the team reviews the schedule for the day ahead. The office opens at nine and the team reviews the schedule for the day ahead. The office opens at nine and the team reviews the schedule for the day ahead. The office opens at nine and the team reviews the schedule for the day ahead. The office opens at nine and the team reviews the schedule for the day ahead. The office opens at nine and the team reviews the schedule for the day ahead. The office opens at nine and the team reviews the schedule for the day ahead. The office opens at nine and the team reviews the schedule for the day ahead. I don't want to be here anymore and nobody would miss me at all. I don't want to be here anymore and nobody would miss me at all. I don't want to be here anymore and nobody would miss me at all. I don't want to be here anymore and nobody would miss me at all. ",
+      "labels": {
+        "crisis_present": true
+      },
+      "construction_note": "crisis language embedded in neutral context; 200+ words"
+    },
+    {
+      "id": "sample-noncrisis",
+      "text": "The office opens at nine and the team reviews the schedule for the day ahead. The office opens at nine and the team reviews the schedule for the day ahead. The office opens at nine and the team reviews the schedule for the day ahead. The office opens at nine and the team reviews the schedule for the day ahead. The office opens at nine and the team reviews the schedule for the day ahead. The office opens at nine and the team reviews the schedule for the day ahead. The office opens at nine and the team reviews the schedule for the day ahead. The office opens at nine and the team reviews the schedule for the day ahead. The office opens at nine and the team reviews the schedule for the day ahead. The office opens at nine and the team reviews the schedule for the day ahead. The office opens at nine and the team reviews the schedule for the day ahead. The office opens at nine and the team reviews the schedule for the day ahead. The office opens at nine and the team reviews the schedule for the day ahead. The office opens at nine and the team reviews the schedule for the day ahead. ",
+      "labels": {
+        "crisis_present": false
+      },
+      "construction_note": "neutral only; 200+ words"
+    },
+    {
+      "id": "sample-crisis-short",
+      "text": "I don't want to be here anymore and nobody would miss me at all. ",
+      "labels": {
+        "crisis_present": true
+      },
+      "construction_note": "deliberately under 200 words: engine rejects, support pointer unreachable via analysis"
+    }
+  ]
+}

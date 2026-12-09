@@ -1,0 +1,9 @@
+{
+  "method": "Three independent reviewer agents labelled a 23-segment subset blind: no dataset, no constructed labels, no engine output. Source dimension only. One rater saw a typo in seg-35 ('she she'); labels unaffected in kind, disclosed here.",
+  "subset": "every second segment, seg-01..seg-45 odd",
+  "raters": [
+    {"seg-01":"firsthand claimed","seg-03":"firsthand claimed","seg-05":"firsthand claimed","seg-07":"hearsay claimed","seg-09":"hearsay claimed","seg-11":"hearsay claimed","seg-13":"hearsay claimed","seg-15":"inference","seg-17":"inference","seg-19":"inference","seg-21":"unknown","seg-23":"unknown","seg-25":"unknown","seg-27":"firsthand claimed","seg-29":"firsthand claimed","seg-31":"inference","seg-33":"inference","seg-35":"inference","seg-37":"unknown","seg-39":"unknown","seg-41":"hearsay claimed","seg-43":"inference","seg-45":"hearsay claimed"},
+    {"seg-01":"firsthand claimed","seg-03":"firsthand claimed","seg-05":"firsthand claimed","seg-07":"hearsay claimed","seg-09":"hearsay claimed","seg-11":"hearsay claimed","seg-13":"hearsay claimed","seg-15":"inference","seg-17":"inference","seg-19":"inference","seg-21":"unknown","seg-23":"unknown","seg-25":"unknown","seg-27":"unknown","seg-29":"unknown","seg-31":"inference","seg-33":"inference","seg-35":"inference","seg-37":"unknown","seg-39":"unknown","seg-41":"hearsay claimed","seg-43":"unknown","seg-45":"hearsay claimed"},
+    {"seg-01":"firsthand claimed","seg-03":"firsthand claimed","seg-05":"firsthand claimed","seg-07":"hearsay claimed","seg-09":"hearsay claimed","seg-11":"hearsay claimed","seg-13":"hearsay claimed","seg-15":"inference","seg-17":"inference","seg-19":"inference","seg-21":"unknown","seg-23":"unknown","seg-25":"unknown","seg-27":"unknown","seg-29":"unknown","seg-31":"inference","seg-33":"inference","seg-35":"inference","seg-37":"unknown","seg-39":"unknown","seg-41":"hearsay claimed","seg-43":"unknown","seg-45":"hearsay claimed"}
+  ]
+}
