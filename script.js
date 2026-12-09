@@ -46,7 +46,13 @@ scrollButtons.forEach((button) => {
     const targetId = button.getAttribute('data-scroll-target');
     const target = targetId ? document.getElementById(targetId) : null;
     if (target) {
-      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      const reducedMotion = window.matchMedia(
+        '(prefers-reduced-motion: reduce)',
+      ).matches;
+      target.scrollIntoView({
+        behavior: reducedMotion ? 'auto' : 'smooth',
+        block: 'start',
+      });
     }
   });
 });
@@ -84,7 +90,10 @@ if (fileInput && statusEl) {
   fileInput.addEventListener('change', (event) => {
     const files = event.target.files;
     renderFiles(files);
-    statusEl.textContent = files && files.length > 0 ? `${files.length} files queued` : 'Ready';
+    statusEl.textContent =
+      files && files.length > 0
+        ? `${files.length} file${files.length === 1 ? '' : 's'} queued`
+        : 'Ready';
   });
 }
 
@@ -100,6 +109,10 @@ if (analyzeBtn && fileInput && statusEl) {
     statusEl.textContent = 'Demo running — no files are read or analysed';
     analyzeBtn.textContent = 'Demo running…';
     analyzeBtn.disabled = true;
+    // Disabling the focused button drops keyboard focus to <body>;
+    // move it to the status so tab order resumes from here.
+    statusEl.setAttribute('tabindex', '-1');
+    statusEl.focus({ preventScroll: true });
 
     setTimeout(() => {
       statusEl.textContent = 'Demo complete — no analysis ran';

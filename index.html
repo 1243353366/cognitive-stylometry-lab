@@ -15,13 +15,14 @@
     <link rel="stylesheet" href="styles.css">
   </head>
   <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
     <header class="site-header">
       <div class="container nav-wrap">
         <div class="brand">
-          <div class="brand-mark">C</div>
+          <div class="brand-mark" aria-hidden="true">C</div>
           <span>CogniTrace</span>
         </div>
-        <nav class="nav">
+        <nav class="nav" aria-label="Page sections">
           <a href="#method">Method</a>
           <a href="#features">Features</a>
           <a href="#audit">Audit</a>
@@ -35,7 +36,7 @@
       </div>
     </header>
 
-    <main>
+    <main id="main" tabindex="-1">
       <section class="hero">
         <div class="container hero-grid">
           <div class="hero-copy">
@@ -494,7 +495,7 @@
             <div class="dropzone">
               <input id="fileInput" type="file" multiple accept=".pdf,image/*,.txt,.md">
               <label class="dropzone-inner" for="fileInput">
-                <span class="upload-icon">⇪</span>
+                <span class="upload-icon" aria-hidden="true">⇪</span>
                 <span class="dropzone-title">Drop files here</span>
                 <span class="dropzone-text">PDFs, screenshots, notes, transcripts</span>
                 <span class="browse-btn">Browse files</span>
@@ -504,9 +505,9 @@
             <div class="queue-box">
               <div class="queue-head">
                 <span>Upload queue</span>
-                <span class="status">Ready</span>
+                <span class="status" role="status" aria-live="polite">Ready</span>
               </div>
-              <ul id="fileList" class="file-list">
+              <ul id="fileList" class="file-list" aria-label="Files selected for the demo">
                 <li>No files selected</li>
               </ul>
             </div>
@@ -520,7 +521,7 @@
     <footer class="site-footer">
       <div class="container footer-wrap">
         <div class="brand small-brand">
-          <div class="brand-mark">C</div>
+          <div class="brand-mark" aria-hidden="true">C</div>
           <span>CogniTrace</span>
         </div>
         <p>Stylometry without self-deception.</p>
