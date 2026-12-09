@@ -54,4 +54,4 @@ repos:
         entry: node --test worker/test/api.test.mjs worker/test/parity.test.mjs
         language: system
         pass_filenames: false
-        files: ^worker/
+        files: ^(worker/|index\.html$|script\.js$|styles\.css$)

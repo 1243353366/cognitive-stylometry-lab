@@ -1,20 +1,22 @@
-# Deploy-ready configuration. Nothing here is live until the owner
-# creates the D1 database, fills in database_id, and deploys with
-# their own Cloudflare account credentials.
+# Deployed 2026-12-09 to the owner's Cloudflare account:
+# https://cognitive-stylometry-lab.aadishankar1999.workers.dev/
+# The site is served by the Worker itself (embedded static assets,
+# worker/src/assets.js) and also remains on GitHub Pages, which
+# calls the same API.
 name = "cognitive-stylometry-lab"
 main = "src/index.js"
-compatibility_date = "2026-12-09"
+compatibility_date = "2025-01-01"
 
 [vars]
 # Retention pending owner's final decision; submissions auto-delete
 # after this many days and owners can delete anytime before that.
 RETENTION_DAYS = "30"
-ALLOWED_ORIGINS = "https://1243353366.github.io"
+ALLOWED_ORIGINS = "https://1243353366.github.io,https://cognitive-stylometry-lab.aadishankar1999.workers.dev"
 
 [[d1_databases]]
 binding = "DB"
 database_name = "cognitive-stylometry-lab"
-database_id = "REPLACE_WITH_D1_DATABASE_ID"
+database_id = "a40897cc-9fb2-4cb5-a765-3a6837928b6b"
 migrations_dir = "migrations"
 
 [triggers]

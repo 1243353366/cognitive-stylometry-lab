@@ -24,6 +24,7 @@ import {
   parseRecord,
   renderText,
 } from './engine.js';
+import { ASSETS } from './assets.js';
 
 const MAX_BODY_BYTES = 200_000;
 const MAX_WORDS = 50_000;
@@ -276,7 +277,23 @@ export default {
         headers: corsHeaders(request, env),
       });
     }
-    if (!url.pathname.startsWith('/api/')) return notFound(request, env);
+    if (!url.pathname.startsWith('/api/')) {
+      const asset = ASSETS[url.pathname];
+      if (asset && (request.method === 'GET' || request.method === 'HEAD')) {
+        return new Response(
+          request.method === 'HEAD' ? null : asset.content,
+          {
+            headers: {
+              'Content-Type': asset.type,
+              'Cache-Control': 'public, max-age=300',
+              'X-Content-Type-Options': 'nosniff',
+              'Referrer-Policy': 'no-referrer',
+            },
+          },
+        );
+      }
+      return notFound(request, env);
+    }
     if (await rateLimited(request, env)) {
       return json(request, env, 429, { error: 'too many requests; try later' });
     }

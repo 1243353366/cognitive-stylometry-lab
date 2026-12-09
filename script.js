@@ -31,10 +31,10 @@ const countWords = (text, limit = MIN_SAMPLE_WORDS) => {
   return count;
 };
 
-// Backend base URL. Empty until the Worker is deployed; while empty
-// the page runs the 200-word check only and says so. Set this to the
-// deployed Worker origin (no trailing slash) to go live.
-const API_BASE = '';
+// Backend base URL: the deployed Worker origin. The same page is
+// served by the Worker and by GitHub Pages; both call this API.
+const API_BASE =
+  'https://cognitive-stylometry-lab.aadishankar1999.workers.dev';
 
 let fileWordCount = 0;
 let fileText = '';
@@ -219,7 +219,7 @@ if (analyzeBtn && statusEl) {
       // only adds the uncountable-file explanation, never a repeat.
       if (uncountableFiles > 0) {
         statusEl.textContent =
-          'PDFs and screenshots cannot be word-counted in this demo — paste the text or add a .txt/.md file.';
+          'PDFs and screenshots cannot be word-counted here — paste the text or add a .txt/.md file.';
       }
       return;
     }
@@ -234,11 +234,6 @@ if (analyzeBtn && statusEl) {
     if (new TextEncoder().encode(submittedText).length > 190000) {
       statusEl.textContent =
         'That sample is too large to submit (over ~190 KB of text). Submit a smaller excerpt of at least 200 words.';
-      return;
-    }
-    if (!API_BASE) {
-      statusEl.textContent =
-        'Minimum met. The backend is not deployed yet, so nothing was uploaded or analysed.';
       return;
     }
     statusEl.textContent = 'Analyzing on the server…';
@@ -321,7 +316,7 @@ if (copyExportBtn && exportTextEl) {
 const deleteBtn = document.getElementById('deleteSubmissionBtn');
 if (deleteBtn) {
   deleteBtn.addEventListener('click', async () => {
-    if (!API_BASE || !currentSubmission) return;
+    if (!currentSubmission) return;
     try {
       const response = await fetch(
         `${API_BASE}/api/submissions/${currentSubmission.id}`,
@@ -357,13 +352,6 @@ if (retrieveBtn) {
     const retrieveStatus = document.getElementById('retrieveStatus');
     const id = document.getElementById('retrieveId')?.value.trim();
     const token = document.getElementById('retrieveToken')?.value.trim();
-    if (!API_BASE) {
-      if (retrieveStatus) {
-        retrieveStatus.textContent =
-          'The backend is not deployed yet, so retrieval is unavailable.';
-      }
-      return;
-    }
     if (!id || !token) {
       if (retrieveStatus) {
         retrieveStatus.textContent =

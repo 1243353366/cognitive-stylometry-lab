@@ -158,9 +158,10 @@ effectively unreachable for unspaced prose — a known limit of a
 whitespace definition, stated rather than hidden. On the landing
 page, typed text and
 uploaded text files (`.txt`, `.md`) are counted locally in the
-browser; PDFs and screenshots cannot be word-counted on a static
-demo page, so the page says so and asks for pasted text or a text
-file. Nothing is uploaded or analysed on the page.
+browser; PDFs and screenshots cannot be word-counted on the page,
+so it says so and asks for pasted text or a text file. Submitting
+sends the text to the deployed backend for analysis and storage
+for token retrieval (see `worker/README.md`).
 
 The library functions take an explicit `enforce_minimum=False`
 opt-out for unit tests and research fixtures with deliberately short

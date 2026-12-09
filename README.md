@@ -1,16 +1,18 @@
 # cognitive-stylometry-lab
 
-Landing page and demo for cognitive stylometry analysis, with PDF and
-screenshot uploads.
+Landing page and analysis tool for cognitive stylometry, with text
+intake, owner retrieval, and copy-paste export.
 
-> **What this repo actually is:** a static landing page
-> (`index.html` + `styles.css` + `script.js`) that is a demo front end
-> only, plus Python modules (`bridge/`, `corpus/`, `screenshot/`) that
-> do the actual work locally. No file is uploaded, read, or analysed
-> in the browser — selecting files only lists their names and sizes
-> locally, and "Run demo" runs a timed demo state that says so
-> throughout. There is no backend and no language model. GitHub Pages
-> is enabled (manually, 2026-12-09):
+> **What this repo actually is:** a landing page
+> (`index.html` + `styles.css` + `script.js`) wired to a real backend
+> (`worker/`: Cloudflare Worker + D1, deployed 2026-12-09 at
+> <https://cognitive-stylometry-lab.aadishankar1999.workers.dev/>,
+> which also serves the page), plus Python modules (`bridge/`,
+> `corpus/`, `screenshot/`) that do the same work locally. The
+> analysis is rule-based and template-driven — there is no language
+> model. Submitting a sample sends the text to the server and stores
+> it for token retrieval (30 days, then deleted; delete anytime).
+> GitHub Pages serves the same page as a second front door:
 > <https://1243353366.github.io/cognitive-stylometry-lab/>
 
 ## Who this is for
@@ -102,9 +104,9 @@ python3 -m http.server 8000
 
 | File | What it is |
 | --- | --- |
-| `index.html` | Landing page: method, features, audit, interaction system, forensic and stacked-profile sections, upload demo |
+| `index.html` | Landing page: method, features, audit, interaction system, forensic and stacked-profile sections, evidence intake |
 | `styles.css` | Page styling |
-| `script.js` | Upload queue listing, demo state (no analysis), and the stacked profile rendered from `PROFILE_LAYERS` |
+| `script.js` | 200-word gate, backend analyze/retrieve/delete wiring, export copy, and the stacked profile rendered from `PROFILE_LAYERS` |
 | `bridge/profile.py` | Complementary Python bridge: the same seven-layer stack, observations, and profile-formation rules (stdlib only, no analysis, no diagnosis) |
 | `bridge/__init__.py` | Package marker (imports nothing, so `python3 -m bridge.profile` runs cleanly) |
 | `bridge/test_profile.py` | Tests for the bridge (24 tests, stdlib unittest) |
@@ -209,8 +211,9 @@ similar outwardly while having different mechanisms.
 - The hero-panel percentages (82% interpretive confidence, etc.) are
   **illustrative demo values for layout only**. No analysis has run to
   produce them; the page now says so on the panel itself.
-- The upload demo lists file names and sizes locally. Nothing leaves
-  the browser.
+- Word counting happens locally in the browser. Submitting sends the
+  text to the backend and stores it for retrieval; the page says so
+  before you submit, including the 30-day retention.
 
 ## Validation
 
@@ -239,15 +242,17 @@ they cannot run pre-commit.
 ## Known limitations
 
 - Backend (`worker/`): Cloudflare Worker + D1 analysis API with
-  owner retrieval by token and copy-paste export — deploy-ready and
-  tested locally, **not deployed yet**. The page runs the 200-word
-  check only until `API_BASE` is set to the deployed Worker origin.
-  See [worker/README.md](worker/README.md).
+  owner retrieval by token and copy-paste export — **deployed
+  2026-12-09** at
+  <https://cognitive-stylometry-lab.aadishankar1999.workers.dev/>,
+  which also serves this page. GitHub Pages remains as a second
+  front door calling the same API. See
+  [worker/README.md](worker/README.md).
 - No CI yet; validation is the local pre-commit gate above, plus
   live-page checks against the Pages URL.
-- No real stylometry, PDF parsing, or upload endpoint.
-- There is no booking system; the header button is labelled "Try the
-  demo" and scrolls to the upload / intake section.
+- No PDF parsing or OCR upload endpoint; text intake only.
+- There is no booking system; the header button is labelled
+  "Analyze a sample" and scrolls to the intake section.
 - The landing-page doc links point at the GitHub repo view, not at
   relative `.md` files, because a Pages deployment would convert
   `.md` to `.html`.

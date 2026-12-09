@@ -216,3 +216,26 @@ test('invalid retention config fails closed, stores nothing', async () => {
   assert.equal(res.status, 500);
   assert.equal(e.DB.submissions.size, 0);
 });
+
+test('site assets served and fresh against repo files', async () => {
+  const { ASSETS } = await import('../src/assets.js');
+  const { readFileSync } = await import('node:fs');
+  for (const [path, file] of [
+    ['/', 'index.html'],
+    ['/styles.css', 'styles.css'],
+    ['/script.js', 'script.js'],
+  ]) {
+    assert.equal(
+      ASSETS[path].content,
+      readFileSync(new URL(`../../${file}`, import.meta.url), 'utf8'),
+      `${path} stale — run node worker/build-assets.mjs`,
+    );
+  }
+  const e = env();
+  const res = await worker.fetch(
+    new Request('https://api.example.test/'),
+    e,
+  );
+  assert.equal(res.status, 200);
+  assert.ok((await res.text()).includes('sampleText'));
+});
