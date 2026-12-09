@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Calibration pass 1 runner: score the engine against synthetic
 labels known by construction.
 
