@@ -306,3 +306,82 @@ claims. A qualitative rejection-sensitivity study exists
 withdrawal/masking/bodily sensations) but it is lived-experience
 description, not a linguistic feature, so it does not enter the
 mapping.
+
+## Nuance mechanisms: licensing, concealment, avoidance
+
+General mechanisms about tool builders and account writers. About
+no individual; no trait assignment; probability remains on pattern
+attribution only.
+
+### Moral self-licensing — the guardrail as credential
+
+- **Blanken, van de Ven & Zeelenberg (2015), Personality and
+  Social Psychology Bulletin 41:540–558.** Meta-analysis, 91
+  studies, 7,397 participants: after behaving morally, people were
+  somewhat more likely to behave problematically later
+  (Cohen's d = 0.31). Published studies showed larger effects
+  than unpublished ones, and theorised moderators found no
+  empirical support — the effect is modest and its boundary
+  conditions are not settled. **Ferguson et al. (2024),
+  Psychological Bulletin 150:694–726** (217 effect sizes,
+  N = 31,242) found licensing reliably only where the later
+  behaviour measured was negative (g = 0.25); positive
+  consistency appeared only in foot-in-the-door prosocial-request
+  studies (g = -0.44); current theories do not cleanly
+  explain the pattern.
+- Interpretation (synthesis, not a tested moderator — Blanken
+  found none supported): a credential read as "I am not an
+  immoral person" may license differently from morality held as
+  core identity, where consistency is the pull. Which reading is
+  active is not observable from outside.
+- Design implication for this tool: honest guardrails can
+  themselves become a moral credential — "the careful tool" —
+  that licenses overreach elsewhere, by its builders or its
+  users. Guardrails therefore have to bind future use
+  mechanically (output structure, banned scores, calibration
+  labelling, review gates), not rest on present intent.
+- Strategic-trait moderation, reported pattern: in a three-wave
+  hotel-industry sample (278 frontline executives, Global
+  Business Review, 2026), ethical leadership was associated with
+  more knowledge hiding, mediated by moral licensing, with
+  Machiavellianism moderating the leadership-to-licensing link.
+  One organisational sample (Madan, Bamel, Mendiratta &
+  Mohapatra); a population-level
+  association, never a reading of any person.
+
+### Self-concealment — sparse is not deceptive
+
+- Self-concealment is the tendency to hide distressing personal
+  information from others. **Criddle, Sease & Malm (2022),
+  Journal of Contextual Behavioral Science**: in college students,
+  adverse childhood experiences were associated with more
+  self-concealment, and self-concealment mediated the link from
+  those experiences to fear of intimacy (and to relationship
+  closeness once self-disclosure was removed from the model).
+  Cross-sectional, student sample.
+- Design relevance: concealment and avoidance are ordinary
+  explanations for sparse, guarded, or fragmented accounts. A
+  person can be present in an exchange and not known in it.
+  Absence of disclosure is not evidence of deception — the same
+  point [evidence-and-silence.md](evidence-and-silence.md) makes
+  about silence, extended to guarded brevity.
+
+### Rejection sensitivity and experiential avoidance
+
+- **European Journal of Psychotraumatology (2026)**: 869
+  university students, cross-sectional; rejection sensitivity and
+  experiential avoidance each mediated, and sequentially mediated,
+  the association between childhood trauma and borderline
+  personality features in a non-clinical sample. Cross-sectional
+  mediation cannot establish the causal order it models.
+- Design relevance, already partly covered above: protective
+  distancing and pre-emptive withdrawal shape account structure —
+  shorter answers, earlier exits, less self-reference — without
+  any deceptive intent. These belong in the ordinary/protective
+  column whenever guarded wording is observed.
+
+Excluded as unverified from source: a claimed 2026 Dark
+Triad/Machiavellianism neuroimaging review (16 studies,
+N = 4,246, prefrontal volume/activation claims). Neuroimaging
+correlations at population level would in any case license no
+inference about an individual writer.
