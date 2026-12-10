@@ -526,3 +526,45 @@ feature licenses a person-level inference.
   deception-pronoun findings remain reported-pattern, single
   small corpus, and Carey et al. 2015 (source registry) kills
   the I-talk heuristic. No upgrade.
+
+## Provenance encoding, retention transparency, and memory drift
+
+The ethical translation of a clever, dangerous trick. The
+original tactic — baiting shares, deleting and respawning
+accounts, exploiting platform retention to manipulate what
+viewers literally remember — is refused here, explicitly:
+**provenance yes, manipulation no.** No bait content, no
+delete/respawn manipulation, no gaslighting or memory
+manipulation of viewers, no hidden tracking, no undisclosed
+encoding.
+
+What is built instead is disclosed provenance encoding. Every
+page export carries, visibly: the canary session tag, a timestamp,
+the genre reading with its calibration numbers, the source
+calibration version, and SHA-256 hashes of both the input and
+the report body. A shared copy is therefore verifiable —
+re-run the exact original text, unchanged, compare both
+hashes — and input substitution, report alteration, or
+retelling drift is detectable rather than deniable. This is the same principle as the
+hash-chained vault in Causation, at export scale: make
+alteration evident, not impossible, and never make the
+encoding secret from the person it describes.
+
+Retention transparency, stated plainly. Nothing is stored
+server-side; there is no server. The only storage is the
+opt-in local baseline in the visitor's own browser — pattern
+counts, genre, tag, and timestamp, never text, capped at 200
+entries — clearable in one click, with no retention window
+because there is no custodian. Deletion there is real
+deletion: the key is removed from local storage, and nothing
+exists elsewhere to resurrect it. That is the honest version
+of retention: say what is kept, where, by whom, and what
+deleting it actually does.
+
+Why provenance counters memory drift: retellings level,
+sharpen, and assimilate (Allport & Postman, above), and a
+shared report is a retelling with an audience. The tag and
+hash do not stop anyone misremembering; they give the next
+reader a fixed point to check the memory against. Encoding
+for verification is scholarship. Encoding for manipulation
+is the trick, and the trick stays refused.

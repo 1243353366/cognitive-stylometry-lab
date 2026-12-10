@@ -544,7 +544,11 @@
                 It identifies a scan pattern, <strong>never a person</strong>.
                 There is no callback, no server, and no hidden tracking:
                 the tag is generated in your browser and only leaves if
-                you share the export.
+                you share the export. Exports also carry disclosed
+                provenance — timestamp, calibration versions, and a
+                SHA-256 hash of your input — so a shared copy can be
+                verified and tampering or retelling drift detected.
+                Provenance yes; manipulation no.
               </p>
               <label class="canary-optin">
                 <input type="checkbox" id="localProfileOptIn">

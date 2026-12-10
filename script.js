@@ -276,7 +276,12 @@ if (analyzeBtn && statusEl) {
         enforceMinimum: false,
       });
       const explanation = engine.explain(ingested);
-      showResults(engine.renderText(explanation) + canaryFooter(explanation));
+      const bodyText =
+        engine.renderText(explanation) + canaryFooter(explanation);
+      showResults(
+        bodyText +
+          (await provenanceFooter(explanation, submittedText, bodyText)),
+      );
       statusEl.textContent =
         localProfileOptIn && localProfileOptIn.checked
           ? 'Analysis complete. It ran in this browser: nothing was uploaded; pattern counts were remembered on this device only.'
@@ -343,6 +348,47 @@ if (localProfileStatus) {
       `Local profile: ${existing} scan(s) remembered on this device only.`;
   }
 }
+
+const provenanceFooter = async (explanation, submittedText, bodyText) => {
+  // Disclosed provenance encoding: session tag, timestamp, engine
+  // calibration versions, and a SHA-256 hash of the input, so a
+  // shared copy is verifiable and retelling drift or tampering is
+  // detectable. Provenance yes; manipulation no.
+  const sha256 = async (text) => {
+    const digest = await crypto.subtle.digest(
+      'SHA-256',
+      new TextEncoder().encode(text),
+    );
+    return Array.from(new Uint8Array(digest), (b) =>
+      b.toString(16).padStart(2, '0'),
+    ).join('');
+  };
+  let inputHash = 'unavailable (verification unavailable for this copy)';
+  let bodyHash = 'unavailable (verification unavailable for this copy)';
+  try {
+    inputHash = await sha256(submittedText);
+    bodyHash = await sha256(bodyText);
+  } catch {
+    // Hash unavailable: footer still carries tag and timestamp.
+  }
+  const profile = explanation.writing_profile || {};
+  return [
+    '',
+    'Provenance (disclosed encoding):',
+    `  timestamp: ${new Date().toISOString()}`,
+    `  genre: ${profile.genre || 'unclassified'} ` +
+      `(genre calibration 0.469 genre / 0.641 family, synthetic)`,
+    '  source calibration: pass 2, accuracy 0.650, synthetic',
+    `  input sha256: ${inputHash}`,
+    `  report body sha256: ${bodyHash}`,
+    '  retention: nothing stored server-side; opt-in local ' +
+      'baseline only, on this device, clearable on the page.',
+    '  Verify a shared copy by re-running the exact original ' +
+      'text, unchanged, and comparing both hashes; a changed ' +
+      'input hash means a substituted input, a changed body ' +
+      'hash means an altered report.',
+  ].join('\n');
+};
 
 const canaryFooter = (explanation) => {
   const tag = canaryTag();
