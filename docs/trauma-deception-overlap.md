@@ -119,3 +119,75 @@ overlap is exactly why the tool lists explanations side by side
 and asks what context would discriminate, instead of scoring the
 person. Probability stays where calibration put it: on how often
 the pattern label itself was right in synthetic tests.
+
+## Retelling mechanics: how certainty grows without evidence
+
+Companion mechanics for the narrative-change and hearsay patterns.
+Extends [evidence-and-silence.md](evidence-and-silence.md) and the
+allegation-genealogy material in
+[allegation-specificity.md](allegation-specificity.md); it does not
+replace them.
+
+- **Allport & Postman (1945, Transactions of the New York Academy
+  of Sciences; The Psychology of Rumor, 1947).** Serial retelling
+  of a pictured scene, person to person: about 70% of details were
+  lost within five to six transmissions. Three processes describe
+  the drift. *Leveling*: condensation — qualifiers and peripheral
+  detail are shed first (interpretation: hedges are the least
+  tellable part of an account). *Sharpening*: the surviving details are
+  selected and emphasised, usually the ones confirming the
+  teller's expectations or interests. *Assimilation*: what remains
+  is reshaped toward the teller's attitudes and stereotypes —
+  described as it ought to be, not as it was. Caveat carried from
+  the literature: this is serial retelling, not eyewitness
+  perception, and later retellings of the famous razor result
+  enlarged it (Treadway & McCloskey, 1987). It shows what chains
+  do to accounts, not what any one teller did.
+- **DiFonzo & Bordia (2007, Diogenes 54:19–35; Rumor Psychology,
+  2007).** Rumor as collective sense-making: unverified,
+  instrumentally relevant statements arising in ambiguity or
+  threat, transmitted from fact-finding, relationship-enhancement,
+  and self-enhancement motives. Content stabilises around whatever
+  explanation resolves the ambiguity for the group — plausible
+  causal completeness can outcompete accuracy in what survives.
+  (An "innovation + preservation" pairing attributed to this work
+  in secondary summaries could not be verified from source and is
+  not used here.)
+- **Mechanism link.** Underneath retelling drift sits
+  source-monitoring failure: as a claim passes between tellers,
+  its origin tag ("someone told me", "I think") is exactly the
+  qualifier leveling sheds. Certainty then inflates because the
+  source was lost, not because evidence improved — a secondhand
+  report arrives sounding witnessed. That is why this tool treats
+  rising certainty across versions as a pattern to explain from
+  several sides, and asks for the earliest version and the source
+  of each detail, rather than reading confidence as corroboration.
+
+## Confidence and role: two verified context effects
+
+- **Rees, Tsai, Kopelman & Hu (2024), Negotiation and Conflict
+  Management Research 17:153–181.** Field study plus two
+  experiments in disagreement settings: expressed confidence
+  signals competence and persuades when felt competitiveness is
+  low (inferred from the neutralisation result below); under high felt
+  competitiveness the competence signal is neutralised and
+  confidence reads as dominance instead, with dominance itself an
+  inconsistent predictor of persuasiveness. The same confident
+  wording is read differently depending on whether the reader
+  feels in opposition — a reader-side effect, not a property of
+  the writer's honesty.
+- **Gillespie & Cornish (2010), Papers on Social Representations
+  19:5.1–5.13 (LSE).** In the Director/Follower map task, the
+  assigned role position — as participants construe it through
+  status-laden representations of directing and following —
+  produced the behaviour: Directors spoke
+  more, issued more commands, asked fewer questions, ignored more
+  utterances, and were ignored less. Communicative dominance can
+  be a role position people are placed in, not a trait — relevant
+  whenever command-heavy or question-light wording is read as
+  evidence about a person rather than about their position in the
+  exchange.
+
+Thomas-Kilmann modes and the engagement/seeking/escalation
+distinction live in [conflict-spectrum.md](conflict-spectrum.md)
+and are not duplicated here.
