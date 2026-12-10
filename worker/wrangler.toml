@@ -1,8 +1,11 @@
-# Deployed 2026-12-09 to the owner's Cloudflare account:
-# https://cognitive-stylometry-lab.aadishankar1999.workers.dev/
+# Optional deployment. NOT currently deployed: the account this was
+# deployed to on 2026-12-09 was deleted, along with the Worker and its
+# D1 database. The live page runs analysis in the browser and does not
+# call this API. Redeploying needs a new account, a new D1 database
+# (replace database_id below), the new workers.dev subdomain added to
+# ALLOWED_ORIGINS, and RATE_LIMIT_SECRET set again.
 # The site is served by the Worker itself (embedded static assets,
-# worker/src/assets.js) and also remains on GitHub Pages, which
-# calls the same API.
+# worker/src/assets.js) when it is deployed.
 name = "cognitive-stylometry-lab"
 main = "src/index.js"
 compatibility_date = "2025-01-01"
@@ -12,7 +15,7 @@ compatibility_date = "2025-01-01"
 # auto-delete
 # after this many days and owners can delete anytime before that.
 RETENTION_DAYS = "30"
-ALLOWED_ORIGINS = "https://1243353366.github.io,https://cognitive-stylometry-lab.aadishankar1999.workers.dev"
+ALLOWED_ORIGINS = "https://1243353366.github.io"
 
 [[d1_databases]]
 binding = "DB"

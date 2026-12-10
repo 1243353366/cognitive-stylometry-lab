@@ -31,10 +31,38 @@ const countWords = (text, limit = MIN_SAMPLE_WORDS) => {
   return count;
 };
 
-// Backend base URL: the deployed Worker origin. The same page is
-// served by the Worker and by GitHub Pages; both call this API.
-const API_BASE =
-  'https://cognitive-stylometry-lab.aadishankar1999.workers.dev';
+// Analysis runs here, in this browser. The rule engine is the same
+// module the optional Worker backend uses (worker/src/engine.js),
+// imported lazily on the first analysis so the page stays light.
+// No text leaves the browser, and nothing is stored.
+const ENGINE_PATH = './worker/src/engine.js';
+const MODULE_UNAVAILABLE_MESSAGE =
+  'The analysis module could not be loaded. Open the GitHub Pages address rather than the file itself, then try again.';
+
+let enginePromise = null;
+let engineUnavailable = false;
+
+const loadEngine = () => {
+  if (!enginePromise) {
+    enginePromise = import(ENGINE_PATH).catch((error) => {
+      enginePromise = null;
+      engineUnavailable = true;
+      throw error;
+    });
+  }
+  return enginePromise;
+};
+
+// The engine's record shape, filled in for text that was pasted or
+// read from a text file rather than supplied as a screenshot. The
+// labels are honest about what this is: supplied, not verified.
+const localRecord = (text) => ({
+  screenshot_id: `local-${Date.now().toString(36)}`,
+  supplied_by: 'the person using this page',
+  supplied_at: new Date().toISOString(),
+  source_claim: 'pasted or uploaded text, supplied directly; not verified',
+  transcription: text,
+});
 
 let fileWordCount = 0;
 let fileText = '';
@@ -236,26 +264,24 @@ if (analyzeBtn && statusEl) {
         'That sample is too large to submit (over ~190 KB of text). Submit a smaller excerpt of at least 200 words.';
       return;
     }
-    statusEl.textContent = 'Analyzing on the server…';
+    statusEl.textContent = 'Analyzing in your browser…';
     analyzeBtn.disabled = true;
     statusEl.setAttribute('tabindex', '-1');
     statusEl.focus({ preventScroll: true });
     try {
-      const response = await fetch(`${API_BASE}/api/analyze`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ text: submittedText }),
+      const engine = await loadEngine();
+      // The 200-word gate already ran above, against the same count
+      // the engine uses, so it is not enforced a second time here.
+      const ingested = engine.parseRecord(localRecord(submittedText), {
+        enforceMinimum: false,
       });
-      const body = await response.json().catch(() => ({}));
-      if (!response.ok) {
-        statusEl.textContent = body.error || 'Analysis failed. Try again.';
-        return;
-      }
-      showResults(body.id, body.retrieval_token, body.export_text, body.expires_at);
+      showResults(engine.renderText(engine.explain(ingested)));
       statusEl.textContent =
-        'Analysis complete. Save your retrieval token below.';
+        'Analysis complete. It ran in this browser: nothing was uploaded and nothing was stored.';
     } catch {
-      statusEl.textContent = 'Could not reach the backend. Try again.';
+      statusEl.textContent = engineUnavailable
+        ? MODULE_UNAVAILABLE_MESSAGE
+        : 'Analysis failed. Try again.';
     } finally {
       analyzeBtn.disabled = false;
     }
@@ -263,26 +289,14 @@ if (analyzeBtn && statusEl) {
 }
 
 
-// --- Results, retrieval, export, delete ---------------------------
+// --- Results and export --------------------------------------------
 
 const resultsBox = document.getElementById('resultsBox');
-const submissionIdEl = document.getElementById('submissionId');
-const retrievalTokenEl = document.getElementById('retrievalToken');
 const exportTextEl = document.getElementById('exportText');
 const resultsStatus = document.getElementById('resultsStatus');
-let currentSubmission = null;
 
-const showResults = (id, token, exportText, expiresAt) => {
-  currentSubmission = { id, token };
-  if (submissionIdEl) submissionIdEl.textContent = id;
-  if (retrievalTokenEl) retrievalTokenEl.textContent = token;
+const showResults = (exportText) => {
   if (exportTextEl) exportTextEl.value = exportText;
-  const expiryNote = document.getElementById('expiryNote');
-  if (expiryNote) {
-    expiryNote.textContent = expiresAt
-      ? `Stored until ${new Date(expiresAt).toLocaleDateString()}, then deleted. Delete anytime with your token.`
-      : '';
-  }
   if (resultsBox) {
     resultsBox.hidden = false;
     const reducedMotion = window.matchMedia(
@@ -308,74 +322,6 @@ if (copyExportBtn && exportTextEl) {
       if (resultsStatus) {
         resultsStatus.textContent =
           'Copy failed — the export is selected, copy it manually.';
-      }
-    }
-  });
-}
-
-const deleteBtn = document.getElementById('deleteSubmissionBtn');
-if (deleteBtn) {
-  deleteBtn.addEventListener('click', async () => {
-    if (!currentSubmission) return;
-    try {
-      const response = await fetch(
-        `${API_BASE}/api/submissions/${currentSubmission.id}`,
-        {
-          method: 'DELETE',
-          headers: { 'X-Retrieval-Token': currentSubmission.token },
-        },
-      );
-      if (resultsStatus) {
-        resultsStatus.textContent = response.ok
-          ? 'Submission deleted from the server.'
-          : 'Delete failed — submission not found.';
-      }
-      if (response.ok) {
-        currentSubmission = null;
-        if (retrievalTokenEl) retrievalTokenEl.textContent = '(deleted)';
-        if (resultsStatus) {
-          resultsStatus.textContent =
-            'Submission deleted from the server. The export above is now the only copy — copy it before leaving if you want to keep it.';
-        }
-      }
-    } catch {
-      if (resultsStatus) {
-        resultsStatus.textContent = 'Could not reach the backend.';
-      }
-    }
-  });
-}
-
-const retrieveBtn = document.getElementById('retrieveBtn');
-if (retrieveBtn) {
-  retrieveBtn.addEventListener('click', async () => {
-    const retrieveStatus = document.getElementById('retrieveStatus');
-    const id = document.getElementById('retrieveId')?.value.trim();
-    const token = document.getElementById('retrieveToken')?.value.trim();
-    if (!id || !token) {
-      if (retrieveStatus) {
-        retrieveStatus.textContent =
-          'Enter both the submission ID and your retrieval token.';
-      }
-      return;
-    }
-    try {
-      const response = await fetch(`${API_BASE}/api/submissions/${id}`, {
-        headers: { 'X-Retrieval-Token': token },
-      });
-      const body = await response.json().catch(() => ({}));
-      if (!response.ok) {
-        if (retrieveStatus) {
-          retrieveStatus.textContent =
-            'Not found. Check the ID and token — without the token, a submission cannot be retrieved.';
-        }
-        return;
-      }
-      showResults(body.id, token, body.export_text, body.expires_at);
-      if (retrieveStatus) retrieveStatus.textContent = 'Submission retrieved.';
-    } catch {
-      if (retrieveStatus) {
-        retrieveStatus.textContent = 'Could not reach the backend.';
       }
     }
   });

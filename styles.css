@@ -731,23 +731,12 @@ main:focus {
   margin-top: 0;
 }
 
-.token-note {
-  color: var(--warning);
-  font-weight: 600;
-  line-height: 1.6;
-}
-
-.token-line {
+/* Where the analysis ran and what left the machine. A calm note,
+   not a warning: there is nothing to be careful of. */
+.privacy-note {
   color: var(--muted);
-  overflow-wrap: anywhere;
-}
-
-.token-line code {
-  padding: 0.2rem 0.55rem;
-  border-radius: 8px;
-  background: rgb(123 216 255 / 10%);
-  color: var(--text);
-  overflow-wrap: anywhere;
+  font-weight: 500;
+  line-height: 1.6;
 }
 
 .results-box input[type="text"] {

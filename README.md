@@ -1,19 +1,19 @@
 # cognitive-stylometry-lab
 
 Landing page and analysis tool for cognitive stylometry, with text
-intake, owner retrieval, and copy-paste export.
+intake and copy-paste export.
 
 > **What this repo actually is:** a landing page
-> (`index.html` + `styles.css` + `script.js`) wired to a real backend
-> (`worker/`: Cloudflare Worker + D1, deployed 2026-12-09 at
-> <https://cognitive-stylometry-lab.aadishankar1999.workers.dev/>,
-> which also serves the page), plus Python modules (`bridge/`,
-> `corpus/`, `screenshot/`) that do the same work locally. The
+> (`index.html` + `styles.css` + `script.js`) plus the rule engine it
+> runs (`worker/src/engine.js`), served as static files by GitHub
+> Pages at
+> <https://1243353366.github.io/cognitive-stylometry-lab/>. Analysis
+> runs **in the browser**: no server, no upload, no storage. The
 > analysis is rule-based and template-driven — there is no language
-> model. Submitting a sample sends the text to the server and stores
-> it for token retrieval (30 days, then deleted; delete anytime).
-> GitHub Pages serves the same page as a second front door:
-> <https://1243353366.github.io/cognitive-stylometry-lab/>
+> model. Python modules (`bridge/`, `corpus/`, `screenshot/`) do the
+> same work locally, and `worker/` is an optional server deployment
+> (Cloudflare Worker + D1) for anyone who wants token-based retrieval;
+> the live page does not call it.
 
 ## Who this is for
 
@@ -114,7 +114,8 @@ python3 -m http.server 8000
 | --- | --- |
 | `index.html` | Landing page: method, features, audit, interaction system, forensic and stacked-profile sections, evidence intake |
 | `styles.css` | Page styling |
-| `script.js` | 200-word gate, backend analyze/retrieve/delete wiring, export copy, and the stacked profile rendered from `PROFILE_LAYERS` |
+| `script.js` | 200-word gate, in-browser analysis through the lazily imported engine, export copy, and the stacked profile rendered from `PROFILE_LAYERS` |
+| `test/page.test.mjs` | Holds the no-backend arrangement together: the engine must stay browser-loadable, the page must make no network call and show no token controls, and the local pipeline must still produce the seven sections (8 tests) |
 | `bridge/profile.py` | Complementary Python bridge: the same seven-layer stack, observations, and profile-formation rules (stdlib only, no analysis, no diagnosis) |
 | `bridge/__init__.py` | Package marker (imports nothing, so `python3 -m bridge.profile` runs cleanly) |
 | `bridge/test_profile.py` | Tests for the bridge (24 tests, stdlib unittest) |
@@ -223,9 +224,10 @@ similar outwardly while having different mechanisms.
 - The hero-panel percentages (82% interpretive confidence, etc.) are
   **illustrative demo values for layout only**. No analysis has run to
   produce them; the page now says so on the panel itself.
-- Word counting happens locally in the browser. Submitting sends the
-  text to the backend and stores it for retrieval; the page says so
-  before you submit, including the 30-day retention.
+- Word counting and analysis both happen in the browser. The sample
+  is never uploaded, so there is nothing to store, retain, or delete.
+  The page says so before you submit, and the export is the only copy
+  of a result.
 
 ## Validation
 
@@ -246,9 +248,10 @@ Free, open-source checks gate commits via pre-commit
 dialect) for the schema, markdownlint for the docs, JSON/YAML syntax,
 private-key detection, ESLint and `node --check` for `script.js`,
 and the 152
-Python unit tests (bridge, screenshot, corpus, calibration) plus the
-Worker tests (`node --test worker/test/*.mjs`, 25 tests including
-Python/JavaScript parity). Enable with
+Python unit tests (bridge, screenshot, corpus, calibration), the Worker
+tests (`node --test worker/test/*.mjs`, 25 tests including
+Python/JavaScript parity), and the page tests (`node --test
+test/*.mjs`, 8 tests). Enable with
 `pip install pre-commit && pre-commit install` (needs `node`,
 `python3`, and `sh` on PATH for the local hooks); run everything
 with `pre-commit run --all-files`.
@@ -267,13 +270,14 @@ they cannot run pre-commit.
 
 ## Known limitations
 
-- Backend (`worker/`): Cloudflare Worker + D1 analysis API with
-  owner retrieval by token and copy-paste export — **deployed
-  2026-12-09** at
-  <https://cognitive-stylometry-lab.aadishankar1999.workers.dev/>,
-  which also serves this page. GitHub Pages remains as a second
-  front door calling the same API. See
-  [worker/README.md](worker/README.md).
+- No backend, by design: analysis is a pure function of the text and
+  runs in the browser, so there is no server to keep up, no sample
+  stored anywhere, and no retention window. `worker/` is an optional
+  server deployment kept for anyone who wants stored submissions with
+  token retrieval; it is **not currently deployed**, and the live page
+  does not call it. See [worker/README.md](worker/README.md).
+- A result cannot be retrieved later, because nothing is stored.
+  Copy the export before leaving the page.
 - No CI yet; validation is the local pre-commit gate above, plus
   live-page checks against the Pages URL.
 - No PDF parsing or OCR upload endpoint; text intake only.

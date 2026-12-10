@@ -1527,7 +1527,7 @@ const SECTIONS = [
 
 export function renderText(explanation) {
   const screenshotId = explanation.screenshot_id || '(no id supplied)';
-  const lines = [`Screenshot ${screenshotId}`, ''];
+  const lines = [`Record ${screenshotId}`, ''];
   const sum = explanation.summary;
   if (sum) {
     lines.push('Summary:');

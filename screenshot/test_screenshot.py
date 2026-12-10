@@ -257,8 +257,8 @@ class ExplainerTests(unittest.TestCase):
     def test_missing_id_renders_fallback_heading(self):
         explained = explain(parse_record(record(screenshot_id="")))
         text = render_text(explained)
-        self.assertIn("Screenshot (no id supplied)", text)
-        self.assertNotIn("Screenshot None", text)
+        self.assertIn("Record (no id supplied)", text)
+        self.assertNotIn("Record None", text)
 
     def test_supplied_only_hash_labelled_as_supplied(self):
         explained = explain(parse_record(record()))
@@ -326,7 +326,7 @@ class CompareTests(unittest.TestCase):
     def test_render_with_partial_dict_does_not_raise(self):
         from screenshot.explain import render_comparison_text
         text = render_text({"screenshot_id": "X"})
-        self.assertIn("Screenshot X", text)
+        self.assertIn("Record X", text)
         text = render_comparison_text({"first_id": "A", "second_id": "B"})
         self.assertIn("Narrative changes: A → B", text)
 

@@ -51,8 +51,17 @@ repos:
         pass_filenames: false
 
       - id: worker-tests
-        name: worker tests (api + python parity)
-        entry: node --test worker/test/api.test.mjs worker/test/parity.test.mjs
+        name: worker tests (api + parity + genre)
+        # Glob, not a file list: an explicitly listed pair silently
+        # stopped running the genre tests when they were added.
+        entry: node --test worker/test/*.mjs
         language: system
         pass_filenames: false
         files: ^(worker/|index\.html$|script\.js$|styles\.css$)
+
+      - id: page-tests
+        name: page tests (browser-only analysis, no backend)
+        entry: node --test test/*.mjs
+        language: system
+        pass_filenames: false
+        files: ^(test/|index\.html$|script\.js$|styles\.css$|worker/src/engine\.js$)

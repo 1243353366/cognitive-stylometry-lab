@@ -838,7 +838,7 @@ SECTIONS = (
 def render_text(explanation: dict) -> str:
     """Render an explanation as plain text for a non-technical reader."""
     screenshot_id = explanation.get("screenshot_id") or "(no id supplied)"
-    lines = [f"Screenshot {screenshot_id}", ""]
+    lines = [f"Record {screenshot_id}", ""]
     summary = explanation.get("summary")
     if summary:
         lines.append("Summary:")

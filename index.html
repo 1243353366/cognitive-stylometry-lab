@@ -61,7 +61,7 @@
               <li>Competing hypotheses</li>
               <li>Mirror test</li>
             </ul>
-            <p class="illustrative-note">The hero panel is illustrative. Real analysis runs below, under Evidence intake: submit 200+ words and get the summary and seven sections, stored for retrieval with your token.</p>
+            <p class="illustrative-note">The hero panel is illustrative. Real analysis runs below, under Evidence intake: submit 200+ words and get the summary and seven sections, analyzed in your browser.</p>
           </div>
 
           <div class="hero-panel">
@@ -499,7 +499,7 @@
               Minimum sample: 200 words — this method is meant for more than a couple of sentences. Recommended: 20–50 pages, 2–5 documents, or a transcript with timeline context and surrounding conversation.
             </div>
             <div class="note-box">
-              Typed text and text files are counted locally to check the 200-word minimum. Submitting sends your text to the server for analysis and stores it so you can retrieve it with your token. Submissions are kept for 30 days, then deleted (cleanup can lag expiry by up to a day); you can delete yours anytime with your token.
+              Analysis runs in your browser, on your machine. Your text is not uploaded to a server, not stored, and not logged: nothing leaves this page, so there is nothing to delete afterwards and no token to keep. Copy the export if you want a record of the result.
             </div>
           </div>
 
@@ -507,7 +507,7 @@
             <div class="sample-box">
               <label class="sample-label" for="sampleText">Type or paste your sample</label>
               <textarea id="sampleText" rows="6" aria-describedby="sampleHint sampleCount" placeholder="Paste at least 200 words of writing here…"></textarea>
-              <p class="sample-hint" id="sampleHint">Minimum 200 words. Counted locally in your browser first; submitting sends the text to the server for analysis and storage for retrieval.</p>
+              <p class="sample-hint" id="sampleHint">Minimum 200 words. Counted and analyzed in your browser; the text is never sent anywhere.</p>
               <p class="sample-count" id="sampleCount">0 / 200 words</p>
             </div>
 
@@ -541,38 +541,17 @@
 
         <div class="results-box" id="resultsBox" hidden>
           <h3>Your analysis</h3>
-          <p class="token-note">
-            Save your retrieval token now — it is shown once, and without
-            it your submission cannot be retrieved or deleted. There is
-            no account and no recovery.
+          <p class="privacy-note">
+            This ran in your browser. Nothing was uploaded and nothing is
+            stored, so there is no submission to retrieve later and no token
+            to keep. Copy the export if you want to keep the result.
           </p>
-          <p class="token-line">
-            <span>Submission ID:</span> <code id="submissionId"></code>
-          </p>
-          <p class="token-line">
-            <span id="retrievalTokenLabel">Retrieval token:</span>
-            <code id="retrievalToken"></code>
-          </p>
-          <p class="sample-count" id="expiryNote"></p>
           <label class="sample-label" for="exportText">Copy-paste export (original + summary + seven sections)</label>
           <textarea id="exportText" rows="14" readonly></textarea>
           <div class="results-actions">
             <button type="button" class="btn" id="copyExportBtn">Copy export</button>
-            <button type="button" class="btn" id="deleteSubmissionBtn">Delete my submission</button>
           </div>
           <p class="sample-count" id="resultsStatus" role="status" aria-live="polite"></p>
-        </div>
-
-        <div class="results-box">
-          <h3>Retrieve a previous submission</h3>
-          <label class="sample-label" for="retrieveId">Submission ID</label>
-          <input id="retrieveId" type="text" autocomplete="off">
-          <label class="sample-label" for="retrieveToken">Retrieval token</label>
-          <input id="retrieveToken" type="text" autocomplete="off" spellcheck="false">
-          <div class="results-actions">
-            <button type="button" class="btn" id="retrieveBtn">Retrieve</button>
-          </div>
-          <p class="sample-count" id="retrieveStatus" role="status" aria-live="polite"></p>
         </div>
       </section>
     </main>
