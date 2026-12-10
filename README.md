@@ -278,7 +278,7 @@ they cannot run pre-commit.
   does not call it. See [worker/README.md](worker/README.md).
 - A result cannot be retrieved later, because nothing is stored.
   Copy the export before leaving the page.
-- No CI yet; validation is the local pre-commit gate above, plus
+- No CI; validation is the local pre-commit gate above, plus
   live-page checks against the Pages URL.
 - No PDF parsing or OCR upload endpoint; text intake only.
 - There is no booking system; the header button is labelled
