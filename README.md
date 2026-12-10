@@ -12,8 +12,8 @@ intake and copy-paste export.
 > analysis is rule-based and template-driven — there is no language
 > model. Python modules (`bridge/`, `corpus/`, `screenshot/`) do the
 > same work locally, and `worker/` is an optional server deployment
-> (Cloudflare Worker + D1) for anyone who wants token-based retrieval;
-> the live page does not call it.
+> for anyone who wants token-based retrieval; the live page does
+> not call it.
 
 ## Who this is for
 
