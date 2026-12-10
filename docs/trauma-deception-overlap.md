@@ -459,3 +459,70 @@ Design implications:
   attribution, no diagnosis, no verdict — applies with the same
   force when the text under analysis is the analyst's own.
   Self-analysis gets both sides too, ordinary causes first.
+
+## Arousal, humor, and syntax: extraction candidates
+
+General mechanisms only, each classified. Interpretation stays
+both-sides throughout: arousal, genre, strategy, and ordinary
+style are competing explanations for every feature below, and no
+feature licenses a person-level inference.
+
+- **Combat-sport cognition (Alagoz et al. 2025, BMC Sports
+  Science, Medicine and Rehabilitation 17:262).** Combat athletes
+  scored higher on attention and concentration measures, as the
+  authors report it, than team,
+  individual, and racket athletes; racket athletes had the fastest
+  reaction times. The often-quoted 79.48 bpm is the Inner Balance
+  average BPM during measurement, not a resting heart rate —
+  quoting it as resting physiology is an error this doc does not
+  make. Classification: neither extraction nor interpretation for
+  text analysis; included as a measurement-honesty example.
+  Reported reaction-time norms for striking sports from secondary
+  psychophysiology sources could not be traced to a primary
+  source and are not used.
+- **Humor production and verbal intelligence (Greengross & Miller
+  2011, Intelligence 39:188–192; N = 400).** Rated caption
+  funniness correlated with vocabulary at r = .44 (males) and
+  r = .31 (females); earlier work reported r = 0.31–0.52 (1991,
+  N = 147) and r = 0.12–0.23 against Raven's matrices (Howrigan &
+  MacDonald 2008, N = 185). Ruch et al. 2018 (Frontiers in
+  Psychology 9:6; >1,500 participants across samples) found wit
+  the only comic style correlated with measured verbal
+  intelligence (r = 0.19, intelligence subsample N = 214).
+  Classification: extraction of humor/incongruity pivots as
+  tone-shift markers, yes; interpreting humor as intelligence,
+  dominance, or arousal-masking in any individual text, no. A
+  claimed 2025 Media Psychology humorous-reappraisal result and a
+  2025 humor-as-dominance study could not be verified as stated
+  and are excluded; Wilson, Moyer-Gusé & Bonus 2025 (Media
+  Psychology 28:439–463) is a different finding (humor in a cancer
+  film, N = 275, predicting meaning-making via identification and
+  anxiety).
+- **Nominalization and passive voice as agency removal (Billig
+  2008, Discourse & Society 19:783–800, on the critical-discourse
+  claim).** Nominalization plus passivization can delete agency
+  and reify processes ("mistakes were made"); Billig's caution is
+  that the forms are also ordinary academic/bureaucratic style.
+  Genre confound is decisive: directive and exposition documents
+  nominalize legitimately, which is why Layer 0 genre gating runs
+  first. Classification: extraction (nominalization rate,
+  passive agency removal), yes; avoidance interpretation,
+  cautious and both-sides only. The attribution to Semino 2008
+  for this specific claim could not be verified; Semino 2008 is
+  metaphor in discourse.
+- **Active-verb density and declarative length.** A claimed
+  Frontiers in Psychology 2021 result (aggressive rhetoric, more
+  active verbs, fewer nominalizations) could not be verified and
+  is excluded — rhetoric genre is the weakest link in any
+  physiology-to-syntax chain. Cognitive-load and arousal claims
+  about sentence length point in competing directions in the
+  sources found (load simplifies; arousal is claimed both ways),
+  so they are presented as competing, not resolved.
+  Classification: extraction of active-verb density and sentence
+  length as descriptive features, yes; arousal interpretation,
+  no.
+- **Pronoun shifts.** In-group/out-group pronoun movement is an
+  extraction candidate (ratio shifts across a document);
+  deception-pronoun findings remain reported-pattern, single
+  small corpus, and Carey et al. 2015 (source registry) kills
+  the I-talk heuristic. No upgrade.
