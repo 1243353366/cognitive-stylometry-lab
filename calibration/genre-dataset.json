@@ -1,0 +1,326 @@
+{
+  "name": "genre-calibration-synthetic",
+  "boundary": "Synthetic samples with ground truth by construction only. No real user submissions, ever.",
+  "samples": [
+    {
+      "id": "narrative-1",
+      "genre": "narrative",
+      "text": "Then the door opened and Maria walked in slowly. She looked at the table, picked up the letter, and read it twice before she spoke. After that she crossed the room and closed the window against the rain."
+    },
+    {
+      "id": "narrative-2",
+      "genre": "narrative",
+      "text": "The train left at dawn and crossed the valley in fog. He watched the fields pass, then the river, then the first houses of the town where he had grown up and had not returned for twenty years."
+    },
+    {
+      "id": "narrative-3",
+      "genre": "narrative",
+      "text": "She ran down the stairs, grabbed her coat from the hook, and pushed through the gate. The street was empty. Somewhere behind her a dog barked twice and then stopped, and she kept running toward the station."
+    },
+    {
+      "id": "narrative-4",
+      "genre": "narrative",
+      "text": "First the lights flickered, then they went out entirely. In the dark he felt his way along the wall to the kitchen, found the drawer by touch, and took out the torch his father had kept there."
+    },
+    {
+      "id": "narrative-5",
+      "genre": "narrative",
+      "text": "The boat turned toward shore as the wind rose. Waves broke over the bow and soaked everyone aboard. By the time they reached the harbour the sky had cleared and gulls were circling overhead again."
+    },
+    {
+      "id": "narrative-6",
+      "genre": "narrative",
+      "text": "He opened the box and found photographs he had never seen. One showed his mother as a girl standing by a car. Another showed a house he did not recognise, with a garden full of tall sunflowers."
+    },
+    {
+      "id": "narrative-7",
+      "genre": "narrative",
+      "text": "After dinner they walked along the canal and talked about the old days. She told him about the winter the water froze solid. He laughed and said he remembered skating there as a boy."
+    },
+    {
+      "id": "narrative-8",
+      "genre": "narrative",
+      "text": "The letter arrived on Tuesday. She read it standing in the hallway, then sat down on the stairs and read it again more slowly, while the kettle boiled dry in the kitchen behind her."
+    },
+    {
+      "id": "testimony-1",
+      "genre": "testimony",
+      "text": "I saw the man leave the building at about nine. I was standing across the street and I noticed he was carrying a red bag. I heard him say something to the driver before the car pulled away."
+    },
+    {
+      "id": "testimony-2",
+      "genre": "testimony",
+      "text": "I was present when the argument started. I heard raised voices from the kitchen and I saw my brother push the chair back. I did not see anyone strike anyone else while I was in the room."
+    },
+    {
+      "id": "testimony-3",
+      "genre": "testimony",
+      "text": "We arrived at the scene at approximately 14:20. I observed broken glass near the doorway. I noticed the alarm was sounding. I recorded the registration of the vehicle parked outside the premises."
+    },
+    {
+      "id": "testimony-4",
+      "genre": "testimony",
+      "text": "I remember the evening clearly because it was my birthday. I saw her arrive with two other people. She told me she had come straight from work, and I believed her at the time."
+    },
+    {
+      "id": "testimony-5",
+      "genre": "testimony",
+      "text": "I witnessed the collision from the pavement. The blue car entered the junction first. I heard the brakes, then the impact. I ran over and I saw the driver was conscious and speaking."
+    },
+    {
+      "id": "testimony-6",
+      "genre": "testimony",
+      "text": "I was told by my manager that the meeting had been cancelled. I did not attend. I later heard from a colleague that people had gathered anyway, but I cannot confirm that myself."
+    },
+    {
+      "id": "testimony-7",
+      "genre": "testimony",
+      "text": "I noticed the window was open when I returned home. I checked the rooms and I found my desk drawer disturbed. I called the police and I waited outside until they arrived."
+    },
+    {
+      "id": "testimony-8",
+      "genre": "testimony",
+      "text": "I saw him at the market that morning. He was with a woman I did not know. I heard them arguing about money, though I could not make out every word they said to each other."
+    },
+    {
+      "id": "policy-1",
+      "genre": "policy",
+      "text": "Staff must not share credentials under any circumstances. Access to production systems requires manager approval. Violations will result in disciplinary action. This policy applies to all employees and contractors without exception."
+    },
+    {
+      "id": "policy-2",
+      "genre": "policy",
+      "text": "- Revoke access immediately on termination\n- Rotate shared credentials quarterly\n- Document all exceptions in the register\n- Notify the security team of any suspected exposure"
+    },
+    {
+      "id": "policy-3",
+      "genre": "policy",
+      "text": "Employees shall report conflicts of interest to compliance. Gifts above the stated threshold must be declared. Failure to declare may lead to sanctions under the code of conduct and related procedures."
+    },
+    {
+      "id": "policy-4",
+      "genre": "policy",
+      "text": "Data retention is limited to thirty days. Records must be deleted after the retention window closes. Exceptions require written approval from the data owner and must be logged for audit."
+    },
+    {
+      "id": "policy-5",
+      "genre": "policy",
+      "text": "All visitors must sign in at reception and wear a badge at all times. Unescorted access to restricted areas is prohibited. Security staff may challenge any person not displaying identification."
+    },
+    {
+      "id": "policy-6",
+      "genre": "policy",
+      "text": "- Keep records for seven years\n- Store backups off site\n- Review access lists monthly\n- Escalate breaches within one hour of discovery"
+    },
+    {
+      "id": "policy-7",
+      "genre": "policy",
+      "text": "The organisation does not tolerate harassment. Complaints will be investigated promptly and impartially. Retaliation against anyone raising a concern in good faith is prohibited and will be treated as misconduct."
+    },
+    {
+      "id": "policy-8",
+      "genre": "policy",
+      "text": "Passwords must be at least fourteen characters. Reuse across systems is forbidden. Multi-factor authentication is mandatory for remote access. Exceptions are not permitted for administrative accounts."
+    },
+    {
+      "id": "procedure-1",
+      "genre": "procedure",
+      "text": "First, isolate the affected host from the network. Then capture volatile memory before shutdown. Next, image the disk and verify the hash. Finally, document each step with timestamps in the incident log."
+    },
+    {
+      "id": "procedure-2",
+      "genre": "procedure",
+      "text": "To reset the device, hold the power button for ten seconds. Release it when the light flashes amber. Wait for the restart tone, then reconnect the cable and confirm the status page loads."
+    },
+    {
+      "id": "procedure-3",
+      "genre": "procedure",
+      "text": "Step one: back up the database. Step two: stop the service. Step three: apply the migration. Step four: restart the service and run the smoke tests before reopening traffic to users."
+    },
+    {
+      "id": "procedure-4",
+      "genre": "procedure",
+      "text": "Begin by checking the pressure gauge. If the reading is above the red line, close valve B slowly. Then open the release vent and wait until the needle falls to zero before proceeding."
+    },
+    {
+      "id": "procedure-5",
+      "genre": "procedure",
+      "text": "Mix the dry ingredients in a large bowl. Add the eggs one at a time, stirring after each. Pour the batter into the tin and bake for forty minutes until the top is golden."
+    },
+    {
+      "id": "procedure-6",
+      "genre": "procedure",
+      "text": "Open the settings panel and select network. Choose the wired connection and click configure. Enter the address provided by your administrator, then save and restart the interface to apply changes."
+    },
+    {
+      "id": "procedure-7",
+      "genre": "procedure",
+      "text": "Before lifting, check the load weight against the chart. Attach the slings at the marked points. Raise slowly and keep the load clear of personnel at all times during the lift."
+    },
+    {
+      "id": "procedure-8",
+      "genre": "procedure",
+      "text": "Rinse the filter under running water. Shake off excess water and leave it to dry fully. Refit the filter, close the housing, and run a short cycle to check for leaks."
+    },
+    {
+      "id": "instruction-1",
+      "genre": "instruction",
+      "text": "Do not delete the logs. Keep them exactly as they are. Send a copy to the incident mailbox and wait for confirmation before you touch anything else on that machine today."
+    },
+    {
+      "id": "instruction-2",
+      "genre": "instruction",
+      "text": "Rotate your credentials now. Use the password manager to generate the new secret. Confirm the old one no longer works, then update the shared vault entry for the team."
+    },
+    {
+      "id": "instruction-3",
+      "genre": "instruction",
+      "text": "Please review the attached draft and return comments by Friday. Focus on the second section. Flag anything unclear and suggest wording where you can improve the explanation."
+    },
+    {
+      "id": "instruction-4",
+      "genre": "instruction",
+      "text": "Check the door is locked before you leave. Turn off the lights in the back room. Set the alarm and wait for the confirmation beep before closing the outer gate."
+    },
+    {
+      "id": "instruction-5",
+      "genre": "instruction",
+      "text": "Send the report to finance today. Copy in the project lead. Attach the receipts as a single file and name it with the month and your surname."
+    },
+    {
+      "id": "instruction-6",
+      "genre": "instruction",
+      "text": "Never share your login with anyone. Never approve a prompt you did not start. Report suspicious messages to the help desk immediately and do not click links inside them."
+    },
+    {
+      "id": "instruction-7",
+      "genre": "instruction",
+      "text": "Take the second turning after the bridge. Follow the road for two miles. Park by the village hall and walk up the lane to the farmhouse on your left."
+    },
+    {
+      "id": "instruction-8",
+      "genre": "instruction",
+      "text": "Write your name at the top of the page. Answer every question in order. Do not use a pencil. Hand the paper in when the invigilator tells you to stop."
+    },
+    {
+      "id": "argument-1",
+      "genre": "argument",
+      "text": "The proposal should be rejected because it costs too much and delivers too little. Supporters claim it will save money, but their figures ignore maintenance. A cheaper alternative exists and deserves serious consideration first."
+    },
+    {
+      "id": "argument-2",
+      "genre": "argument",
+      "text": "Critics argue that the policy restricts freedom, yet the evidence shows it prevents real harm. The question is not whether regulation is perfect but whether the alternative is better. On that test the policy clearly wins."
+    },
+    {
+      "id": "argument-3",
+      "genre": "argument",
+      "text": "It is often said that markets self-correct, but this case shows the opposite. Without oversight, incentives reward the behaviour that caused the failure. Therefore some form of independent checking is necessary, not optional."
+    },
+    {
+      "id": "argument-4",
+      "genre": "argument",
+      "text": "The author's conclusion does not follow from the premises. Even if the first claim is true, the second needs independent support. Readers should therefore treat the argument as suggestive rather than decisive overall."
+    },
+    {
+      "id": "argument-5",
+      "genre": "argument",
+      "text": "Some argue the book is overrated; I disagree. Its influence is measurable in every later work in the genre. Dismissing it because its style is dated confuses fashion with quality and misses the point entirely."
+    },
+    {
+      "id": "argument-6",
+      "genre": "argument",
+      "text": "If we accept the premise, the conclusion is unavoidable. The premise, however, is exactly what needs proving. Circular reasoning of this kind persuades only those already convinced, which is why the debate stalls."
+    },
+    {
+      "id": "argument-7",
+      "genre": "argument",
+      "text": "The strongest objection is cost, but cost must be weighed against inaction. Doing nothing also has a price, and it falls on those least able to pay. That asymmetry should decide the matter."
+    },
+    {
+      "id": "argument-8",
+      "genre": "argument",
+      "text": "Two explanations compete here. The first blames individual choices; the second points to structure. The data favour structure, because outcomes track incentives far more closely than they track stated intentions or effort."
+    },
+    {
+      "id": "research-1",
+      "genre": "research",
+      "text": "Participants completed the task under two conditions. Reaction times were significantly faster in the primed condition. The effect remained after controlling for age, suggesting the manipulation influenced processing speed rather than general ability."
+    },
+    {
+      "id": "research-2",
+      "genre": "research",
+      "text": "We analysed data from 412 respondents across three waves. Regression models indicate that income predicts satisfaction weakly once health is included. Confidence intervals are reported for all estimates in the supplementary table."
+    },
+    {
+      "id": "research-3",
+      "genre": "research",
+      "text": "The sample comprised 96 adults recruited from the university panel. Measures included self-report scales and a behavioural task. Results show a moderate correlation between the two, consistent with previous findings in the literature."
+    },
+    {
+      "id": "research-4",
+      "genre": "research",
+      "text": "Hypothesis one predicted an interaction between condition and expertise. The analysis found no significant interaction. Exploratory analyses suggest the effect is confined to novice participants, though this requires confirmatory replication with larger samples."
+    },
+    {
+      "id": "research-5",
+      "genre": "research",
+      "text": "Data were collected over eighteen months at four sites. Missing values were imputed using multiple imputation. Sensitivity analyses produced substantively identical conclusions, indicating the findings are robust to the missing-data assumptions made."
+    },
+    {
+      "id": "research-6",
+      "genre": "research",
+      "text": "This study examines how framing affects choice. In a preregistered experiment, participants randomised to the gain frame chose the risky option less often. The authors discuss implications for policy communication and future research."
+    },
+    {
+      "id": "research-7",
+      "genre": "research",
+      "text": "Meta-analysis of 23 studies yielded a pooled effect of 0.31. Heterogeneity was substantial. Moderator analyses suggest publication year and sample type account for part of the variation between studies included."
+    },
+    {
+      "id": "research-8",
+      "genre": "research",
+      "text": "We report two experiments testing the proposed mechanism. Experiment one establishes the basic effect. Experiment two rules out the main alternative explanation by manipulating the mediator directly rather than measuring it."
+    },
+    {
+      "id": "reflection-1",
+      "genre": "reflection",
+      "text": "I keep thinking about why that conversation stayed with me. Maybe it was not what she said but how tired I felt hearing it. I wonder whether I was looking for reassurance and calling it honesty."
+    },
+    {
+      "id": "reflection-2",
+      "genre": "reflection",
+      "text": "Looking back, I think I handled it badly, though I am not sure what else I could have done at the time. I felt cornered and I reacted. These days I try to notice that feeling earlier."
+    },
+    {
+      "id": "reflection-3",
+      "genre": "reflection",
+      "text": "Sometimes I wonder who I would have been if we had stayed in that town. Probably similar, I suppose. The restlessness was already there. Still, the thought returns whenever I drive past the exit."
+    },
+    {
+      "id": "reflection-4",
+      "genre": "reflection",
+      "text": "I have been turning over what forgiveness actually requires of me. Not forgetting, I think. Perhaps just refusing to rehearse the injury every morning. I am not there yet, but I can see the shape of it."
+    },
+    {
+      "id": "reflection-5",
+      "genre": "reflection",
+      "text": "It strikes me that I plan most when I feel least in control. The lists multiply, the colour coding improves, and nothing essential changes. Noticing that has not cured it, but it has made it funnier."
+    },
+    {
+      "id": "reflection-6",
+      "genre": "reflection",
+      "text": "I used to believe confidence was something you either had or lacked. Now I think it is mostly practice plus a short memory for embarrassment. I still envy people who seem to arrive with it installed."
+    },
+    {
+      "id": "reflection-7",
+      "genre": "reflection",
+      "text": "What I miss is not the job but the people I ate lunch with. I did not expect that. The work itself I could take or leave, but those ordinary half hours turned out to matter."
+    },
+    {
+      "id": "reflection-8",
+      "genre": "reflection",
+      "text": "I notice I am kinder to strangers than to myself about the same mistakes. I would never speak to a friend the way I speak in my own head. I am working on closing that gap slowly."
+    }
+  ]
+}

@@ -1468,6 +1468,136 @@ function bothSides(ingested) {
   };
 }
 
+const PROFILE_NOTE =
+  'Writing-pattern profile: strengths and weaknesses of this ' +
+  'sample as writing, stacked across the observed patterns. It ' +
+  'profiles the text supplied, not the person who supplied it: ' +
+  'no diagnosis, no credibility score, and no probability ' +
+  'about deception, trauma, or any condition, and inferred patterns are never ' +
+  'upgraded to known. Genre limits apply: where the genre ' +
+  'suppresses a reading, that layer is listed as not assessed ' +
+  'rather than scored.';
+
+function writingProfile(ingested) {
+  const segments = segmentsOf(ingested).filter(
+    (s) => s && typeof s === 'object',
+  );
+  const genre = genreOf(ingested);
+  const sourceApplies = gate(ingested, 'source_provenance');
+  const agencyApplies = gate(ingested, 'agency_omission');
+  const prose = segments.filter(
+    (s) => !isDirective(s) && !isHeadingSegment(s),
+  );
+  const strengths = [];
+  const weaknesses = [];
+  const notAssessed = [];
+  if (sourceApplies && prose.length) {
+    const marked = prose.filter((s) => {
+      const v = values(s, 'source_attribution');
+      return v.length && !(v.length === 1 && v[0] === 'unknown');
+    }).length;
+    if (marked) {
+      strengths.push(
+        `Source marking present in ${marked} of ${prose.length} ` +
+          'prose segments: how information was obtained is ' +
+          'stated, which lets a reader weigh it.',
+      );
+    }
+    const unmarked = prose.length - marked;
+    if (unmarked) {
+      weaknesses.push(
+        `Source unmarked in ${unmarked} of ${prose.length} prose ` +
+          'segments: firsthand, hearsay, and inference cannot ' +
+          'be separated there.',
+      );
+    }
+  } else if (!sourceApplies) {
+    notAssessed.push(
+      'Source marking: not assessed \u2014 directive genre, where ' +
+        "source claims are not the form's job.",
+    );
+  }
+  if (agencyApplies && prose.length) {
+    const named = prose.filter((s) =>
+      values(s, 'agency').includes('actor'),
+    ).length;
+    if (named) {
+      strengths.push(
+        `Agency named in ${named} of ${prose.length} prose ` +
+          'segments: who acted is stated.',
+      );
+    }
+    const blurred = prose.length - named;
+    if (blurred) {
+      weaknesses.push(
+        `Agency blurred or absent in ${blurred} of ` +
+          `${prose.length} prose segments: who did what is ` +
+          'unclear there. Ordinary, trauma-consistent, and ' +
+          'strategic-consistent explanations all remain open; ' +
+          'see both sides.',
+      );
+    }
+  } else if (!agencyApplies) {
+    notAssessed.push(
+      'Agency omission: not assessed \u2014 directive genre, where ' +
+        'the omitted actor is the convention of the form.',
+    );
+  }
+  const directiveFamily =
+    GENRE_FAMILIES[genre.primary] === 'directive';
+  const hedged = prose.filter((s) =>
+    values(s, 'modality').includes('possible'),
+  ).length;
+  const certain = prose.filter((s) =>
+    values(s, 'modality').includes('certain'),
+  ).length;
+  if (hedged) {
+    strengths.push(
+      `Possibility markers present in ${hedged} segment(s): ` +
+        'claims are hedged rather than stated as certain. ' +
+        'Whether the hedge is calibrated is not assessed.',
+    );
+  }
+  if (certain && !directiveFamily) {
+    weaknesses.push(
+      `Certainty markers in ${certain} segment(s): check ` +
+        'whether certainty tracks checkable detail or outruns it.',
+    );
+  }
+  const fragmented = prose.filter((s) => {
+    const n = String(s.text ?? '').split(/\s+/).filter(Boolean).length;
+    return n > 0 && n <= 5;
+  }).length;
+  if (fragmented && !directiveFamily) {
+    weaknesses.push(
+      `${fragmented} short fragmented segment(s): connective ` +
+        'detail a reader needs may be missing. Exhaustion, ' +
+        'medium, and second language are ordinary causes.',
+    );
+  }
+  if (!strengths.length) {
+    strengths.push(
+      'No pattern strengths observed in this sample under the ' +
+        'readings that apply to its genre.',
+    );
+  }
+  if (!weaknesses.length) {
+    weaknesses.push(
+      'No pattern weaknesses observed in this sample under the ' +
+        'readings that apply to its genre.',
+    );
+  }
+  return {
+    note: PROFILE_NOTE,
+    genre: genre.primary ?? null,
+    genre_family: GENRE_FAMILIES[genre.primary] ?? null,
+    strengths,
+    weaknesses,
+    not_assessed: notAssessed,
+  };
+}
+
+
 export function explain(ingested, { enforceMinimum: enforce = true } = {}) {
   if (!ingested || typeof ingested !== 'object' || Array.isArray(ingested)) {
     throw new Error('ingested record must be a dict');
@@ -1509,6 +1639,7 @@ export function explain(ingested, { enforceMinimum: enforce = true } = {}) {
     ],
     uncertainty: uncertainty(ingested),
     both_sides: bothSides(ingested),
+    writing_profile: writingProfile(ingested),
     next_steps: nextSteps(ingested),
     limits: LIMITS,
     guardrail: GUARDRAIL,
@@ -1615,6 +1746,19 @@ export function renderText(explanation) {
       lines.push(`      ${entry.discriminating_context}`);
     }
     lines.push(`  ${both.analyst_frame || ANALYST_FRAME}`);
+    lines.push('');
+  }
+  const profile = explanation.writing_profile;
+  if (profile) {
+    lines.push('Writing-pattern profile (strengths and weaknesses):');
+    lines.push(`  ${profile.note || PROFILE_NOTE}`);
+    lines.push('  Strengths:');
+    for (const item of profile.strengths || []) lines.push(`    - ${item}`);
+    lines.push('  Weaknesses:');
+    for (const item of profile.weaknesses || []) lines.push(`    - ${item}`);
+    for (const item of profile.not_assessed || []) {
+      lines.push(`  Not assessed: ${item}`);
+    }
     lines.push('');
   }
   lines.push(explanation.limits || LIMITS);

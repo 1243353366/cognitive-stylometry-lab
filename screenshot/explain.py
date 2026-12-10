@@ -70,7 +70,7 @@ import itertools
 import json
 from pathlib import Path
 
-from corpus.scripts.document_genre import classify_genre
+from corpus.scripts.document_genre import GENRE_FAMILIES, classify_genre
 from screenshot.ingest import (
     MIN_SAMPLE_WORDS,
     SAMPLE_TOO_SHORT_MESSAGE,
@@ -333,6 +333,133 @@ def _both_sides(ingested: dict) -> dict:
         "total_segments": len(segments),
         "patterns": patterns,
     }
+
+
+PROFILE_NOTE = (
+    "Writing-pattern profile: strengths and weaknesses of this "
+    "sample as writing, stacked across the observed patterns. It "
+    "profiles the text supplied, not the person who supplied it: "
+    "no diagnosis, no credibility score, and no probability "
+    "about deception, trauma, or any condition, and inferred patterns are never "
+    "upgraded to known. Genre limits apply: where the genre "
+    "suppresses a reading, that layer is listed as not assessed "
+    "rather than scored."
+)
+
+
+def _writing_profile(ingested: dict) -> dict:
+    """Stacked strengths/weaknesses of the writing patterns.
+
+    Every scan produces this. Strengths are observed pattern
+    presences that help a reader (source marking, agency named,
+    calibrated modality); weaknesses are observed absences or
+    blurs. Both sides still apply to every entry via both_sides;
+    this block only stacks what was observed.
+    """
+    segments = [
+        s for s in ingested.get("segments", []) if isinstance(s, dict)
+    ]
+    genre = _genre_of(ingested)
+    source_applies = _gate(ingested, "source_provenance")
+    agency_applies = _gate(ingested, "agency_omission")
+    prose = [
+        s for s in segments
+        if not _is_directive(s) and not _is_heading(s)
+    ]
+    strengths, weaknesses, not_assessed = [], [], []
+    if source_applies and prose:
+        marked = sum(
+            1 for s in prose
+            if _values(s, "source_attribution")
+            and _values(s, "source_attribution") != ["unknown"]
+        )
+        if marked:
+            strengths.append(
+                f"Source marking present in {marked} of {len(prose)} "
+                "prose segments: how information was obtained is "
+                "stated, which lets a reader weigh it."
+            )
+        unmarked = len(prose) - marked
+        if unmarked:
+            weaknesses.append(
+                f"Source unmarked in {unmarked} of {len(prose)} prose "
+                "segments: firsthand, hearsay, and inference cannot "
+                "be separated there."
+            )
+    elif not source_applies:
+        not_assessed.append(
+            "Source marking: not assessed — directive genre, where "
+            "source claims are not the form's job."
+        )
+    if agency_applies and prose:
+        named = sum(
+            1 for s in prose if "actor" in _values(s, "agency")
+        )
+        if named:
+            strengths.append(
+                f"Agency named in {named} of {len(prose)} prose "
+                "segments: who acted is stated."
+            )
+        blurred = len(prose) - named
+        if blurred:
+            weaknesses.append(
+                f"Agency blurred or absent in {blurred} of "
+                f"{len(prose)} prose segments: who did what is "
+                "unclear there. Ordinary, trauma-consistent, and "
+                "strategic-consistent explanations all remain open; "
+                "see both sides."
+            )
+    elif not agency_applies:
+        not_assessed.append(
+            "Agency omission: not assessed — directive genre, where "
+            "the omitted actor is the convention of the form."
+        )
+    directive_family = GENRE_FAMILIES.get(str(genre.get("primary"))) == "directive"
+    hedged = sum(
+        1 for s in prose if "possible" in _values(s, "modality")
+    )
+    certain = sum(
+        1 for s in prose if "certain" in _values(s, "modality")
+    )
+    if hedged:
+        strengths.append(
+            f"Possibility markers present in {hedged} segment(s): "
+            "claims are hedged rather than stated as certain. "
+            "Whether the hedge is calibrated is not assessed."
+        )
+    if certain and not directive_family:
+        weaknesses.append(
+            f"Certainty markers in {certain} segment(s): check "
+            "whether certainty tracks checkable detail or outruns it."
+        )
+    fragmented = sum(
+        1 for s in prose if 0 < len(str(s.get("text", "")).split()) <= 5
+    )
+    if fragmented and not directive_family:
+        weaknesses.append(
+            f"{fragmented} short fragmented segment(s): connective "
+            "detail a reader needs may be missing. Exhaustion, "
+            "medium, and second language are ordinary causes."
+        )
+    if not strengths:
+        strengths.append(
+            "No pattern strengths observed in this sample under the "
+            "readings that apply to its genre."
+        )
+    if not weaknesses:
+        weaknesses.append(
+            "No pattern weaknesses observed in this sample under the "
+            "readings that apply to its genre."
+        )
+    return {
+        "note": PROFILE_NOTE,
+        "genre": genre.get("primary"),
+        "genre_family": GENRE_FAMILIES.get(str(genre.get("primary"))),
+        "strengths": strengths,
+        "weaknesses": weaknesses,
+        "not_assessed": not_assessed,
+    }
+
 
 
 def _genre_of(ingested: dict) -> dict:
@@ -711,6 +838,7 @@ def explain(ingested: dict, enforce_minimum: bool = True) -> dict:
         ],
         "uncertainty": _uncertainty(ingested),
         "both_sides": _both_sides(ingested),
+        "writing_profile": _writing_profile(ingested),
         "next_steps": _next_steps(ingested),
         "limits": LIMITS,
         "guardrail": GUARDRAIL,
@@ -923,6 +1051,19 @@ def render_text(explanation: dict) -> str:
                 lines.append(f"      {explanation_line}")
             lines.append(f"      {entry['discriminating_context']}")
         lines.append(f"  {both_sides.get('analyst_frame', ANALYST_FRAME)}")
+        lines.append("")
+    profile = explanation.get("writing_profile")
+    if profile:
+        lines.append("Writing-pattern profile (strengths and weaknesses):")
+        lines.append(f"  {profile.get('note', PROFILE_NOTE)}")
+        lines.append("  Strengths:")
+        for item in profile.get("strengths", []):
+            lines.append(f"    - {item}")
+        lines.append("  Weaknesses:")
+        for item in profile.get("weaknesses", []):
+            lines.append(f"    - {item}")
+        for item in profile.get("not_assessed", []):
+            lines.append(f"  Not assessed: {item}")
         lines.append("")
     lines.append(explanation.get("limits", LIMITS))
     lines.append("")

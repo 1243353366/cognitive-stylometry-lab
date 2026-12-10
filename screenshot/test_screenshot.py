@@ -600,3 +600,31 @@ class BothSidesTests(unittest.TestCase):
         self.assertIn("source attribution accuracy 0.650", rendered)
         for entry in analysis["both_sides"]["patterns"]:
             self.assertEqual(len(entry["explanations"]), 3)
+
+
+class WritingProfileTests(unittest.TestCase):
+    def _explain(self, text):
+        from screenshot.ingest import parse_record
+
+        record = parse_record({"text": text}, enforce_minimum=False)
+        return explain(record, enforce_minimum=False)
+
+    def test_every_scan_profiles_writing_patterns(self):
+        result = self._explain(
+            "I saw him leave the building. She told me he was angry. "
+            "Mistakes were made somewhere along the way that evening."
+        )
+        profile = result["writing_profile"]
+        self.assertIn("not the person", profile["note"])
+        self.assertTrue(profile["strengths"])
+        self.assertTrue(profile["weaknesses"])
+        self.assertIn("Writing-pattern profile", render_text(result))
+
+    def test_directive_genre_not_assessed_not_scored(self):
+        result = self._explain(
+            "- Revoke access immediately\n- Rotate credentials quarterly\n"
+            "- Document all exceptions\n- Notify the security team"
+        )
+        profile = result["writing_profile"]
+        self.assertEqual(profile["genre_family"], "directive")
+        self.assertTrue(profile["not_assessed"])

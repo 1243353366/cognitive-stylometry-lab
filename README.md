@@ -239,7 +239,10 @@ similar outwardly while having different mechanisms.
   modality recall 0.789, blind raters unanimous on the 19-segment
   pass-2 subset. Pass 1 scored 0.822 on an easier 45-segment set
   whose disputed labels pass 2 corrected; the lower number is the
-  honest one. Synthetic numbers, not real-world performance. See
+  honest one. Genre calibration (64 short synthetic samples):
+  genre accuracy 0.469, family 0.641, blind AI raters 23–24/24 on
+  a subset — see [docs/genre-calibration.md](docs/genre-calibration.md).
+  Synthetic numbers, not real-world performance. See
   [docs/calibration-pass-2.md](docs/calibration-pass-2.md); dataset
   and runner in `calibration/`.
 
