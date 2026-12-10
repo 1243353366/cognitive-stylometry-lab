@@ -191,3 +191,118 @@ replace them.
 Thomas-Kilmann modes and the engagement/seeking/escalation
 distinction live in [conflict-spectrum.md](conflict-spectrum.md)
 and are not duplicated here.
+
+## Feature mapping: lexical, verbs, pronouns, memory, drift
+
+The both-sides output organised by observable dimension. For each:
+what is observed, the competing explanations side by side
+(ordinary first), and what context would discriminate. Probability
+stays on pattern attribution only, as above. No dimension is a
+diagnosis, and none ranks the explanations.
+
+### Lexical
+
+- Observed: reduced lexical richness, word-finding difficulty
+  (anomia), circumlocution — saying around a word instead of
+  naming it.
+- Ordinary: fatigue, register, second language, medium (phone
+  keyboard, time pressure), topic unfamiliarity.
+- Trauma-consistent: traumatic anomia is part of the exploratory
+  SPLIT proposal (Auxéméry 2019; Auxéméry & Gayraud 2020) —
+  proposed, not established criteria.
+- Strategic-consistent: vagueness can also avoid checkable
+  specifics.
+- Discriminates: the writer's baseline vocabulary on neutral
+  topics, in the same medium and language.
+
+### Verbs
+
+- Observed: agency positioning (active / passive / agentless),
+  action-verb density without sensory elaboration, cognitive
+  verbs inside verb strings, motion-verb frequency.
+- Ordinary: passive voice is a normal stylistic choice, common in
+  formal, translated, or hurried writing; motion verbs track
+  topic (travel accounts move).
+- Trauma-consistent: passive-voice verbs were more frequent in
+  traumatic narratives in the small exploratory domestic-violence
+  study (L'Encéphale 2023, n=19); "agency blur" is this doc's
+  gloss on that pattern, not a measured variable.
+- Strategic-consistent: agentless constructions can reduce
+  accountability; cognitive verbs in verb strings clustering in
+  deceptive episodes is a reported pattern from one small corpus
+  (Picornell), and more motion verbs is a small, outlier-sensitive
+  meta-analytic effect, moderator-dependent (Hauch et al. 2015).
+- Discriminates: who did what, in order, asked directly; baseline
+  verb style; whether sensory detail is absent everywhere or only
+  where it would be checkable.
+
+### Pronouns
+
+- Observed: subject "I" versus object "me" positioning,
+  third-person dominance, pronoun shifts mid-account.
+- Ordinary: group-reference accuracy (the event genuinely involved
+  others), register, translation, quoted speech.
+- Trauma-consistent: more first-person singular and direct-object
+  pronouns in traumatic narratives in the same small exploratory
+  study; object positioning can reflect being acted upon.
+- Strategic-consistent: distancing accounts predict fewer
+  self-references overall, yet self-reference in object position
+  has been reported inside deceptive episodes (Picornell, one
+  small corpus). Separately, pronoun effects are
+  moderator-dependent in meta-analysis — event valence and
+  interaction context among the moderators (Hauch et al. 2015) —
+  so the expected direction flips with context. A pronoun count without valence and baseline says
+  nothing stable.
+- Discriminates: valence of the episode, baseline pronoun use,
+  whether shifts track topic changes or accountability points.
+
+### Memory formulation
+
+- Observed: source blur (witnessed / told / inferred merged),
+  temporal-order gaps, vivid central detail beside missing
+  sequence.
+- Ordinary: ordinary forgetting; peripheral detail and sequence
+  decay faster than gist for everyone. Encoding mechanism, general
+  not trauma-specific: under negative emotion, discretely encoded
+  material loses temporal order while coherently narrative-encoded
+  material keeps it (Xia, Liu, Li & Ye 2025, Acta Psychologica
+  Sinica 57:1–17, three experiments, picture and word stimuli).
+  Any trauma relevance is inference from that mechanism, not a
+  finding of the study.
+- Trauma-consistent: source-monitoring error is empirically
+  elevated after trauma exposure in laboratory word-list tasks
+  (Zoellner et al. 2000 — lab materials, not real accounts, with
+  the authors' own caution).
+- Strategic-consistent: claimed source confusion can also shield
+  a claim from checking.
+- Discriminates: earliest recorded version, independent records,
+  whether order gaps cluster on checkable sequence points.
+
+### Narrative drift
+
+- Observed: an account changing across retellings — shorter,
+  sharper, more certain, details migrating.
+- Ordinary: retelling mechanics alone produce this. Leveling
+  sheds qualifiers, sharpening selects expectation-confirming
+  detail, assimilation reshapes toward the teller's attitudes
+  (Allport & Postman 1945/1947); rumor stabilises around
+  sense-making explanations under uncertainty (DiFonzo & Bordia
+  2007). Honest chains drift.
+- Trauma-consistent: discrepancies between repeated accounts are
+  common and increased with time between interviews at high PTSD
+  symptom levels, peripheral details more than central (Herlihy,
+  Scragg & Turner 2002). Inconsistency does not imply fabrication.
+- Strategic-consistent: drift can also be steered — details added
+  where they help, dropped where they hurt.
+- Discriminates: direction of drift relative to the teller's
+  interest, central versus peripheral change, and whether new
+  detail arrives with new evidence or only with retelling.
+
+Excluded from this mapping as unverified from source: a De
+Gruyter 2024 pronoun/trauma-narrative analysis, giftedness
+relational-dynamics claims, and rejection-sensitivity cycle
+claims. A qualitative rejection-sensitivity study exists
+(Rowney-Smith et al., PLOS ONE, five undergraduates, themes of
+withdrawal/masking/bodily sensations) but it is lived-experience
+description, not a linguistic feature, so it does not enter the
+mapping.
