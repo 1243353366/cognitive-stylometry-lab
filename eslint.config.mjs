@@ -18,6 +18,7 @@ const browserGlobals = Object.fromEntries(
     "TextEncoder",
     "localStorage",
     "sessionStorage",
+    "crypto",
     "navigator",
     "location",
     "history",

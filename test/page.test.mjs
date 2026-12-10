@@ -103,7 +103,7 @@ test('the page promises no storage, so it must not show token controls', () => {
 
 test('the page says where analysis happens and what leaves the machine', () => {
   assert.match(indexHtml, /Analysis runs in your browser/);
-  assert.match(indexHtml, /not uploaded to a server, not stored/);
+  assert.match(indexHtml, /not uploaded to a server and not logged/);
   assert.match(scriptJs, /Nothing was uploaded and nothing is stored|nothing was uploaded and nothing was stored/i);
 });
 
@@ -145,4 +145,16 @@ test('the page and the engine agree on the 200-word message', () => {
   assert.ok(pageMessage, 'page constant not found');
   const normalize = (text) => text.replace(/['"`]/g, '').replace(/\s+/g, ' ').trim();
   assert.equal(normalize(pageMessage[1]), normalize(engineMessage[1]));
+});
+
+test('canary tag is disclosed boldly before use, local profile opt-in', () => {
+  const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+  const script = readFileSync(new URL('../script.js', import.meta.url), 'utf8');
+  assert.match(html, /DISCLOSED CANARY TAG/);
+  assert.match(html, /never a person/);
+  assert.match(html, /id="localProfileOptIn"/);
+  assert.match(html, /id="clearLocalProfileBtn"/);
+  assert.ok(html.indexOf('canary-badge') < html.indexOf('id="analyzeBtn"'));
+  assert.match(script, /CANARY-/);
+  assert.doesNotMatch(script, /fetch\(|sendBeacon|XMLHttpRequest/);
 });

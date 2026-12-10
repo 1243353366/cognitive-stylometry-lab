@@ -534,8 +534,31 @@
             <div class="note-box">
               Minimum sample: 200 words — this method is meant for more than a couple of sentences. Recommended: 20–50 pages, 2–5 documents, or a transcript with timeline context and surrounding conversation.
             </div>
+
+            <div class="canary-badge" aria-label="Disclosed canary tag disclosure">
+              <strong><span role="img" aria-label="canary">🐤</span> DISCLOSED CANARY TAG</strong>
+              <p>
+                Every export carries a <strong>visible session tag</strong>
+                (like <code>CANARY-1a2b3c4d</code>) so a shared or leaked
+                report can be traced to <strong>that scan session</strong>.
+                It identifies a scan pattern, <strong>never a person</strong>.
+                There is no callback, no server, and no hidden tracking:
+                the tag is generated in your browser and only leaves if
+                you share the export.
+              </p>
+              <label class="canary-optin">
+                <input type="checkbox" id="localProfileOptIn">
+                Remember my scan patterns on this device only, so repeat
+                scans compare against my own local baseline. Stored in
+                this browser, never uploaded, clearable below.
+              </label>
+              <button type="button" class="btn canary-clear" id="clearLocalProfileBtn">
+                Clear my local profile
+              </button>
+              <p class="sample-count" id="localProfileStatus" role="status" aria-live="polite"></p>
+            </div>
             <div class="note-box">
-              Analysis runs in your browser, on your machine. Your text is not uploaded to a server, not stored, and not logged: nothing leaves this page, so there is nothing to delete afterwards and no token to keep. Copy the export if you want a record of the result.
+              Analysis runs in your browser, on your machine. Your text is not uploaded to a server and not logged: nothing leaves this page. The only storage is the opt-in local profile above, on this device, clearable in one click. Copy the export if you want a record of the result.
             </div>
           </div>
 
@@ -578,9 +601,10 @@
         <div class="results-box" id="resultsBox" hidden>
           <h3>Your analysis</h3>
           <p class="privacy-note">
-            This ran in your browser. Nothing was uploaded and nothing is
-            stored, so there is no submission to retrieve later and no token
-            to keep. Copy the export if you want to keep the result.
+            This ran in your browser. Nothing was uploaded, so there is
+            no submission to retrieve later. If you opted in above, scan
+            pattern counts (not your text) are remembered on this device
+            only. Copy the export if you want to keep the result.
           </p>
           <label class="sample-label" for="exportText">Copy-paste export (original + summary + seven sections)</label>
           <textarea id="exportText" rows="14" readonly></textarea>

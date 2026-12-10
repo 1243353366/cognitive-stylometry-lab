@@ -844,3 +844,28 @@ main:focus {
     flex: 1;
   }
 }
+
+/* Disclosed canary tag: deliberately loud, disclosure before use. */
+.canary-badge {
+  border: 3px solid #b58900;
+  background: #fff8db;
+  color: #3d2e00;
+  border-radius: 12px;
+  padding: 1rem 1.1rem;
+  margin: 1rem 0;
+  box-shadow: 0 0 0 3px rgb(181 137 0 / 25%);
+}
+.canary-badge strong { letter-spacing: 0.02em; }
+.canary-badge code { font-weight: 700; }
+.canary-optin { display: block; margin: 0.6rem 0; cursor: pointer; }
+.canary-clear { margin-top: 0.3rem; }
+@media (prefers-color-scheme: dark) {
+  .canary-badge { background: #3a2f05; color: #ffe9a8; border-color: #ffd23f; }
+}
+
+.canary-badge .canary-clear { color: #3d2e00; border: 2px solid #b58900; background: #fff3bf; }
+.canary-badge .sample-count { color: #5c4700; }
+@media (prefers-color-scheme: dark) {
+  .canary-badge .canary-clear { color: #ffe9a8; background: #57450a; border-color: #ffd23f; }
+  .canary-badge .sample-count { color: #ffe9a8; }
+}

@@ -275,9 +275,12 @@ if (analyzeBtn && statusEl) {
       const ingested = engine.parseRecord(localRecord(submittedText), {
         enforceMinimum: false,
       });
-      showResults(engine.renderText(engine.explain(ingested)));
+      const explanation = engine.explain(ingested);
+      showResults(engine.renderText(explanation) + canaryFooter(explanation));
       statusEl.textContent =
-        'Analysis complete. It ran in this browser: nothing was uploaded and nothing was stored.';
+        localProfileOptIn && localProfileOptIn.checked
+          ? 'Analysis complete. It ran in this browser: nothing was uploaded; pattern counts were remembered on this device only.'
+          : 'Analysis complete. It ran in this browser: nothing was uploaded and nothing was stored.';
     } catch {
       statusEl.textContent = engineUnavailable
         ? MODULE_UNAVAILABLE_MESSAGE
@@ -287,6 +290,112 @@ if (analyzeBtn && statusEl) {
     }
   });
 }
+
+
+// --- Disclosed canary tag + opt-in local profile -------------------
+// The tag identifies a scan session, never a person. It is generated
+// locally, shown in the export, and only leaves the device if the
+// user shares that export. No callback, no network, no hidden
+// fingerprinting. The local profile is opt-in, browser-storage only,
+// and clearable in one click.
+const LOCAL_PROFILE_KEY = 'csl-local-profile-v1';
+const localProfileOptIn = document.getElementById('localProfileOptIn');
+const clearLocalProfileBtn = document.getElementById('clearLocalProfileBtn');
+const localProfileStatus = document.getElementById('localProfileStatus');
+
+const canaryTag = () => {
+  const bytes = new Uint8Array(8);
+  crypto.getRandomValues(bytes);
+  const hex = Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('');
+  return `CANARY-${hex}`;
+};
+
+const readLocalProfile = () => {
+  try {
+    const parsed = JSON.parse(
+      localStorage.getItem(LOCAL_PROFILE_KEY) || '[]',
+    );
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+};
+
+if (clearLocalProfileBtn) {
+  clearLocalProfileBtn.addEventListener('click', () => {
+    try {
+      localStorage.removeItem(LOCAL_PROFILE_KEY);
+    } catch {
+      // Storage blocked: nothing was stored either.
+    }
+    if (localProfileOptIn) localProfileOptIn.checked = false;
+    if (localProfileStatus) {
+      localProfileStatus.textContent =
+        'Local profile cleared. Nothing was ever uploaded.';
+    }
+  });
+}
+
+if (localProfileStatus) {
+  const existing = readLocalProfile().length;
+  if (existing) {
+    localProfileStatus.textContent =
+      `Local profile: ${existing} scan(s) remembered on this device only.`;
+  }
+}
+
+const canaryFooter = (explanation) => {
+  const tag = canaryTag();
+  const lines = [
+    '',
+    `Disclosed canary tag: ${tag}`,
+    'This tag identifies this scan session only, never a person. ' +
+      'It was generated in the browser; there is no callback and ' +
+      'nothing was sent anywhere. If this report is shared, the ' +
+      'tag shows which scan it came from.',
+  ];
+  if (localProfileOptIn && localProfileOptIn.checked) {
+    const profile = explanation.writing_profile || {};
+    const entry = {
+      tag,
+      genre: profile.genre || null,
+      strengths: (profile.strengths || []).length,
+      weaknesses: (profile.weaknesses || []).length,
+      at: new Date().toISOString(),
+    };
+    const history = readLocalProfile();
+    const prior = history.length;
+    const priorStrengths = history.reduce(
+      (sum, e) => sum + (Number(e.strengths) || 0), 0,
+    );
+    const priorWeaknesses = history.reduce(
+      (sum, e) => sum + (Number(e.weaknesses) || 0), 0,
+    );
+    history.push(entry);
+    while (history.length > 200) history.shift();
+    try {
+      localStorage.setItem(LOCAL_PROFILE_KEY, JSON.stringify(history));
+    } catch {
+      // Storage full/blocked: scan still completes, nothing stored.
+    }
+    lines.push(
+      `Local baseline (this device only): ${prior} prior scan(s) ` +
+        `remembered; this scan is #${history.length}. This scan: ` +
+        `${entry.strengths} strength pattern(s), ` +
+        `${entry.weaknesses} weakness pattern(s). Prior scans ` +
+        `averaged ${prior ? (priorStrengths / prior).toFixed(1) : '0'} ` +
+        'strength and ' +
+        `${prior ? (priorWeaknesses / prior).toFixed(1) : '0'} ` +
+        'weakness patterns. Stored only in this browser, ' +
+        'clearable on the page.',
+    );
+    if (localProfileStatus) {
+      localProfileStatus.textContent =
+        `Local profile: ${history.length} scan(s) remembered on this device only.`;
+    }
+  }
+  return lines.join('\n');
+};
 
 
 // --- Results and export --------------------------------------------
