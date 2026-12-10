@@ -679,6 +679,117 @@ function enforceMinimum(ingested) {
   }
 }
 
+const BOTH_SIDES_NOTE = "Both sides, not a verdict: each observed pattern below can be produced by more than one cause. The competing explanations are listed without ranking, ordinary causes first. Probability appears only as calibrated pattern attribution, and only for source labels: calibration pass 1 on synthetic samples scored source attribution accuracy 0.822 (majority-class baseline 0.533; claimed-class-only 0.619; every miss fell to 'unknown'; zero false claims) \u2014 an aggregate synthetic accuracy, not the probability that any label here is right. The other patterns below are uncalibrated observations. There is no probability here about deception, and none about trauma or any diagnosis. This is not a diagnosis.";
+
+// Competing explanations per observed pattern; fixed template text,
+// mirrored from screenshot/explain.py. Describes what each cause
+// can produce in general, never what produced this text.
+const BOTH_SIDES = {
+  "source_uncertainty": [
+    "Segments whose information source could not be classified",
+    "Trauma-consistent: source-monitoring difficulty and fragmented recall can leave the origin of a detail unstated or blurred.",
+    "Strategic-consistent: leaving the source unstated can also avoid committing to a checkable origin.",
+    "Ordinary causes: the writer may assume the source is obvious, be writing quickly, or be summarising.",
+    "What would discriminate: asking how the writer knows each detail, and whether independent records exist."
+  ],
+  "hearsay": [
+    "Hearsay-claimed segments",
+    "Trauma-consistent: repeating what others said can fill gaps where direct recall is fragmented or avoided.",
+    "Strategic-consistent: attributing a claim to others can also spread it while keeping distance from it.",
+    "Ordinary causes: relaying secondhand information is normal communication, especially in group settings.",
+    "What would discriminate: naming the original source and checking whether they said it."
+  ],
+  "inference": [
+    "Inference-marked segments",
+    "Trauma-consistent: threat-focused interpretation can present conclusions about intent or danger as readings of the situation.",
+    "Strategic-consistent: presenting an inference can also steer a reader toward a conclusion without stating it as fact.",
+    "Ordinary causes: people routinely infer motives and fill gaps; marking it as inference is ordinary honesty about limits.",
+    "What would discriminate: separating what was observed from what was concluded, and testing the conclusion against records."
+  ],
+  "agency_blur": [
+    "Segments with blurred or unclear agency",
+    "Trauma-consistent: passive or agentless constructions and pronoun shifts appear in some trauma narratives in small exploratory studies.",
+    "Strategic-consistent: omitting who acted can also reduce accountability for an action.",
+    "Ordinary causes: passive voice is a normal stylistic choice, common in formal, translated, or hurried writing.",
+    "What would discriminate: asking who did what, in order, and comparing with the writer's baseline style."
+  ],
+  "certainty": [
+    "Certainty markers",
+    "Trauma-consistent: certainty can rise as an account is retold, including where peripheral details shift over time.",
+    "Strategic-consistent: emphatic certainty can also be used to close down questioning.",
+    "Ordinary causes: certainty markers are ordinary emphasis and vary by personality, culture, and medium.",
+    "What would discriminate: whether certainty tracks checkable detail or grows as detail thins across retellings."
+  ],
+  "possibility": [
+    "Possibility markers",
+    "Trauma-consistent: hedging can reflect genuine uncertainty about sequence or detail after a distressing event.",
+    "Strategic-consistent: hedging can also keep a claim deniable.",
+    "Ordinary causes: hedging is normal politeness and accuracy about uncertain memory.",
+    "What would discriminate: whether hedges cluster on checkable claims or spread evenly."
+  ],
+  "fragmentation": [
+    "Short, fragmented segments",
+    "Trauma-consistent: fragmented, disorganised narration is described in exploratory trauma-linguistics work.",
+    "Strategic-consistent: fragmentation can also withhold connective detail that would make an account checkable.",
+    "Ordinary causes: exhaustion, stress, a phone keyboard, time pressure, or a second language all fragment writing.",
+    "What would discriminate: the writer's baseline writing under calm conditions, and the medium and conditions of writing."
+  ],
+  "repetition": [
+    "Repeated words or phrases",
+    "Trauma-consistent: linguistic repetition is described in exploratory trauma-linguistics work.",
+    "Strategic-consistent: repetition can also emphasise a chosen point or pad an account.",
+    "Ordinary causes: repetition is ordinary emphasis, and common in speech transcribed as text.",
+    "What would discriminate: whether repetition centres on the event or on a persuasive claim, against baseline style."
+  ]
+};
+
+function bothSides(ingested) {
+  const segments = (ingested.segments ?? []).filter(
+    (s) => s && typeof s === 'object',
+  );
+  const counts = {};
+  for (const key of Object.keys(BOTH_SIDES)) counts[key] = 0;
+  for (const segment of segments) {
+    const sources = values(segment, 'source_attribution');
+    if (!sources.length || (sources.length === 1 && sources[0] === 'unknown')) {
+      counts.source_uncertainty += 1;
+    }
+    if (sources.includes('hearsay claimed')) counts.hearsay += 1;
+    if (sources.includes('inference')) counts.inference += 1;
+    const agency = values(segment, 'agency');
+    if (!agency.length || (agency.length === 1 && agency[0] === 'unspecified')) {
+      counts.agency_blur += 1;
+    }
+    const modality = values(segment, 'modality');
+    if (modality.includes('certain')) counts.certainty += 1;
+    if (modality.includes('possible')) counts.possibility += 1;
+    const words = String(segment.text ?? '').split(/\s+/).filter(Boolean);
+    if (words.length > 0 && words.length <= 5) counts.fragmentation += 1;
+    const lowered = words.map((w) => w.replace(/^[.,!?;:"']+|[.,!?;:"']+$/g, '').toLowerCase());
+    const content = lowered.filter((w) => w.length >= 4);
+    const bigrams = lowered.slice(0, -1).map((w, i) => `${w} ${lowered[i + 1]}`);
+    if (
+      words.length >= 6 &&
+      (content.length !== new Set(content).size ||
+        bigrams.length !== new Set(bigrams).size)
+    ) {
+      counts.repetition += 1;
+    }
+  }
+  const patterns = [];
+  for (const [key, entry] of Object.entries(BOTH_SIDES)) {
+    if (counts[key]) {
+      patterns.push({
+        pattern: entry[0],
+        observed_segments: counts[key],
+        explanations: [entry[3], entry[1], entry[2]],
+        discriminating_context: entry[4],
+      });
+    }
+  }
+  return { note: BOTH_SIDES_NOTE, total_segments: segments.length, patterns };
+}
+
 export function explain(ingested, { enforceMinimum: enforce = true } = {}) {
   if (!ingested || typeof ingested !== 'object' || Array.isArray(ingested)) {
     throw new Error('ingested record must be a dict');
@@ -718,6 +829,7 @@ export function explain(ingested, { enforceMinimum: enforce = true } = {}) {
         'accounts can be shown. Supply a second account to compare.',
     ],
     uncertainty: uncertainty(ingested),
+    both_sides: bothSides(ingested),
     next_steps: nextSteps(ingested),
     limits: LIMITS,
     guardrail: GUARDRAIL,
@@ -764,6 +876,19 @@ export function renderText(explanation) {
       for (const item of items) lines.push(`  - ${item}`);
     } else {
       lines.push('  - Nothing to show here.');
+    }
+    lines.push('');
+  }
+  const both = explanation.both_sides;
+  if (both) {
+    lines.push('Both sides — competing explanations, not a verdict:');
+    lines.push(`  ${both.note || BOTH_SIDES_NOTE}`);
+    for (const entry of both.patterns || []) {
+      lines.push(
+        `  - ${entry.pattern} (${entry.observed_segments} of ${both.total_segments ?? '?'} segments):`,
+      );
+      for (const line of entry.explanations) lines.push(`      ${line}`);
+      lines.push(`      ${entry.discriminating_context}`);
     }
     lines.push('');
   }

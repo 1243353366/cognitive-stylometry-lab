@@ -66,6 +66,7 @@ Run from the repo root:
 """
 
 import argparse
+import itertools
 import json
 from pathlib import Path
 
@@ -155,6 +156,140 @@ _MODALITY_WORDS = {
     "intended": "written as intended action",
     "hypothetical": "written as hypothetical",
 }
+
+
+
+BOTH_SIDES_NOTE = (
+    "Both sides, not a verdict: each observed pattern below can be "
+    "produced by more than one cause. The competing explanations are "
+    "listed without ranking, ordinary causes first. Probability "
+    "appears only as calibrated pattern attribution, and only for "
+    "source labels: calibration pass 1 on synthetic samples scored "
+    "source attribution accuracy 0.822 (majority-class baseline "
+    "0.533; claimed-class-only 0.619; every miss fell to 'unknown'; "
+    "zero false claims) — an aggregate synthetic accuracy, not the "
+    "probability that any label here is right. The other patterns "
+    "below are uncalibrated observations. There is no probability "
+    "here "
+    "about deception, and none about trauma or any "
+    "diagnosis. This is not a diagnosis."
+)
+
+# Competing explanations per observed pattern. Each entry:
+# (pattern, trauma-consistent, strategic-consistent, ordinary,
+#  discriminating context). Wording is fixed template text: it
+# describes what each cause can produce in general, never what
+# produced this text.
+_BOTH_SIDES = {
+    "source_uncertainty": (
+        "Segments whose information source could not be classified",
+        "Trauma-consistent: source-monitoring difficulty and fragmented recall can leave the origin of a detail unstated or blurred.",
+        "Strategic-consistent: leaving the source unstated can also avoid committing to a checkable origin.",
+        "Ordinary causes: the writer may assume the source is obvious, be writing quickly, or be summarising.",
+        "What would discriminate: asking how the writer knows each detail, and whether independent records exist.",
+    ),
+    "hearsay": (
+        "Hearsay-claimed segments",
+        "Trauma-consistent: repeating what others said can fill gaps where direct recall is fragmented or avoided.",
+        "Strategic-consistent: attributing a claim to others can also spread it while keeping distance from it.",
+        "Ordinary causes: relaying secondhand information is normal communication, especially in group settings.",
+        "What would discriminate: naming the original source and checking whether they said it.",
+    ),
+    "inference": (
+        "Inference-marked segments",
+        "Trauma-consistent: threat-focused interpretation can present conclusions about intent or danger as readings of the situation.",
+        "Strategic-consistent: presenting an inference can also steer a reader toward a conclusion without stating it as fact.",
+        "Ordinary causes: people routinely infer motives and fill gaps; marking it as inference is ordinary honesty about limits.",
+        "What would discriminate: separating what was observed from what was concluded, and testing the conclusion against records.",
+    ),
+    "agency_blur": (
+        "Segments with blurred or unclear agency",
+        "Trauma-consistent: passive or agentless constructions and pronoun shifts appear in some trauma narratives in small exploratory studies.",
+        "Strategic-consistent: omitting who acted can also reduce accountability for an action.",
+        "Ordinary causes: passive voice is a normal stylistic choice, common in formal, translated, or hurried writing.",
+        "What would discriminate: asking who did what, in order, and comparing with the writer's baseline style.",
+    ),
+    "certainty": (
+        "Certainty markers",
+        "Trauma-consistent: certainty can rise as an account is retold, including where peripheral details shift over time.",
+        "Strategic-consistent: emphatic certainty can also be used to close down questioning.",
+        "Ordinary causes: certainty markers are ordinary emphasis and vary by personality, culture, and medium.",
+        "What would discriminate: whether certainty tracks checkable detail or grows as detail thins across retellings.",
+    ),
+    "possibility": (
+        "Possibility markers",
+        "Trauma-consistent: hedging can reflect genuine uncertainty about sequence or detail after a distressing event.",
+        "Strategic-consistent: hedging can also keep a claim deniable.",
+        "Ordinary causes: hedging is normal politeness and accuracy about uncertain memory.",
+        "What would discriminate: whether hedges cluster on checkable claims or spread evenly.",
+    ),
+    "fragmentation": (
+        "Short, fragmented segments",
+        "Trauma-consistent: fragmented, disorganised narration is described in exploratory trauma-linguistics work.",
+        "Strategic-consistent: fragmentation can also withhold connective detail that would make an account checkable.",
+        "Ordinary causes: exhaustion, stress, a phone keyboard, time pressure, or a second language all fragment writing.",
+        "What would discriminate: the writer's baseline writing under calm conditions, and the medium and conditions of writing.",
+    ),
+    "repetition": (
+        "Repeated words or phrases",
+        "Trauma-consistent: linguistic repetition is described in exploratory trauma-linguistics work.",
+        "Strategic-consistent: repetition can also emphasise a chosen point or pad an account.",
+        "Ordinary causes: repetition is ordinary emphasis, and common in speech transcribed as text.",
+        "What would discriminate: whether repetition centres on the event or on a persuasive claim, against baseline style.",
+    ),
+}
+
+
+def _both_sides(ingested: dict) -> dict:
+    segments = [
+        s for s in ingested.get("segments", []) if isinstance(s, dict)
+    ]
+    counts = {key: 0 for key in _BOTH_SIDES}
+    for segment in segments:
+        sources = _values(segment, "source_attribution")
+        if not sources or sources == ["unknown"]:
+            counts["source_uncertainty"] += 1
+        if "hearsay claimed" in sources:
+            counts["hearsay"] += 1
+        if "inference" in sources:
+            counts["inference"] += 1
+        agency = _values(segment, "agency")
+        if not agency or agency == ["unspecified"]:
+            counts["agency_blur"] += 1
+        modality = _values(segment, "modality")
+        if "certain" in modality:
+            counts["certainty"] += 1
+        if "possible" in modality:
+            counts["possibility"] += 1
+        words = str(segment.get("text", "")).split()
+        if 0 < len(words) <= 5:
+            counts["fragmentation"] += 1
+        lowered = [w.strip(".,!?;:\"'").lower() for w in words]
+        content = [w for w in lowered if len(w) >= 4]
+        bigrams = list(itertools.pairwise(lowered))
+        if len(words) >= 6 and (
+            len(content) != len(set(content))
+            or len(bigrams) != len(set(bigrams))
+        ):
+            counts["repetition"] += 1
+    patterns = []
+    for key, (title, trauma, strategic, ordinary, discriminate) in (
+        _BOTH_SIDES.items()
+    ):
+        if counts[key]:
+            patterns.append(
+                {
+                    "pattern": title,
+                    "observed_segments": counts[key],
+                    "explanations": [ordinary, trauma, strategic],
+                    "discriminating_context": discriminate,
+                }
+            )
+    return {
+        "note": BOTH_SIDES_NOTE,
+        "total_segments": len(segments),
+        "patterns": patterns,
+    }
 
 
 def _original_statement(ingested: dict) -> list[str]:
@@ -452,6 +587,7 @@ def explain(ingested: dict, enforce_minimum: bool = True) -> dict:
             )
         ],
         "uncertainty": _uncertainty(ingested),
+        "both_sides": _both_sides(ingested),
         "next_steps": _next_steps(ingested),
         "limits": LIMITS,
         "guardrail": GUARDRAIL,
@@ -596,6 +732,20 @@ def render_text(explanation: dict) -> str:
                 lines.append(f"  - {item}")
         else:
             lines.append("  - Nothing to show here.")
+        lines.append("")
+    both_sides = explanation.get("both_sides")
+    if both_sides:
+        lines.append("Both sides — competing explanations, not a verdict:")
+        lines.append(f"  {both_sides.get('note', BOTH_SIDES_NOTE)}")
+        for entry in both_sides.get("patterns", []):
+            lines.append(
+                f"  - {entry['pattern']} "
+                f"({entry['observed_segments']} of "
+                f"{both_sides.get('total_segments', '?')} segments):"
+            )
+            for explanation_line in entry["explanations"]:
+                lines.append(f"      {explanation_line}")
+            lines.append(f"      {entry['discriminating_context']}")
         lines.append("")
     lines.append(explanation.get("limits", LIMITS))
     lines.append("")

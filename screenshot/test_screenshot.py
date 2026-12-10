@@ -524,3 +524,79 @@ class MinimumSampleTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class BothSidesTests(unittest.TestCase):
+    def _analysis(self):
+        text = (
+            "Someone said he definitely took the phone from the table. "
+            "I thought she planned to leave before anyone noticed it. "
+            "The gate was left open. "
+        ) * 12
+        ingested = parse_record(
+            {"screenshot_id": "BS-1", "transcription": text}
+        )
+        return explain(ingested)
+
+    def test_both_sides_present_with_three_explanations_each(self):
+        analysis = self._analysis()
+        patterns = analysis["both_sides"]["patterns"]
+        self.assertTrue(patterns)
+        for entry in patterns:
+            self.assertEqual(len(entry["explanations"]), 3)
+            self.assertTrue(entry["explanations"][0].startswith("Ordinary causes"))
+            self.assertTrue(entry["explanations"][1].startswith("Trauma-consistent"))
+            self.assertTrue(entry["explanations"][2].startswith("Strategic-consistent"))
+            self.assertIn("discriminate", entry["discriminating_context"])
+
+    def test_probability_only_calibrated_pattern_attribution(self):
+        analysis = self._analysis()
+        rendered = render_text(analysis)
+        self.assertIn("Both sides — competing explanations, not a verdict", rendered)
+        self.assertIn("source attribution accuracy 0.822", rendered)
+        self.assertIn("no probability here about deception", rendered)
+        self.assertIn("This is not a diagnosis", rendered)
+        lowered = rendered.lower()
+        for banned in (
+            "probability of lying",
+            "probability of trauma",
+            "credibility score:",
+            "likely lying",
+            "likely traumatised",
+            "likely traumatized",
+        ):
+            self.assertNotIn(banned, lowered)
+
+    def test_seven_sections_and_buckets_intact(self):
+        analysis = self._analysis()
+        for key in (
+            "original_statement", "action_structure", "information_source",
+            "evidence", "narrative_changes", "uncertainty", "next_steps",
+        ):
+            self.assertIn(key, analysis)
+        for key in ("said", "known", "inferred", "unknown"):
+            self.assertIn(key, analysis["summary"])
+
+
+    def test_strong_pattern_never_upgrades_inferred_to_known(self):
+        # Aadi's named failure mode: a sample saturated with every
+        # pattern must still keep explanation content inferred or
+        # unknown, with probability only on pattern attribution.
+        text = (
+            "Someone said he definitely stole it and she told me he "
+            "planned it. I thought he deliberately hid the letter. "
+            "The door was forced. Mistakes were made. He ran. "
+            "She ran. Nobody saw. Everybody knew. "
+        ) * 10
+        ingested = _parse_record(
+            {"screenshot_id": "BS-STRONG", "transcription": text}
+        )
+        analysis = _explain(ingested)
+        known = " ".join(analysis["summary"]["known"]).lower()
+        for upgrade in ("trauma", "decept", "lying", "strategic"):
+            self.assertNotIn(upgrade, known)
+        rendered = render_text(analysis)
+        self.assertIn("not a verdict", rendered)
+        self.assertIn("source attribution accuracy 0.822", rendered)
+        for entry in analysis["both_sides"]["patterns"]:
+            self.assertEqual(len(entry["explanations"]), 3)
