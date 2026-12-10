@@ -17,7 +17,10 @@
         "evidential_status",
         "narrative_structure",
         "stylometry",
-        "transformation"
+        "transformation",
+        "clause_mood",
+        "directive_verb",
+        "structure"
       ],
       "type": "string"
     },

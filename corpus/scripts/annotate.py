@@ -7,7 +7,16 @@ annotator_id="rule-based-demo" and confidence="low".
 
 Layers (kept separate, joinable at analysis time):
   verb_semantics, agency, tense_aspect, modality, source_attribution,
-  part_of_speech, stylometry, evidential_status
+  part_of_speech, stylometry, evidential_status, clause_mood,
+  directive_verb, structure
+
+clause_mood exists because imperatives are actions. A parser that only
+looks for subject-verb-object reports "no action verb observed" for
+"Revoke credentials", which is backwards: a directive is the most
+direct statement of action a text can make. It also explains a
+silence: in "revoke credentials" the actor is omitted by convention,
+not withheld, so the agency layer must not read it as a meaningful
+omission. Genre gating (corpus/scripts/document_genre.py) uses this.
 
 spaCy is planned, not yet wired in: this annotator is rule-based
 only. When spaCy is added, it should replace the part_of_speech
@@ -16,6 +25,9 @@ Standard library only.
 """
 
 import re
+
+from .document_genre import directive_verb as _directive_verb
+from .document_genre import is_heading as _is_heading
 
 # Verb categories from docs/forensic-linguistic-provenance.md §2.
 VERB_CATEGORIES = {
@@ -153,7 +165,9 @@ def annotate_segment(segment):
 
     Layers emitted here: verb_semantics, agency, tense_aspect,
     modality, source_attribution, part_of_speech, stylometry,
-    evidential_status (always "unavailable").
+    evidential_status (always "unavailable"), plus structure:heading
+    for a heading line, and clause_mood plus directive_verb when the
+    segment is an imperative.
     Not emitted: narrative_structure and transformation — those
     need human annotation (narrative structure) or version-level
     data (transformation), not segment rules.
@@ -186,6 +200,35 @@ def annotate_segment(segment):
         annotations.append({
             "category": "agency",
             "value": label,
+            "annotator_id": "rule-based-demo",
+            "confidence": "low",
+        })
+
+    # Imperative mood: the head verb of a directive, if the segment
+    # reads as one. Emitted as its own layer so the agency and source
+    # layers can be gated on it without re-parsing the text.
+    # Structure: a heading is not a sentence, so no action, agency, or
+    # source reading applies to it. Without this, "## Scope" is scored
+    # as a segment with an omitted actor, which is true and useless.
+    if _is_heading(segment):
+        annotations.append({
+            "category": "structure",
+            "value": "heading",
+            "annotator_id": "rule-based-demo",
+            "confidence": "low",
+        })
+
+    head_verb = _directive_verb(segment)
+    if head_verb:
+        annotations.append({
+            "category": "clause_mood",
+            "value": "imperative",
+            "annotator_id": "rule-based-demo",
+            "confidence": "low",
+        })
+        annotations.append({
+            "category": "directive_verb",
+            "value": head_verb,
             "annotator_id": "rule-based-demo",
             "confidence": "low",
         })

@@ -31,6 +31,7 @@ _FALLBACK_ANNOTATION_CATEGORIES = {
     "verb_semantics", "agency", "tense_aspect", "modality",
     "source_attribution", "evidential_status", "narrative_structure",
     "stylometry", "transformation", "part_of_speech",
+    "clause_mood", "directive_verb", "structure",
 }
 REQUIRED_FIELDS = {"document_id", "participant_id", "document_type", "source_path"}
 

@@ -70,6 +70,7 @@ import itertools
 import json
 from pathlib import Path
 
+from corpus.scripts.document_genre import classify_genre
 from screenshot.ingest import (
     MIN_SAMPLE_WORDS,
     SAMPLE_TOO_SHORT_MESSAGE,
@@ -237,6 +238,20 @@ _BOTH_SIDES = {
         "Ordinary causes: repetition is ordinary emphasis, and common in speech transcribed as text.",
         "What would discriminate: whether repetition centres on the event or on a persuasive claim, against baseline style.",
     ),
+    "directive": (
+        "Segments stated as directives (imperative, actor omitted by convention)",
+        "Not applicable here: an omitted actor in an imperative is a grammatical convention of policy and procedural writing, not a narrative feature, so this pattern is not read as trauma-consistent.",
+        "Not applicable here: the same convention means it is not read as evidence of strategic distancing either.",
+        "Ordinary cause: directives name the action and leave the actor implicit — 'rotate credentials' addresses whoever is running the procedure. The omission is the form working as intended.",
+        "What would discriminate: whether the surrounding text names the actor where it matters. If the document is directive throughout, actor omission carries no signal at all.",
+    ),
+    "heading": (
+        "Heading lines (structure, not sentences)",
+        "Not applicable here: a heading carries no agency or source claim to read.",
+        "Not applicable here: the same applies.",
+        "Ordinary cause: a heading labels the section under it. It is not a sentence, so an omitted actor in it means nothing.",
+        "What would discriminate: whether the section under the heading makes claims, and how it supports them.",
+    ),
 }
 
 
@@ -255,16 +270,31 @@ def _both_sides(ingested: dict) -> dict:
         s for s in ingested.get("segments", []) if isinstance(s, dict)
     ]
     counts = {key: 0 for key in _BOTH_SIDES}
+    # Two of these counters used to count silence: an omitted actor in
+    # a policy bullet was scored as blurred agency, and a directive was
+    # scored as a segment that failed to state a source. Both are the
+    # convention of the form, not a feature of the account, so they are
+    # gated on genre here and reported as their own pattern instead.
+    source_applies = _gate(ingested, "source_provenance")
+    agency_applies = _gate(ingested, "agency_omission")
     for segment in segments:
+        directive = _is_directive(segment)
+        heading = _is_heading(segment) and not directive
         sources = _values(segment, "source_attribution")
-        if not sources or sources == ["unknown"]:
+        if directive:
+            counts["directive"] += 1
+        elif heading:
+            counts["heading"] += 1
+        elif source_applies and (not sources or sources == ["unknown"]):
             counts["source_uncertainty"] += 1
         if "hearsay claimed" in sources:
             counts["hearsay"] += 1
         if "inference" in sources:
             counts["inference"] += 1
         agency = _values(segment, "agency")
-        if not agency or agency == ["unspecified"]:
+        if not directive and not heading and agency_applies and (
+            not agency or agency == ["unspecified"]
+        ):
             counts["agency_blur"] += 1
         modality = _values(segment, "modality")
         if "certain" in modality:
@@ -272,7 +302,9 @@ def _both_sides(ingested: dict) -> dict:
         if "possible" in modality:
             counts["possibility"] += 1
         words = str(segment.get("text", "")).split()
-        if 0 < len(words) <= 5:
+        # A four-word bullet is the form, not fragmentation: "Do not
+        # delete logs." is complete. Only prose segments are counted.
+        if 0 < len(words) <= 5 and not directive and not heading:
             counts["fragmentation"] += 1
         lowered = [w.strip(".,!?;:\"'").lower() for w in words]
         content = [w for w in lowered if len(w) >= 4]
@@ -303,6 +335,50 @@ def _both_sides(ingested: dict) -> dict:
     }
 
 
+def _genre_of(ingested: dict) -> dict:
+    """Layer 0 for this record.
+
+    Stored at ingestion. Older records without it are classified here
+    from their segments, so nothing silently loses the layer.
+    """
+    genre = ingested.get("document_genre")
+    if isinstance(genre, dict) and genre.get("primary"):
+        return genre
+    text = "\n".join(
+        str(segment.get("text", ""))
+        for segment in ingested.get("segments", [])
+        if isinstance(segment, dict)
+    ) or str(ingested.get("transcription", "") or "")
+    return classify_genre(text)
+
+
+def _gate(ingested: dict, reading: str) -> bool:
+    """True when this reading applies to the record as a whole.
+
+    Fails open. A record with no genre, no gates, or an unrecognised
+    gate value gets the reading applied: a missing field must never
+    switch analysis off silently. Only an explicit "suppressed"
+    suppresses.
+    """
+    gates = _genre_of(ingested).get("gates")
+    if not isinstance(gates, dict):
+        return True
+    return gates.get(reading) != "suppressed"
+
+
+def _is_directive(segment: dict) -> bool:
+    return "imperative" in _values(segment, "clause_mood")
+
+
+def _is_heading(segment: dict) -> bool:
+    return "heading" in _values(segment, "structure")
+
+
+def _directive_head(segment: dict) -> str:
+    heads = _values(segment, "directive_verb")
+    return heads[0] if heads else ""
+
+
 def _original_statement(ingested: dict) -> list[str]:
     return [segment.get("text", "") for segment in ingested.get("segments", [])]
 
@@ -317,6 +393,20 @@ def _action_structure(ingested: dict) -> list[str]:
         modality = _values(segment, "modality")
         detail = f"In {segment.get('text', '')!r}: "
         parts = []
+        if _is_heading(segment) and not _is_directive(segment):
+            lines.append(
+                detail + "this is a heading, not a sentence, so no action or "
+                "agency reading applies to it."
+            )
+            continue
+        if _is_directive(segment):
+            head = _directive_head(segment)
+            parts.append(
+                f"this is a directive, not a narrated act — "
+                f"{('the action is ' + repr(head) + ', ') if head else ''}"
+                "the actor is left implicit because the instruction is "
+                "what matters, not who carries it out"
+            )
         if verbs:
             parts.append("the action verbs used are " + _plain_verbs(verbs))
         if agency:
@@ -342,7 +432,20 @@ def _information_source(ingested: dict) -> list[str]:
         # "unknown" is an annotator code for "no source claim found" —
         # it is not a plain-language observation.
         claims = [c for c in _values(segment, "source_attribution") if c != "unknown"]
-        if claims:
+        if _is_heading(segment) and not _is_directive(segment):
+            lines.append(
+                f"In {segment.get('text', '')!r}: this is a heading, not a "
+                "claim, so no source attribution is applied to it."
+            )
+        elif _is_directive(segment) or not _gate(ingested, "source_provenance"):
+            lines.append(
+                f"In {segment.get('text', '')!r}: no source claim was "
+                "observed, and none is expected — this reads as a "
+                "directive or policy statement, which does not make a "
+                "provenance claim, so source attribution is not applied "
+                "to it."
+            )
+        elif claims:
             lines.append(
                 f"In {segment.get('text', '')!r}: the information is "
                 f"presented as {', '.join(claims)}."
@@ -506,6 +609,14 @@ def _summary(ingested: dict) -> dict:
             + " (readings of the wording, at low confidence; see "
             "Information source for which segment carries which claim)."
         )
+    elif not _gate(ingested, "source_provenance"):
+        inferred.append(
+            "Inferred, not established: source attribution was not "
+            "applied to this record. It reads as a directive document, "
+            "which states what should happen rather than how anything "
+            "is known, so a missing source claim here is the form, not "
+            "a gap."
+        )
     else:
         inferred.append(
             "Inferred, not established: no source claim was observed "
@@ -586,6 +697,7 @@ def explain(ingested: dict, enforce_minimum: bool = True) -> dict:
     return {
         "screenshot_id": ingested.get("screenshot_id"),
         "principle": PRINCIPLE,
+        "document_genre": _genre_of(ingested),
         "summary": _summary(ingested),
         "original_statement": _original_statement(ingested),
         "action_structure": _action_structure(ingested),
@@ -631,6 +743,16 @@ def compare(
             "below may be meaningless — only compare accounts of the "
             "same event."
         )
+    for label, record in (("first", first), ("second", second)):
+        genre = _genre_of(record)
+        if genre.get("gates", {}).get("source_provenance") == "suppressed":
+            changes.append(
+                f"Note: the {label} record reads as a directive document "
+                f"({genre.get('primary')}), so its source claims were not "
+                "being assessed. Comparing source claims between accounts is "
+                "designed for two accounts of the same event, not for two "
+                "policy documents."
+            )
     if len(first_segments) != len(second_segments):
         changes.append(
             f"The first account has {len(first_segments)} segment(s); "
@@ -734,6 +856,49 @@ def render_text(explanation: dict) -> str:
                     lines.append(f"    - {item}")
             else:
                 lines.append("    - Nothing to show here.")
+        lines.append("")
+    genre = explanation.get("document_genre")
+    if genre:
+        lines.append("Document genre (layer 0):")
+        scores = genre.get("scores", [])
+        primary = genre.get("primary")
+        primary_score = next(
+            (entry["score"] for entry in scores if entry["genre"] == primary), 0.0
+        )
+        lines.append(
+            f"  Primary: {primary} ({primary_score:.2f}), "
+            f"confidence {genre.get('confidence')}; "
+            f"mixed: {'yes' if genre.get('mixed') else 'no'}."
+        )
+        if scores:
+            lines.append(
+                "  Scores, highest first: "
+                + "; ".join(
+                    f"{entry['genre']} {entry['score']:.2f}"
+                    + (" (primary)" if entry["genre"] == primary else "")
+                    for entry in scores
+                )
+                + "."
+            )
+        signals = genre.get("signals", {})
+        lines.append(
+            "  Surface signals: "
+            f"{signals.get('lines', 0)} lines, "
+            f"{signals.get('bullet_lines', 0)} bullet lines, "
+            f"{signals.get('heading_lines', 0)} heading lines, "
+            f"{signals.get('imperative_lines', 0)} directive lines, "
+            f"{signals.get('question_lines', 0)} questions, "
+            f"{signals.get('word_tokens', 0)} word tokens."
+        )
+        gates = genre.get("gates", {})
+        lines.append(
+            "  Readings: source attribution "
+            f"{gates.get('source_provenance', 'applied')}; "
+            f"agency omission {gates.get('agency_omission', 'applied')}; "
+            f"imperative action {gates.get('imperative_action', 'applied')}."
+        )
+        for note in genre.get("notes", []):
+            lines.append(f"  - {note}")
         lines.append("")
     for heading, key in SECTIONS:
         lines.append(f"{heading}:")

@@ -49,6 +49,14 @@ renders those buckets as a summary plus seven sections: Original statement, Acti
 structure, Information source, Evidence, Narrative changes,
 Uncertainty, Next steps.
 
+Before any of those sections run, **layer 0** decides what kind of text this
+is — narrative, testimony, policy, procedure, instruction, argument, research,
+reflection, or a mix — and switches the readings to fit. A policy document's
+bullets are directives, not segments that failed to name an actor or state a
+source, so the agency-omission and source-attribution readings are suppressed
+there and reported as their own pattern instead. See
+[docs/document-genre-layer.md](docs/document-genre-layer.md).
+
 ## What this will never do
 
 A hard guardrail, on the same level as no diagnosis, no verdict, and
@@ -117,6 +125,7 @@ python3 -m http.server 8000
 | `docs/forensic-behavioral-analysis.md` | Forensic behavioral analysis layer (proposed, not implemented) — discourse patterns, pragmatic fingerprinting, provenance, cross-platform consistency, collaborative authorship, temporal drift, calibration, and confounds |
 | `docs/ai-detection-vs-ai-stylometry.md` | AI-generated text detection vs. AI linguistic fingerprint analysis — Pangram baseline, feature families, three-layer research design (the source called it two-layer; it lists three), and both research questions (model identity and model contribution) |
 | `docs/emotional-forensics.md` | Emotional and Affective Linguistic Forensics (EALF) — observable emotional expression, change from baseline, distinct emotional states, and why it is not diagnosis |
+| `docs/document-genre-layer.md` | Layer 0 — document genre classification, the eight genres and their families, the gates that follow from the reading, mixed-document detection by block, and what the rule set cannot do |
 | `docs/stacked-profile.md` | Stacking the layers into a profile — how the seven layers combine, with profile-formation rules and where they must not collapse |
 | `docs/neuropsych-patterns.md` | Neuropsychological and Personality-Associated Linguistic Variation — pattern-matching across NPD, BPD, autism, and ADHD as population-associated patterns, with differential interpretation, never a diagnosis |
 | `docs/reading-list.md` | Reading list across three levels (clinical, linguistic/communication, stigma and diagnostic bias) — 10 papers plus a companion paper on clinician attitudes to BPD, with an evidence-maturity table and a prohibition on assigning labels from writing alone |
@@ -126,8 +135,11 @@ python3 -m http.server 8000
 | `docs/forensic-linguistic-provenance.md` | Forensic linguistic analysis of allegation provenance and narrative construction — three layers (stylometric baseline, narrative/source monitoring, action-verb/agency analysis), verb categories and feature matrix, stylometric control, experimental design, narrative agency drift |
 | `docs/corpus-and-database.md` | Research corpus and relational database — two connected systems (UTF-8 corpus + PostgreSQL provenance), four collections, annotation layers, pilot of ~120 samples, QA, build order |
 | `docs/screenshot-ingestion-and-explainer.md` | Screenshot ingestion and the plain-language explainer — caller-supplied records, best-evidence tiers 0–3, no OCR, no authenticity claim, summary plus seven public sections over the four buckets (said / known / inferred / unknown), guardrail and two audiences |
-| `corpus/` | Working implementation: PostgreSQL schema, Python ingestion pipeline (stdlib only), codebook, data dictionary, JSON schemas, synthetic sample data, 18 tests |
-| `screenshot/` | Screenshot ingestion (`ingest.py`: record, SHA-256, tiers, annotations of the supplied transcription) and the plain-language explainer (`explain.py`: rule-based, seven sections, limits and guardrail stated, plus summary and two-record comparison, 200-word minimum) — 58 tests |
+| `corpus/` | Working implementation: PostgreSQL schema, Python ingestion pipeline (stdlib only), codebook, data dictionary, JSON schemas, synthetic sample data, 41 tests |
+| `corpus/scripts/document_genre.py` | Layer 0: document genre classification and the gates that follow from it (stdlib only, surface form only, uncalibrated) |
+| `screenshot/` | Screenshot ingestion (`ingest.py`: record, SHA-256, tiers, genre read, annotations of the supplied transcription) and the plain-language explainer (`explain.py`: rule-based, layer-0 gated, seven sections, limits and guardrail stated, plus summary and two-record comparison, 200-word minimum) — 80 tests |
+| `worker/test/genre.test.mjs` | Layer-0 behaviour in the JavaScript engine: directive detection, gates, mixed documents, fail-open gates (11 tests) |
+| `CHANGELOG.md` | Dated changes, including the review findings fixed in the same pass |
 | `LICENSE` | MIT |
 
 ## The profiling tool this is working toward
@@ -233,8 +245,10 @@ Free, open-source checks gate commits via pre-commit
 (`.pre-commit-config.yaml`): Ruff for Python, SQLFluff (PostgreSQL
 dialect) for the schema, markdownlint for the docs, JSON/YAML syntax,
 private-key detection, ESLint and `node --check` for `script.js`,
-and the 104
-Python unit tests (bridge, screenshot, corpus, calibration). Enable with
+and the 152
+Python unit tests (bridge, screenshot, corpus, calibration) plus the
+Worker tests (`node --test worker/test/*.mjs`, 25 tests including
+Python/JavaScript parity). Enable with
 `pip install pre-commit && pre-commit install` (needs `node`,
 `python3`, and `sh` on PATH for the local hooks); run everything
 with `pre-commit run --all-files`.

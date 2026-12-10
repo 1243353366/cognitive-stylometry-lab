@@ -185,6 +185,14 @@ sections below, not replacing them. It is rule-based and
 template-driven like the rest of the explainer — standard library
 only, not a language model and not AI — and it adds no new knowledge.
 
+Before the seven sections, the explainer prints a **layer-0 document genre**
+read: what kind of writing this is, how confident that reading is, whether the
+document is mixed, and which readings were therefore applied. A policy or
+procedural document suppresses the agency-omission and source-attribution
+readings, because an omitted actor in "revoke credentials" is the convention of
+the form. Directive segments are still reported, as directives. See
+[docs/document-genre-layer.md](https://github.com/1243353366/cognitive-stylometry-lab/blob/main/docs/document-genre-layer.md).
+
 The seven sections:
 
 | Section | What a person sees |

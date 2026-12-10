@@ -50,6 +50,7 @@ import json
 from pathlib import Path
 
 from corpus.scripts.annotate import annotate_segment
+from corpus.scripts.document_genre import classify_genre
 from corpus.scripts.normalize import split_segments
 
 REQUIRED_FIELDS = {"screenshot_id", "transcription"}
@@ -277,6 +278,10 @@ def parse_record(
         "file_hash_source": file_hash_source,
         "missing": missing,
         "best_evidence": tier,
+        # Layer 0. What kind of writing this is, read before any
+        # evidentiary layer runs. Computed over the whole
+        # transcription, never over one segment in isolation.
+        "document_genre": classify_genre(transcription),
         "segments": annotated,
         "authenticity": (
             "No authenticity claim. This module records what was "

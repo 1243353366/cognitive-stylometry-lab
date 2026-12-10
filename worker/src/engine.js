@@ -87,6 +87,560 @@ export function splitSegments(text) {
   return segments;
 }
 
+// --- document genre (layer 0) -------------------------------------
+//
+// JavaScript port of corpus/scripts/document_genre.py. Layer 0 runs
+// before the evidentiary layers because the questions differ by
+// genre: "how do you know?" is the central question for a witness
+// statement and an irrelevant one for "Rotate credentials after
+// exposure." Read the Python module's docstring for what this does
+// not do — no language model, no training data, no calibration, and
+// nothing here is a claim about the writer.
+//
+// Parity notes, because this file must match the Python output
+// exactly: every regex below uses ASCII-explicit lookarounds instead
+// of \b (Python's \b is Unicode-aware and JavaScript's is not), every
+// line strip uses the Python whitespace class, and the scoring loop
+// accumulates in the same order so the floating-point result is
+// bit-identical.
+
+export const GENRE_TYPES = [
+  'narrative',
+  'testimony',
+  'policy',
+  'procedure',
+  'instruction',
+  'argument',
+  'research',
+  'reflection',
+];
+
+export const GENRE_FAMILIES = {
+  narrative: 'account',
+  testimony: 'account',
+  policy: 'directive',
+  procedure: 'directive',
+  instruction: 'directive',
+  argument: 'exposition',
+  research: 'exposition',
+  reflection: 'reflection',
+};
+
+const IMPERATIVE_VERBS = new Set(
+  (
+    'revoke preserve notify rotate document verify log contain escalate avoid use keep ensure confirm ' +
+    'review report contact record store delete remove check update enable disable require limit restrict ' +
+    'monitor test apply follow treat assume consider close open send share collect retain protect encrypt ' +
+    'audit approve reject stop start define describe list name identify assess evaluate establish maintain ' +
+    'separate isolate recover restore inform brief note disclose suspend terminate remediate patch'
+  ).split(/\s+/),
+);
+
+const DIRECTIVE_PREFIXES = new Set(['do', "don't", 'never', 'always']);
+
+const NON_VERB_HEADS = new Set(
+  (
+    'the a an this that these those it they we i he she you his her their our my its there not of'
+  ).split(/\s+/),
+);
+
+const BULLET = /^[ \t]*([-*\u2022\u2023\u00b7]|[0-9]{1,2}[.)])[ \t]+/;
+const HEADING_MARK = /^[ \t]*#{1,6}[ \t]+/;
+const WORD_RE = /[A-Za-z']+/g;
+const ASCII_EDGE = '[A-Za-z0-9_]';
+const ASCII_LETTERS = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';
+
+const TOKEN_GROUPS = {
+  first_person: ['i', 'my', 'me', 'myself', "i'm", "i've", "i'd", "i'll"],
+  second_person: ['you', 'your', 'yours', 'yourself', "you're", "you'll", "you've"],
+  deontic: [
+    'should', 'must', 'shall', 'required', 'ensure', 'never', 'always',
+    'mandatory', 'obligated', 'prohibited',
+  ],
+  perception: [
+    'saw', 'heard', 'noticed', 'felt', 'watched', 'observed', 'smelled',
+    'smelt', 'touched', 'looked', 'listened',
+  ],
+  sequence: [
+    'then', 'after', 'later', 'next', 'before', 'while', 'during',
+    'eventually', 'afterwards', 'finally', 'meanwhile',
+  ],
+  reported: ['said', 'told', 'stated', 'claimed', 'mentioned', 'alleged'],
+  argument: [
+    'because', 'therefore', 'thus', 'hence', 'however', 'moreover',
+    'furthermore', 'consequently', 'implies', 'suggests', 'conclusion',
+    'premise', 'whereas',
+  ],
+  research: [
+    'study', 'studies', 'research', 'literature', 'dataset', 'hypothesis',
+    'findings', 'methodology', 'citation', 'abstract', 'peer', 'empirical',
+  ],
+  abstract: [
+    'authorization', 'authorisation', 'boundary', 'boundaries', 'evidence',
+    'risk', 'control', 'framework', 'policy', 'procedure', 'process',
+    'requirement', 'governance', 'retention', 'incident', 'escalation',
+    'credential', 'credentials', 'stakeholder', 'stakeholders', 'protocol',
+    'compliance', 'scope', 'permission', 'permissions', 'disclosure',
+    'integrity', 'custody', 'accountability', 'responsibility', 'authority',
+    'oversight', 'containment',
+  ],
+};
+
+const PAST_VERBS = new Set(
+  (
+    'saw heard was were had went did noticed felt told found watched observed remember remembered said ' +
+    'knew thought realized realised learned learnt came got took left arrived met spoke asked wrote read ' +
+    'called texted sent tried started began decided'
+  ).split(/\s+/),
+);
+
+const PHRASE_GROUPS = {
+  reflection: [
+    'i tend to', 'i have been', "i've been", 'i notice', 'i wonder',
+    'i think', 'i realise', 'i realize', 'looking back', 'in hindsight',
+    'i keep', 'i find myself', 'i am trying', "i'm trying", 'over time',
+  ],
+  argument: [
+    'on the other hand', 'which means', 'in other words', 'for example',
+    'for instance', 'as a result',
+  ],
+  research: [
+    'et al', 'according to', 'research shows', 'studies show',
+    'for further reading',
+  ],
+};
+
+// (feature, weight, scale). A term contributes weight *
+// min(feature / scale, 1); negative weights are counter-evidence.
+const GENRE_WEIGHTS = {
+  narrative: [
+    ['past_first_person', 0.9, 0.03],
+    ['perception', 0.5, 0.02],
+    ['first_person', 0.4, 0.06],
+    ['sequence', 0.3, 0.03],
+    ['bullet', -0.4, 0.3],
+    ['imperative', -0.3, 0.3],
+  ],
+  testimony: [
+    ['past_first_person', 0.9, 0.03],
+    ['perception', 0.5, 0.02],
+    ['reported', 0.5, 0.02],
+    ['first_person', 0.2, 0.06],
+    ['bullet', -0.4, 0.3],
+    ['imperative', -0.3, 0.3],
+  ],
+  policy: [
+    ['imperative', 1.2, 0.35],
+    ['deontic', 0.9, 0.02],
+    ['abstract', 0.7, 0.03],
+    ['heading', 0.4, 0.25],
+    ['bullet', 0.3, 0.35],
+    ['past_first_person', -0.8, 0.02],
+    ['first_person', -0.6, 0.04],
+  ],
+  procedure: [
+    ['imperative', 1.1, 0.4],
+    ['bullet', 0.8, 0.4],
+    ['sequence', 0.6, 0.03],
+    ['abstract', 0.5, 0.04],
+    ['heading', 0.3, 0.3],
+    ['past_first_person', -0.8, 0.02],
+  ],
+  instruction: [
+    ['imperative', 1.0, 0.3],
+    ['second_person', 1.0, 0.03],
+    ['bullet', 0.5, 0.3],
+    ['deontic', 0.4, 0.03],
+    ['past_first_person', -0.6, 0.02],
+  ],
+  argument: [
+    ['argument', 0.9, 0.02],
+    ['abstract', 0.5, 0.04],
+    ['heading', 0.3, 0.3],
+    ['deontic', 0.2, 0.03],
+    ['bullet', -0.5, 0.3],
+  ],
+  research: [
+    ['research', 1.0, 0.02],
+    ['abstract', 0.5, 0.03],
+    ['heading', 0.4, 0.25],
+    ['argument', 0.2, 0.03],
+    ['first_person', -0.3, 0.06],
+  ],
+  reflection: [
+    ['reflection', 1.1, 0.015],
+    ['first_person', 0.8, 0.05],
+    ['past_first_person', 0.4, 0.03],
+    ['sequence', 0.3, 0.03],
+    ['perception', -0.5, 0.02],
+    ['reported', -0.5, 0.02],
+    ['imperative', -0.5, 0.3],
+    ['abstract', -0.4, 0.04],
+  ],
+};
+
+const GENRE_SATURATION = 1.5;
+const MIN_BLOCK_WORDS = 20;
+
+const GENRE_METHOD =
+  'Layer 0 genre read: a weighted rule set over surface form only ' +
+  '(bullet and heading density, imperative mood, pronoun and modal ' +
+  'counts, phrase markers). No language model, no training data, ' +
+  'no calibration. It says what kind of text this looks like, so ' +
+  'the evidentiary readings below can be chosen to fit.';
+
+// Python str.strip() with the default character set: the same class
+// used for countWords, so a line strips identically on both sides.
+const PY_EDGE_WS = /^[\t\n\v\f\r \u001c-\u001f\u0085\u00a0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000]+|[\t\n\v\f\r \u001c-\u001f\u0085\u00a0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000]+$/g;
+
+const pyStrip = (value) => String(value ?? '').replace(PY_EDGE_WS, '');
+
+const pySplit = (value) =>
+  String(value ?? '').split(WHITESPACE).filter((part) => part !== '');
+
+// Two decimals, half-even, matching Python's round(x, 2). The
+// stylometry layer already relies on this rule; it lives here now so
+// the genre scores use the same one.
+function round2(value) {
+  const scaled = value * 100;
+  const floor = Math.floor(scaled);
+  const diff = scaled - floor;
+  let rounded;
+  if (diff > 0.5) rounded = floor + 1;
+  else if (diff < 0.5) rounded = floor;
+  else rounded = floor % 2 === 0 ? floor : floor + 1;
+  return rounded / 100;
+}
+
+function phraseCount(lowered, phrase) {
+  const pattern = new RegExp(
+    '(?<!' + ASCII_EDGE + ')' + phrase.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?!' + ASCII_EDGE + ')',
+    'g',
+  );
+  const found = lowered.match(pattern);
+  return found ? found.length : 0;
+}
+
+export function stripMarker(line) {
+  return pyStrip(String(line ?? '').replace(BULLET, ''));
+}
+
+export function directiveVerb(line) {
+  const body = stripMarker(line);
+  if (!body) return '';
+  const tokens = (body.match(WORD_RE) || []).map((token) => token.toLowerCase());
+  if (!tokens.length) return '';
+  const first = tokens[0];
+  if (DIRECTIVE_PREFIXES.has(first) && tokens.length > 1) {
+    let index = 1;
+    if (tokens[index] === 'not' && tokens.length > 2) index = 2;
+    const candidate = tokens[index];
+    if (NON_VERB_HEADS.has(candidate) || DIRECTIVE_PREFIXES.has(candidate)) {
+      return '';
+    }
+    return candidate;
+  }
+  if (IMPERATIVE_VERBS.has(first)) {
+    if (tokens.length > 1 && tokens[1] === 'of') return '';
+    return first;
+  }
+  return '';
+}
+
+const isAsciiUpper = (char) => char >= 'A' && char <= 'Z';
+
+export function isHeading(line) {
+  if (HEADING_MARK.test(line)) return true;
+  const body = stripMarker(line);
+  if (!body || pySplit(body).length > 8) return false;
+  if ('.!?,;:'.includes(body[body.length - 1])) return false;
+  const letters = [...body].filter((char) => ASCII_LETTERS.includes(char));
+  if (!letters.length) return false;
+  if (letters.every(isAsciiUpper)) return true;
+  const words = body.match(WORD_RE) || [];
+  if (words.length < 2) return false;
+  const titled = words.filter((word) => isAsciiUpper(word[0])).length;
+  return titled / words.length >= 0.6;
+}
+
+function genreSignals(text) {
+  const raw = String(text ?? '');
+  const lines = raw.split('\n').filter((line) => pyStrip(line) !== '');
+  const lowered = raw.toLowerCase();
+  const tokens = (raw.match(WORD_RE) || []).map((token) => token.toLowerCase());
+  const counts = {
+    lines: lines.length,
+    bullet_lines: 0,
+    heading_lines: 0,
+    imperative_lines: 0,
+    question_lines: 0,
+    word_tokens: tokens.length,
+  };
+  for (const line of lines) {
+    if (BULLET.test(line)) counts.bullet_lines += 1;
+    if (isHeading(line)) counts.heading_lines += 1;
+    if (directiveVerb(line)) counts.imperative_lines += 1;
+    if (pyStrip(line).endsWith('?')) counts.question_lines += 1;
+  }
+  const features = {
+    bullet: share(counts.bullet_lines, counts.lines),
+    heading: share(counts.heading_lines, counts.lines),
+    imperative: share(counts.imperative_lines, counts.lines),
+    question: share(counts.question_lines, counts.lines),
+  };
+  const wordTotal = counts.word_tokens;
+  for (const [name, group] of Object.entries(TOKEN_GROUPS)) {
+    const set = new Set(group);
+    features[name] = share(
+      tokens.filter((token) => set.has(token)).length,
+      wordTotal,
+    );
+  }
+  let pastFirstPerson = 0;
+  for (let index = 0; index + 1 < tokens.length; index += 1) {
+    if (
+      (tokens[index] === 'i' || tokens[index] === 'we') &&
+      PAST_VERBS.has(tokens[index + 1])
+    ) {
+      pastFirstPerson += 1;
+    }
+  }
+  features.past_first_person = share(pastFirstPerson, wordTotal);
+  for (const [name, phrases] of Object.entries(PHRASE_GROUPS)) {
+    let total = 0;
+    for (const phrase of phrases) total += phraseCount(lowered, phrase);
+    features[name] = share(total, wordTotal);
+  }
+  return { counts, features };
+}
+
+function share(count, total) {
+  return total ? count / total : 0;
+}
+
+function scoreGenre(features, table) {
+  let raw = 0;
+  for (const [feature, weight, scale] of table) {
+    const term = Math.min((features[feature] || 0) / scale, 1);
+    raw += weight * term;
+  }
+  if (raw < 0) raw = 0;
+  return round2(raw / (raw + GENRE_SATURATION));
+}
+
+function rankedGenres(text) {
+  const { features } = genreSignals(text);
+  const scored = GENRE_TYPES.map((genre) => ({
+    genre,
+    score: scoreGenre(features, GENRE_WEIGHTS[genre]),
+  }));
+  return scored.sort(
+    (a, b) =>
+      b.score - a.score || GENRE_TYPES.indexOf(a.genre) - GENRE_TYPES.indexOf(b.genre),
+  );
+}
+
+function genreBlocks(text) {
+  const blocks = [];
+  let current = [];
+  for (const line of String(text ?? '').split('\n')) {
+    if (pyStrip(line) !== '') current.push(line);
+    else if (current.length) {
+      blocks.push(current.join('\n'));
+      current = [];
+    }
+  }
+  if (current.length) blocks.push(current.join('\n'));
+  const kept = [];
+  blocks.forEach((block, index) => {
+    const { counts } = genreSignals(block);
+    if (counts.word_tokens < MIN_BLOCK_WORDS) return;
+    const blockRanked = rankedGenres(block);
+    const blockPrimary = blockRanked[0];
+    const other = blockRanked.filter(
+      (entry) => GENRE_FAMILIES[entry.genre] !== GENRE_FAMILIES[blockPrimary.genre],
+    );
+    const margin = round2(blockPrimary.score - (other.length ? other[0].score : 0));
+    kept.push({
+      index,
+      word_tokens: counts.word_tokens,
+      primary: blockPrimary.genre,
+      score: blockPrimary.score,
+      confidence: confidenceFor(blockPrimary.score, margin, counts.word_tokens),
+    });
+  });
+  return kept;
+}
+
+function confidenceFor(top, margin, words) {
+  if (top >= 0.45 && margin >= 0.2 && words >= 150) return 'high';
+  if (top >= 0.3 && margin >= 0.08) return 'moderate';
+  return 'low';
+}
+
+function openGates() {
+  return {
+    source_provenance: 'applied',
+    agency_omission: 'applied',
+    imperative_action: 'applied',
+  };
+}
+
+function gatesFor(primary, mixed) {
+  if (mixed) return openGates();
+  if (GENRE_FAMILIES[primary] === 'directive') {
+    return {
+      source_provenance: 'suppressed',
+      agency_omission: 'suppressed',
+      imperative_action: 'applied',
+    };
+  }
+  return openGates();
+}
+
+function genreNotes(primary, confidence, mixed, blocks) {
+  const notes = [];
+  if (GENRE_FAMILIES[primary] === 'directive' && !mixed) {
+    notes.push(
+      'Directive genre. Actor omission is the convention of policy and ' +
+        "procedural writing \u2014 'rotate credentials' addresses the operator " +
+        'implicitly \u2014 so agency omission is not counted as a signal here, ' +
+        'and source attribution is not applied to directive segments. A ' +
+        "missing 'how do you know?' is not a finding in a document that was " +
+        'never making a provenance claim.',
+    );
+  }
+  if (primary === 'narrative' || primary === 'testimony') {
+    notes.push(
+      'Account genre. Agency, source attribution, and evidence specificity ' +
+        "are the readings that apply: for a witness statement, 'how do you " +
+        "know?' is the central question.",
+    );
+  }
+  if (primary === 'reflection') {
+    notes.push(
+      'Reflective genre. Provenance questions apply only where the text ' +
+        "makes a claim about the world; 'I tend to overcomplicate things' has " +
+        'no source to attribute.',
+    );
+  }
+  if (primary === 'argument' || primary === 'research') {
+    notes.push(
+      'Exposition genre. Claim and support are the readings that apply: what ' +
+        'is asserted, what is offered for it, and what is left unsupported.',
+    );
+  }
+  if (mixed) {
+    const parts = blocks.map(
+      (block) =>
+        `block ${block.index} ${block.primary} (${block.word_tokens} words)`,
+    );
+    notes.push(
+      'Mixed document: the blocks do not share one genre (' +
+        parts.join('; ') +
+        '). No document-level gate is applied, because the parts disagree. ' +
+        'Directive segments are still gated individually, and each part should ' +
+        'be read on its own terms rather than under one evidentiary frame.',
+    );
+  }
+  if (confidence === 'low') {
+    notes.push(
+      'Low confidence. The surface signals are weak or in conflict, so the ' +
+        'gates below are defaults, not findings.',
+    );
+  }
+  notes.push(
+    'Narrative and testimony are separated only by reported speech and sequence ' +
+      'markers, so expect those two to be confused on short or dialogue-heavy text.',
+  );
+  notes.push(
+    'Genre is a property of a text, not of the writer. A misclassification ' +
+      'changes which questions get asked, not what is true.',
+  );
+  return notes;
+}
+
+export function classifyGenre(text, { includeBlocks = true } = {}) {
+  const { counts } = genreSignals(text);
+  if (counts.word_tokens === 0) {
+    return {
+      layer: '0 \u2014 document genre',
+      method: GENRE_METHOD,
+      primary: 'unclassified',
+      confidence: 'low',
+      mixed: false,
+      scores: [],
+      signals: counts,
+      blocks: [],
+      gates: openGates(),
+      notes: [
+        'No word tokens were found, so no genre reading was possible. ' +
+          'Every reading below stays open by default rather than being ' +
+          'switched off on a guess.',
+      ],
+      runner_up: { genre: 'unclassified', score: 0 },
+      margin: 0,
+    };
+  }
+
+  const ordered = rankedGenres(text);
+  const blocks = includeBlocks ? genreBlocks(text) : [];
+  const families = new Set(blocks.map((block) => GENRE_FAMILIES[block.primary]));
+  const mixed = families.size >= 2;
+
+  let primary = ordered[0].genre;
+  const vote = {};
+  if (mixed) {
+    for (const block of blocks) {
+      const family = GENRE_FAMILIES[block.primary];
+      vote[family] = (vote[family] || 0) + block.word_tokens;
+    }
+    const leadFamily = Object.entries(vote).sort(
+      (a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0),
+    )[0][0];
+    if (GENRE_FAMILIES[primary] !== leadFamily) {
+      primary = ordered.find(
+        (entry) => GENRE_FAMILIES[entry.genre] === leadFamily,
+      ).genre;
+    }
+  }
+
+  const top = ordered.find((entry) => entry.genre === primary).score;
+  const family = GENRE_FAMILIES[primary];
+  const otherFamily = ordered.filter(
+    (entry) => GENRE_FAMILIES[entry.genre] !== family,
+  );
+  const runner = otherFamily.length ? otherFamily[0] : { genre: 'unclassified', score: 0 };
+  let margin = round2(top - runner.score);
+  if (mixed && Object.keys(vote).length) {
+    const total = Object.values(vote).reduce((sum, value) => sum + value, 0);
+    const shares = Object.values(vote).sort((a, b) => b - a);
+    const lead = shares[0];
+    const following = shares.length > 1 ? shares[1] : 0;
+    margin = total ? round2((lead - following) / total) : 0;
+  }
+  let confidence = confidenceFor(top, margin, counts.word_tokens);
+  if (mixed && confidence === 'high') confidence = 'moderate';
+
+  return {
+    layer: '0 \u2014 document genre',
+    method: GENRE_METHOD,
+    primary,
+    confidence,
+    mixed,
+    scores: ordered
+      .filter((entry) => entry.score > 0)
+      .map((entry) => ({ genre: entry.genre, score: entry.score })),
+    signals: counts,
+    blocks,
+    gates: gatesFor(primary, mixed),
+    notes: genreNotes(primary, confidence, mixed, blocks),
+    runner_up: { genre: runner.genre, score: runner.score },
+    margin,
+  };
+}
+
+
 // --- annotate ------------------------------------------------------
 
 const VERB_CATEGORIES = {
@@ -219,6 +773,16 @@ export function annotateSegment(segment) {
     }
   }
   for (const label of agency(segment)) push('agency', label);
+  // Structure: a heading is not a sentence, so no action, agency, or
+  // source reading applies to it. Imperative mood: the head verb of a
+  // directive, if the segment reads as one. Both are emitted as their
+  // own layers so the gates can use them without re-parsing the text.
+  if (isHeading(segment)) push('structure', 'heading');
+  const headVerb = directiveVerb(segment);
+  if (headVerb) {
+    push('clause_mood', 'imperative');
+    push('directive_verb', headVerb);
+  }
   for (const value of stylometry(segment)) push('stylometry', value);
   for (const label of modality(segment)) push('modality', label);
   for (const label of tenseAspect(segment)) push('tense_aspect', label);
@@ -371,6 +935,9 @@ export function parseRecord(record, { enforceMinimum = true } = {}) {
       : null,
     missing: sortedSet(missing),
     best_evidence: bestEvidenceTier({ ...record, file_hash: fileHash }),
+    // Layer 0. What kind of writing this is, read before any
+    // evidentiary layer runs, over the whole transcription.
+    document_genre: classifyGenre(transcription),
     segments: segments.map((segment) => ({
       text: segment,
       annotations: annotateSegment(segment),
@@ -437,6 +1004,33 @@ const MODALITY_WORDS = {
 
 const segmentsOf = (ingested) => ingested.segments || [];
 
+function genreOf(ingested) {
+  const genre = ingested.document_genre;
+  if (genre && typeof genre === 'object' && genre.primary) return genre;
+  const text =
+    segmentsOf(ingested)
+      .filter((segment) => segment && typeof segment === 'object')
+      .map((segment) => String(segment.text ?? ''))
+      .join('\n') || String(ingested.transcription ?? '');
+  return classifyGenre(text);
+}
+
+// Fails open: a record with no genre, no gates, or an unrecognised
+// gate value gets the reading applied. A missing field must never
+// switch analysis off silently. Only an explicit "suppressed"
+// suppresses.
+const gate = (ingested, reading) => {
+  const gates = genreOf(ingested).gates;
+  if (!gates || typeof gates !== 'object') return true;
+  return gates[reading] !== 'suppressed';
+};
+
+const isDirective = (segment) => values(segment, 'clause_mood').includes('imperative');
+
+const isHeadingSegment = (segment) => values(segment, 'structure').includes('heading');
+
+const directiveHead = (segment) => values(segment, 'directive_verb')[0] || '';
+
 function actionStructure(ingested) {
   const lines = [];
   for (const segment of segmentsOf(ingested)) {
@@ -459,6 +1053,23 @@ function actionStructure(ingested) {
       );
     }
     const detail = `In ${pyRepr(segment.text ?? '')}: `;
+    if (isHeadingSegment(segment) && !isDirective(segment)) {
+      lines.push(
+        detail +
+          'this is a heading, not a sentence, so no action or ' +
+          'agency reading applies to it.',
+      );
+      continue;
+    }
+    if (isDirective(segment)) {
+      const head = directiveHead(segment);
+      parts.unshift(
+        'this is a directive, not a narrated act \u2014 ' +
+          (head ? `the action is ${pyRepr(head)}, ` : '') +
+          'the actor is left implicit because the instruction is ' +
+          'what matters, not who carries it out',
+      );
+    }
     lines.push(
       parts.length
         ? detail + parts.join('; ') + '.'
@@ -478,12 +1089,27 @@ function informationSource(ingested) {
     const claims = values(segment, 'source_attribution').filter(
       (c) => c !== 'unknown',
     );
-    lines.push(
-      claims.length
-        ? `In ${pyRepr(segment.text ?? '')}: the information is ` +
-            `presented as ${claims.join(', ')}.`
-        : `In ${pyRepr(segment.text ?? '')}: no source claim was observed.`,
-    );
+    if (isHeadingSegment(segment) && !isDirective(segment)) {
+      lines.push(
+        `In ${pyRepr(segment.text ?? '')}: this is a heading, not a ` +
+          'claim, so no source attribution is applied to it.',
+      );
+    } else if (isDirective(segment) || !gate(ingested, 'source_provenance')) {
+      lines.push(
+        `In ${pyRepr(segment.text ?? '')}: no source claim was ` +
+          'observed, and none is expected \u2014 this reads as a ' +
+          'directive or policy statement, which does not make a ' +
+          'provenance claim, so source attribution is not applied ' +
+          'to it.',
+      );
+    } else {
+      lines.push(
+        claims.length
+          ? `In ${pyRepr(segment.text ?? '')}: the information is ` +
+              `presented as ${claims.join(', ')}.`
+          : `In ${pyRepr(segment.text ?? '')}: no source claim was observed.`,
+      );
+    }
   }
   lines.push(
     'Inferred, not established: these are readings of how the ' +
@@ -638,7 +1264,13 @@ function summary(ingested) {
           claims.join(', ') +
           ' (readings of the wording, at low confidence; see ' +
           'Information source for which segment carries which claim).'
-      : 'Inferred, not established: no source claim was observed ' +
+      : !gate(ingested, 'source_provenance')
+        ? 'Inferred, not established: source attribution was not ' +
+          'applied to this record. It reads as a directive document, ' +
+          'which states what should happen rather than how anything ' +
+          'is known, so a missing source claim here is the form, not ' +
+          'a gap.'
+        : 'Inferred, not established: no source claim was observed ' +
           'in the wording.',
   );
   if (modalities.length) {
@@ -740,6 +1372,20 @@ const BOTH_SIDES = {
     "Strategic-consistent: repetition can also emphasise a chosen point or pad an account.",
     "Ordinary causes: repetition is ordinary emphasis, and common in speech transcribed as text.",
     "What would discriminate: whether repetition centres on the event or on a persuasive claim, against baseline style."
+  ],
+  "directive": [
+    "Segments stated as directives (imperative, actor omitted by convention)",
+    "Not applicable here: an omitted actor in an imperative is a grammatical convention of policy and procedural writing, not a narrative feature, so this pattern is not read as trauma-consistent.",
+    "Not applicable here: the same convention means it is not read as evidence of strategic distancing either.",
+    "Ordinary cause: directives name the action and leave the actor implicit \u2014 'rotate credentials' addresses whoever is running the procedure. The omission is the form working as intended.",
+    "What would discriminate: whether the surrounding text names the actor where it matters. If the document is directive throughout, actor omission carries no signal at all."
+  ],
+  "heading": [
+    "Heading lines (structure, not sentences)",
+    "Not applicable here: a heading carries no agency or source claim to read.",
+    "Not applicable here: the same applies.",
+    "Ordinary cause: a heading labels the section under it. It is not a sentence, so an omitted actor in it means nothing.",
+    "What would discriminate: whether the section under the heading makes claims, and how it supports them."
   ]
 };
 
@@ -751,22 +1397,47 @@ function bothSides(ingested) {
   );
   const counts = {};
   for (const key of Object.keys(BOTH_SIDES)) counts[key] = 0;
+  // Two of these counters used to count silence: an omitted actor in a
+  // policy bullet was scored as blurred agency, and a directive was
+  // scored as a segment that failed to state a source. Both are the
+  // convention of the form, so they are gated on genre here and
+  // reported as their own patterns instead.
+  const sourceApplies = gate(ingested, 'source_provenance');
+  const agencyApplies = gate(ingested, 'agency_omission');
   for (const segment of segments) {
+    const directive = isDirective(segment);
+    const heading = isHeadingSegment(segment) && !directive;
     const sources = values(segment, 'source_attribution');
-    if (!sources.length || (sources.length === 1 && sources[0] === 'unknown')) {
+    if (directive) {
+      counts.directive += 1;
+    } else if (heading) {
+      counts.heading += 1;
+    } else if (
+      sourceApplies &&
+      (!sources.length || (sources.length === 1 && sources[0] === 'unknown'))
+    ) {
       counts.source_uncertainty += 1;
     }
     if (sources.includes('hearsay claimed')) counts.hearsay += 1;
     if (sources.includes('inference')) counts.inference += 1;
     const agency = values(segment, 'agency');
-    if (!agency.length || (agency.length === 1 && agency[0] === 'unspecified')) {
+    if (
+      !directive &&
+      !heading &&
+      agencyApplies &&
+      (!agency.length || (agency.length === 1 && agency[0] === 'unspecified'))
+    ) {
       counts.agency_blur += 1;
     }
     const modality = values(segment, 'modality');
     if (modality.includes('certain')) counts.certainty += 1;
     if (modality.includes('possible')) counts.possibility += 1;
     const words = String(segment.text ?? '').split(/\s+/).filter(Boolean);
-    if (words.length > 0 && words.length <= 5) counts.fragmentation += 1;
+    // A four-word bullet is the form, not fragmentation: "Do not
+    // delete logs." is complete. Only prose segments are counted.
+    if (words.length > 0 && words.length <= 5 && !directive && !heading) {
+      counts.fragmentation += 1;
+    }
     const lowered = words.map((w) => w.replace(/^[.,!?;:"']+|[.,!?;:"']+$/g, '').toLowerCase());
     const content = lowered.filter((w) => w.length >= 4);
     const bigrams = lowered.slice(0, -1).map((w, i) => `${w} ${lowered[i + 1]}`);
@@ -826,6 +1497,7 @@ export function explain(ingested, { enforceMinimum: enforce = true } = {}) {
   return {
     screenshot_id: ingested.screenshot_id ?? null,
     principle: PRINCIPLE,
+    document_genre: genreOf(ingested),
     summary: summary(ingested),
     original_statement: segments.map((s) => s.text ?? ''),
     action_structure: actionStructure(ingested),
@@ -874,6 +1546,51 @@ export function renderText(explanation) {
         lines.push('    - Nothing to show here.');
       }
     }
+    lines.push('');
+  }
+  const genre = explanation.document_genre;
+  if (genre) {
+    lines.push('Document genre (layer 0):');
+    const scores = genre.scores || [];
+    const primary = genre.primary;
+    const found = scores.find((entry) => entry.genre === primary);
+    const primaryScore = found ? found.score : 0;
+    lines.push(
+      `  Primary: ${primary} (${primaryScore.toFixed(2)}), ` +
+        `confidence ${genre.confidence}; ` +
+        `mixed: ${genre.mixed ? 'yes' : 'no'}.`,
+    );
+    if (scores.length) {
+      lines.push(
+        '  Scores, highest first: ' +
+          scores
+            .map(
+              (entry) =>
+                `${entry.genre} ${entry.score.toFixed(2)}` +
+                (entry.genre === primary ? ' (primary)' : ''),
+            )
+            .join('; ') +
+          '.',
+      );
+    }
+    const signals = genre.signals || {};
+    lines.push(
+      '  Surface signals: ' +
+        `${signals.lines || 0} lines, ` +
+        `${signals.bullet_lines || 0} bullet lines, ` +
+        `${signals.heading_lines || 0} heading lines, ` +
+        `${signals.imperative_lines || 0} directive lines, ` +
+        `${signals.question_lines || 0} questions, ` +
+        `${signals.word_tokens || 0} word tokens.`,
+    );
+    const gates = genre.gates || {};
+    lines.push(
+      '  Readings: source attribution ' +
+        `${gates.source_provenance || 'applied'}; ` +
+        `agency omission ${gates.agency_omission || 'applied'}; ` +
+        `imperative action ${gates.imperative_action || 'applied'}.`,
+    );
+    for (const note of genre.notes || []) lines.push(`  - ${note}`);
     lines.push('');
   }
   for (const [heading, key] of SECTIONS) {
