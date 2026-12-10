@@ -385,3 +385,36 @@ Triad/Machiavellianism neuroimaging review (16 studies,
 N = 4,246, prefrontal volume/activation claims). Neuroimaging
 correlations at population level would in any case license no
 inference about an individual writer.
+
+## Dual use: capability plus transformers
+
+Design philosophy, stated generally. The capacities of the
+tool and its user that make profiling predatory are not
+separable from the capacities that make it protective; they are the same capacities, run
+through different constraints.
+
+| Capacity | Predatory use | Guardrailed use |
+| --- | --- | --- |
+| Vulnerability scanning | Finding who can be pressured | Threat modelling for people who need protecting |
+| Frame awareness | Controlling how an exchange is read | Manipulation-spotting: naming the frame so it can be refused |
+| Leverage / dependency mapping | Building dependency that can be spent | Institutional accountability through legal and systemic channels |
+| Emotional detachment | Indifference to harm done | Crisis triage clarity: steady reading when others cannot |
+| Pre-emptive withdrawal | Abandoning people at cost to them | Intentional solitude: leaving exchanges that only extract |
+
+The design principle: **the goal is not harmless; it is safe to
+be dangerous around — capability plus transformers, not
+capability removed.** A tool that pretends the capability is not
+there leaves its users undefended against people who use it
+without guardrails. A tool that keeps the capability and binds
+it — competing explanations instead of verdicts, probability only
+on pattern attribution, no diagnosis, no credibility score,
+retention limits, own-data retrieval — is built to make the
+dangerous reading harder to reach than the careful one.
+
+This connects directly to the moral-licensing nuance above:
+transformers must bind mechanically, not merely credential. A
+guardrail that functions as a badge ("the ethical tool") while
+leaving the predatory reading one click away is licensing, not
+protection. The test of a transformer is whether the overreach
+is structurally harder, not whether the intent behind it is
+stated well.
