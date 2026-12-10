@@ -14,7 +14,7 @@ workers.dev is the home.
 - `POST /api/analyze` — body `{ "text": "..." }` (typed text or
   text-file content from the page). Enforces the 200-word minimum
   server-side; under it, returns 422 with
-  "we need more context. Please provide a bigger sample." and stores
+  "we need more context. Please provide a bigger sample. If this is about someone in crisis: in the US, 988 for crisis support, 911 in immediate danger." and stores
   nothing. On success, stores the submission and returns the
   analysis (summary + seven sections), the copy-paste export, a
   submission ID, and a one-time-shown retrieval token.

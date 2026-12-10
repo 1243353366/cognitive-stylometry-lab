@@ -13,7 +13,7 @@ const sampleError = document.getElementById('sampleError');
 // numbers count, punctuation-only tokens do not).
 const MIN_SAMPLE_WORDS = 200;
 const SAMPLE_TOO_SHORT_MESSAGE =
-  'we need more context. Please provide a bigger sample.';
+  'we need more context. Please provide a bigger sample. If this is about someone in crisis: in the US, 988 for crisis support, 911 in immediate danger.';
 
 // Whitespace class matches Python str.split() exactly, so the page
 // and the backend count the same sample the same way.

@@ -481,7 +481,7 @@ class MinimumSampleTests(unittest.TestCase):
         self.assertEqual(MIN_SAMPLE_WORDS, 200)
         self.assertEqual(
             SAMPLE_TOO_SHORT_MESSAGE,
-            "we need more context. Please provide a bigger sample.",
+            "we need more context. Please provide a bigger sample. If this is about someone in crisis: in the US, 988 for crisis support, 911 in immediate danger.",
         )
 
     def test_199_words_rejected_200_runs(self):

@@ -147,7 +147,7 @@ The method is meant for more than a couple of sentences. A sample
 under **200 words** does not run. Ingestion, the explainer, and
 comparison all fail with the same message:
 
-> we need more context. Please provide a bigger sample.
+> we need more context. Please provide a bigger sample. If this is about someone in crisis: in the US, 988 for crisis support, 911 in immediate danger.
 
 Word counting is defined once and used everywhere (Python and the
 landing page): whitespace-separated tokens that contain at least one

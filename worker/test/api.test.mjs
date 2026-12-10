@@ -77,7 +77,7 @@ test('under 200 words: exact error, nothing stored', async () => {
   assert.equal(res.status, 422);
   assert.equal(
     (await res.json()).error,
-    'we need more context. Please provide a bigger sample.',
+    'we need more context. Please provide a bigger sample. If this is about someone in crisis: in the US, 988 for crisis support, 911 in immediate danger.',
   );
   assert.equal(e.DB.submissions.size, 0);
 });

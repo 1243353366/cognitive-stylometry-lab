@@ -34,7 +34,7 @@ without its tier changing meaning:
 
 Minimum sample: the method is meant for more than a couple of
 sentences. A transcription under 200 words does not run — ingestion
-fails with "we need more context. Please provide a bigger sample."
+fails with "we need more context. Please provide a bigger sample. If this is about someone in crisis: in the US, 988 for crisis support, 911 in immediate danger."
 Word counting, here and on the landing page: whitespace-separated
 tokens that contain at least one letter or digit. Hyphenated words
 count as one, numbers count, punctuation-only tokens do not.
@@ -62,7 +62,7 @@ REQUIRED_FIELDS = {"screenshot_id", "transcription"}
 # here for having no text at all.
 MIN_SAMPLE_WORDS = 200
 SAMPLE_TOO_SHORT_MESSAGE = (
-    "we need more context. Please provide a bigger sample."
+    "we need more context. Please provide a bigger sample. If this is about someone in crisis: in the US, 988 for crisis support, 911 in immediate danger."
 )
 
 
