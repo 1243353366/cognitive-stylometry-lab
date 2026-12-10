@@ -413,3 +413,60 @@ They can overlap, but they aren't equivalent.
 Recommendation: Study the Dual Concern Model, attachment and conflict, indirect fighting, hostile attribution bias, and emotional regulation together. That combination covers considerably more of the spectrum than any single conflict-style questionnaire.
 
 The next useful exercise would be to build a conflict-behavior matrix that separates what someone does, why they do it, what triggers it, and what happens afterward. That would let you examine your own patterns or another person's without prematurely assigning a personality label.
+
+## Demand/withdraw: positions, not traits
+
+The pursue/withdraw collision is established interaction
+literature, not a personality verdict on either party.
+Christensen & Heavey 1990 (Journal of Personality and Social
+Psychology 59:73–81) showed the pattern tracks whose issue is on
+the table: each partner was more demanding about a change they
+wanted and more withdrawn about a change the other wanted (a
+gender main effect also appeared: men more withdrawn overall,
+women not more demanding overall).
+Schrodt, Witt & Shimkowski 2014 (Communication Monographs
+81:28–58) meta-analysed 74 studies, N = 14,255: demand/withdraw
+associated with worse relational and communicative outcomes at
+r = .360 overall (relational .423, communicative .418), similar
+in both directions (wife-demand/husband-withdraw r = .380;
+husband-demand/wife-withdraw r = .392). Two strategies colliding is a sequence property;
+neither position is a moral failing or a diagnosis, and the same
+person occupies both positions across topics. This is Gillespie
+& Cornish's Director/Follower point in empirical form: positions
+in an interaction, not traits of a person.
+
+Extraction candidate: demand/withdraw sequence patterns across
+an exchange (escalating requests/criticism followed by
+shortening, topic exit, silence markers). Interpretation stays
+both-sides: ordinary overload, genre, strategy, and attachment
+history are competing explanations, and no sequence licenses an
+attachment classification of either party.
+
+## Values and traits behind conflict positions
+
+* Locke 2026 (Journal of Research in Personality 121:104691; N = 725
+  across two studies): more communal, less agentic interpersonal
+  values or problems predicted evaluating compromising and
+  yielding outcomes more positively and clashing more negatively. Evaluations of hypothetical and
+  real disagreement outcomes, not observed behaviour.
+* Tehrani & Yamini 2020 (Personality and Individual Differences
+  157:109794), meta-analysis of 20 studies, N = 5,337: extraversion
+  positively and agreeableness negatively associated with
+  dominating style; neuroticism and agreeableness positively with
+  avoiding; agreeableness, extraversion, openness, and
+  conscientiousness positively with integrating, neuroticism
+  negatively. Setting (work vs academic) moderated the
+  agreeableness–compromising and neuroticism–compromising links
+  specifically; a 2024 corrigendum (PAID 225:112643) exists and
+  repeats the original directions. Population tendencies, never a reading
+  of an individual text.
+
+## Excluded as unverified or too weak
+
+Developmental-pathway claims about avoidant attachment drawn
+from framework/popular sources, historical rivalry-instinct
+claims, and parental-modeling/sibling-rivalry competitiveness
+claims could not be verified to primary sources in this pass
+and are not used. Attachment history remains one competing
+explanation among several wherever withdrawal is observed; it
+is never inferred from writing.
