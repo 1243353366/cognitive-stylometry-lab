@@ -470,3 +470,96 @@ claims could not be verified to primary sources in this pass
 and are not used. Attachment history remains one competing
 explanation among several wherever withdrawal is observed; it
 is never inferred from writing.
+
+## Borrowed strength: recruitment, collateral, and the water
+
+Stated openly, as method and as principle. Positions, not
+traits; no diagnosis of any individual follows from anything
+here.
+
+### The method: created collateral
+
+A conflict-avoidant actor can borrow strength by recruiting
+braver friends, family, or group members to take the exposure
+and the consequences, while the recruiter stays clean. The
+recruited person becomes collateral: they make the call, send
+the message, show up in person, and absorb the legal, social,
+and physical risk. The recruiter collects the outcome —
+sympathy, significance, revenge, control — without touching
+the weapon.
+
+Principle, in the author's formulation: **"If you are recruited
+into someone else's battle, they aren't your friend — they view
+you as a dragonborn."** Recognising recruitment is the counter:
+the recruited person who sees the structure can decline the
+role, and the borrowed strength evaporates because it was
+never the recruiter's.
+
+A related form, labelled here with the author's term
+*Munchausen-by-proxy as conflict method* — his paraphrase, not
+established doctrine and not the clinical factitious disorder
+imposed on another, which is a diagnosis this doc does not
+make: manufacture or amplify a crisis, route the harm through
+another person, collect the sympathy and significance, and
+never be the one who acted. The analogy is structural
+(harm routed through a proxy, benefit collected by the
+arranger), not clinical.
+
+### Fish and water
+
+Mao, *On Guerrilla Warfare* (1937), ch. 6: the people may be
+likened to water, the troops to the fish who inhabit it.
+Galula, *Counterinsurgency Warfare: Theory and Practice*
+(1964): victory is destruction of the insurgent's forces plus
+the permanent isolation of the insurgent from the population,
+maintained by and with the population; support of the
+population, not territory, is the aim.
+
+Applied to interpersonal conflict, defensively: the recruiter
+is the fish, the support herd is the water. The counter is
+separation — not attacking the collateral, but dirtying the
+water with the observable structure: *you are taking the
+exposure and the consequences while they remain insulated.*
+Whether the recruiter cares is an inference; who bears the
+risk is observable, and that is the sentence the water needs
+to hear. In this model, doubt in the support population can
+isolate the recruiter more reliably than confrontation,
+because confrontation is what the collateral was recruited to
+absorb. Consolidation inside a herd can breed recklessness,
+and legal consequences often land first on the collateral —
+though they can reach a recruiter too, depending on
+jurisdiction and facts.
+
+### Stalking as avoidant-structure conflict
+
+Stalking can fit the same structure: significance and impact
+without exposure, group cover instead of direct contact,
+borrowed strength instead of owned action. That reading is a
+position in a conflict system, not a trait or a diagnosis of
+any person who stalks, and competing explanations (fixation,
+grievance, disorder, ordinary conflict escalated) remain open
+in any individual case. As principle: pity fits the structure
+better than anger, because anger is the exposure the structure
+was built to harvest, and pity declines to supply it.
+
+### Extraction candidates, interpretation cautious
+
+Ordinary causes come first, as everywhere in this project:
+genuine danger, legitimate advocacy, and asking for help all
+produce text that can resemble the patterns below.
+
+* Recruitment language: appeals that assign the risky act to
+  the reader ("someone should tell him", "if you cared you'd
+  call").
+* Third-party mobilisation: accounts that arrive as a group,
+  repeating one source as if many (see Causation's
+  independence counting; duplicated sources are not
+  independent evidence).
+* Responsibility displacement: agency blurred exactly where
+  consequences attach, named exactly where sympathy collects.
+* Sympathy-collection patterns: crisis narration whose
+  resolution requires an audience to act against a third party.
+
+Each is an observable pattern in text. The pattern is not the
+person, and recognising the structure is a defence, not a
+verdict.
