@@ -568,3 +568,41 @@ hash do not stop anyone misremembering; they give the next
 reader a fixed point to check the memory against. Encoding
 for verification is scholarship. Encoding for manipulation
 is the trick, and the trick stays refused.
+
+### Worked example, cheeky: the outrageous handle
+
+Consider a handle in the spirit of `DefinitelyNotTheVillain_TrustMe`.
+As an encoding device, in this model, it is embarrassingly
+effective. The memorable label eats the working-memory slots: viewers store
+the joke, the vibe, the central gist — and store the content's
+peripheral details poorly. Emotional arousal produces a similar
+trade-off from the other side: negative emotional context
+enhances memory for central details while impairing memory for
+peripheral information (Kim et al. 2013, PLoS ONE 8:e77405,
+the emotional trade-off effect). What remains is a vivid
+central impression with soft edges, and soft edges are where
+leading questions do their work: poke a peripheral gap and
+the retelling fills it with whatever the question supplied.
+Narrative fracture, no effort required.
+
+Provenance encoding is the counter built into this tool: tag,
+timestamp, calibration versions, input and body hashes. It
+gives the peripheral details a fixed point — while a copy
+survives to check against — that arousal and retelling
+cannot quietly rewrite, and it does so disclosed,
+in the open, where the person described can see it.
+
+**"I am defending you from me. Thank me later."**
+
+A preservation note, general information and not legal
+advice: there is generally no duty to preserve evidence
+before litigation is reasonably anticipated; once that duty
+triggers (complaint, demand letter, reasonably foreseeable
+claim), routine deletion of relevant material must stop and
+a litigation hold applies, in U.S. federal practice —
+*Zubulake v. UBS Warburg*, 220 F.R.D. 212 (S.D.N.Y. 2003).
+The flip matters: deleting before any duty (and absent
+contract, regulation, or court order) is housekeeping;
+deleting relevant material after the trigger can be
+spoliation. Provenance encoding keeps the record either way,
+which is the point.
