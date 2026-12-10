@@ -20,7 +20,7 @@ class CalibrationRunnerTests(unittest.TestCase):
 
     def test_scores_are_bounded_and_complete(self):
         report = score(DATASET)
-        self.assertEqual(report["segments_scored"], 45)
+        self.assertEqual(report["segments_scored"], 60)
         for key in ("source_accuracy", "agency_recall", "modality_recall"):
             self.assertGreaterEqual(report[key], 0)
             self.assertLessEqual(report[key], 1)

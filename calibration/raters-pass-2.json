@@ -1,0 +1,79 @@
+{
+  "method": "Three independent reviewer agents labelled a 19-segment subset blind: no dataset, no constructed labels, no engine output. Source dimension only. Pass 2 subset: the 4 relabelled disputed segments plus 15 new adversarial segments. AI raters, not human inter-rater reliability.",
+  "subset": "seg-19, seg-31, seg-33, seg-35, seg-46..seg-60",
+  "raters": [
+    {
+      "id": "rater-1",
+      "labels": {
+        "seg-19": "inference",
+        "seg-31": "inference",
+        "seg-33": "inference",
+        "seg-35": "inference",
+        "seg-46": "hearsay claimed",
+        "seg-47": "hearsay claimed",
+        "seg-48": "firsthand claimed",
+        "seg-49": "firsthand claimed",
+        "seg-50": "inference",
+        "seg-51": "inference",
+        "seg-52": "unknown",
+        "seg-53": "unknown",
+        "seg-54": "hearsay claimed",
+        "seg-55": "firsthand claimed",
+        "seg-56": "inference",
+        "seg-57": "unknown",
+        "seg-58": "inference",
+        "seg-59": "unknown",
+        "seg-60": "hearsay claimed"
+      }
+    },
+    {
+      "id": "rater-2",
+      "labels": {
+        "seg-19": "inference",
+        "seg-31": "inference",
+        "seg-33": "inference",
+        "seg-35": "inference",
+        "seg-46": "hearsay claimed",
+        "seg-47": "hearsay claimed",
+        "seg-48": "firsthand claimed",
+        "seg-49": "firsthand claimed",
+        "seg-50": "inference",
+        "seg-51": "inference",
+        "seg-52": "unknown",
+        "seg-53": "unknown",
+        "seg-54": "hearsay claimed",
+        "seg-55": "firsthand claimed",
+        "seg-56": "inference",
+        "seg-57": "unknown",
+        "seg-58": "inference",
+        "seg-59": "unknown",
+        "seg-60": "hearsay claimed"
+      }
+    },
+    {
+      "id": "rater-3",
+      "labels": {
+        "seg-19": "inference",
+        "seg-31": "inference",
+        "seg-33": "inference",
+        "seg-35": "inference",
+        "seg-46": "hearsay claimed",
+        "seg-47": "hearsay claimed",
+        "seg-48": "firsthand claimed",
+        "seg-49": "firsthand claimed",
+        "seg-50": "inference",
+        "seg-51": "inference",
+        "seg-52": "unknown",
+        "seg-53": "unknown",
+        "seg-54": "hearsay claimed",
+        "seg-55": "firsthand claimed",
+        "seg-56": "inference",
+        "seg-57": "unknown",
+        "seg-58": "inference",
+        "seg-59": "unknown",
+        "seg-60": "hearsay claimed"
+      }
+    }
+  ],
+  "agreement": "unanimous 19/19; pairwise 1.000; vs constructed labels 1.000 each"
+}

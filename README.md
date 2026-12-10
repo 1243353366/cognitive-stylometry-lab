@@ -217,14 +217,16 @@ similar outwardly while having different mechanisms.
 
 ## Validation
 
-- Calibration pass 1 on synthetic samples (2026-12-09): 45 labelled
+- Calibration pass 2 on synthetic samples (2026-12-10): 60 labelled
   segments + 3 whole samples, ground truth by construction, no user
-  submissions ever used. Source accuracy 0.822 with zero false
-  claims (all 8 misses fall to "unknown"; majority-class baseline
-  0.533, claimed-class-only accuracy 0.619), agency recall 0.821,
-  modality recall 0.786, blind-rater agreement 0.87–1.00 pairwise.
-  Synthetic numbers, not real-world performance. See
-  [docs/calibration-pass-1.md](docs/calibration-pass-1.md); dataset
+  submissions ever used. Source accuracy 0.650 with zero false
+  claims (all 21 misses fall to "unknown"; majority-class baseline
+  0.400, claimed-class-only accuracy 0.417), agency recall 0.776,
+  modality recall 0.789, blind raters unanimous on the 19-segment
+  pass-2 subset. Pass 1 scored 0.822 on an easier 45-segment set
+  whose disputed labels pass 2 corrected; the lower number is the
+  honest one. Synthetic numbers, not real-world performance. See
+  [docs/calibration-pass-2.md](docs/calibration-pass-2.md); dataset
   and runner in `calibration/`.
 
 Free, open-source checks gate commits via pre-commit

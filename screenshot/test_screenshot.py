@@ -553,7 +553,7 @@ class BothSidesTests(unittest.TestCase):
         analysis = self._analysis()
         rendered = render_text(analysis)
         self.assertIn("Both sides — competing explanations, not a verdict", rendered)
-        self.assertIn("source attribution accuracy 0.822", rendered)
+        self.assertIn("source attribution accuracy 0.650", rendered)
         self.assertIn("no probability here about deception", rendered)
         self.assertIn("This is not a diagnosis", rendered)
         lowered = rendered.lower()
@@ -597,6 +597,6 @@ class BothSidesTests(unittest.TestCase):
             self.assertNotIn(upgrade, known)
         rendered = render_text(analysis)
         self.assertIn("not a verdict", rendered)
-        self.assertIn("source attribution accuracy 0.822", rendered)
+        self.assertIn("source attribution accuracy 0.650", rendered)
         for entry in analysis["both_sides"]["patterns"]:
             self.assertEqual(len(entry["explanations"]), 3)

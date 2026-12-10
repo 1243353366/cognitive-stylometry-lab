@@ -679,7 +679,7 @@ function enforceMinimum(ingested) {
   }
 }
 
-const BOTH_SIDES_NOTE = "Both sides, not a verdict: each observed pattern below can be produced by more than one cause. The competing explanations are listed without ranking, ordinary causes first. Probability appears only as calibrated pattern attribution, and only for source labels: calibration pass 1 on synthetic samples scored source attribution accuracy 0.822 (majority-class baseline 0.533; claimed-class-only 0.619; every miss fell to 'unknown'; zero false claims) \u2014 an aggregate synthetic accuracy, not the probability that any label here is right. The other patterns below are uncalibrated observations. There is no probability here about deception, and none about trauma or any diagnosis. This is not a diagnosis.";
+const BOTH_SIDES_NOTE = "Both sides, not a verdict: each observed pattern below can be produced by more than one cause. The competing explanations are listed without ranking, ordinary causes first. Probability appears only as calibrated pattern attribution, and only for source labels: calibration pass 2 on synthetic samples scored source attribution accuracy 0.650 (majority-class baseline 0.400; claimed-class-only 0.417; every miss fell to 'unknown'; zero false claims) \u2014 an aggregate synthetic accuracy, not the probability that any label here is right. The other patterns below are uncalibrated observations. There is no probability here about deception, and none about trauma or any diagnosis. This is not a diagnosis.";
 
 // Competing explanations per observed pattern; fixed template text,
 // mirrored from screenshot/explain.py. Describes what each cause

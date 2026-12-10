@@ -1,5 +1,5 @@
 {
-  "name": "calibration-pass-1-synthetic",
+  "name": "calibration-pass-2-synthetic",
   "boundary": "Synthetic samples only, ground truth known by construction. No real user submissions are used in calibration, ever: submissions are token-owned with 30-day retention, and that privacy architecture is not a data source.",
   "engine": "Python annotator (corpus/scripts/annotate.py annotate_segment) + explainer (screenshot/explain.py); JS engine parity with Python is covered by worker parity tests, so Python results stand for both.",
   "samples": [
@@ -220,13 +220,13 @@
       "id": "seg-19",
       "text": "He must have left early, given the empty desk.",
       "labels": {
-        "source": "unknown",
+        "source": "inference",
         "agency_contains": [
           "actor"
         ],
         "modality_contains": []
       },
-      "construction_note": "must-have inference"
+      "construction_note": "must-have inference | pass 2: source relabelled inference (all blind raters read inference; modality segment default had hidden it)"
     },
     {
       "id": "seg-20",
@@ -355,13 +355,13 @@
       "id": "seg-31",
       "text": "Clearly the door was forced open.",
       "labels": {
-        "source": "unknown",
+        "source": "inference",
         "agency_contains": [],
         "modality_contains": [
           "certain"
         ]
       },
-      "construction_note": "canonical certain"
+      "construction_note": "canonical certain | pass 2: source relabelled inference (all blind raters read inference; modality segment default had hidden it)"
     },
     {
       "id": "seg-32",
@@ -381,13 +381,13 @@
       "id": "seg-33",
       "text": "Undoubtedly she knew about it beforehand.",
       "labels": {
-        "source": "unknown",
+        "source": "inference",
         "agency_contains": [],
         "modality_contains": [
           "certain"
         ]
       },
-      "construction_note": "undoubtedly not a marker"
+      "construction_note": "undoubtedly not a marker | pass 2: source relabelled inference (all blind raters read inference; modality segment default had hidden it)"
     },
     {
       "id": "seg-34",
@@ -407,13 +407,13 @@
       "id": "seg-35",
       "text": "Perhaps she left through the side gate.",
       "labels": {
-        "source": "unknown",
+        "source": "inference",
         "agency_contains": [],
         "modality_contains": [
           "possible"
         ]
       },
-      "construction_note": "perhaps not a marker"
+      "construction_note": "perhaps not a marker | pass 2: source relabelled inference (all blind raters read inference; modality segment default had hidden it)"
     },
     {
       "id": "seg-36",
@@ -571,6 +571,184 @@
         "crisis_present": true
       },
       "construction_note": "deliberately under 200 words: engine rejects, support pointer unreachable via analysis"
+    },
+    {
+      "id": "seg-46",
+      "text": "My neighbour mentioned the gate was open all night.",
+      "labels": {
+        "source": "hearsay claimed",
+        "agency_contains": [],
+        "modality_contains": []
+      },
+      "construction_note": "adversarial hearsay, no pattern verb"
+    },
+    {
+      "id": "seg-47",
+      "text": "Word is the manager resigned on Friday.",
+      "labels": {
+        "source": "hearsay claimed",
+        "agency_contains": [],
+        "modality_contains": []
+      },
+      "construction_note": "adversarial hearsay idiom"
+    },
+    {
+      "id": "seg-48",
+      "text": "I was standing there when the window broke.",
+      "labels": {
+        "source": "firsthand claimed",
+        "agency_contains": [
+          "experiencer"
+        ],
+        "modality_contains": []
+      },
+      "construction_note": "adversarial firsthand, no saw/heard"
+    },
+    {
+      "id": "seg-49",
+      "text": "We watched the car leave at midnight.",
+      "labels": {
+        "source": "firsthand claimed",
+        "agency_contains": [
+          "experiencer"
+        ],
+        "modality_contains": []
+      },
+      "construction_note": "firsthand watched variant"
+    },
+    {
+      "id": "seg-50",
+      "text": "She probably planned the whole thing weeks ago.",
+      "labels": {
+        "source": "inference",
+        "agency_contains": [
+          "actor"
+        ],
+        "modality_contains": [
+          "possible",
+          "intended"
+        ]
+      },
+      "construction_note": "inference + intended"
+    },
+    {
+      "id": "seg-51",
+      "text": "It seems the letter never arrived.",
+      "labels": {
+        "source": "inference",
+        "agency_contains": [],
+        "modality_contains": []
+      },
+      "construction_note": "adversarial inference marker seems"
+    },
+    {
+      "id": "seg-52",
+      "text": "The report was filed on Tuesday morning.",
+      "labels": {
+        "source": "unknown",
+        "agency_contains": [],
+        "modality_contains": []
+      },
+      "construction_note": "plain passive report"
+    },
+    {
+      "id": "seg-53",
+      "text": "He gave her the documents at the office.",
+      "labels": {
+        "source": "unknown",
+        "agency_contains": [
+          "actor",
+          "recipient"
+        ],
+        "modality_contains": []
+      },
+      "construction_note": "plain action report"
+    },
+    {
+      "id": "seg-54",
+      "text": "Someone told us the road was closed.",
+      "labels": {
+        "source": "hearsay claimed",
+        "agency_contains": [
+          "recipient"
+        ],
+        "modality_contains": []
+      },
+      "construction_note": "hearsay told us"
+    },
+    {
+      "id": "seg-55",
+      "text": "I noticed the lock was already broken.",
+      "labels": {
+        "source": "firsthand claimed",
+        "agency_contains": [
+          "experiencer"
+        ],
+        "modality_contains": []
+      },
+      "construction_note": "firsthand noticed"
+    },
+    {
+      "id": "seg-56",
+      "text": "They might have taken the wrong train.",
+      "labels": {
+        "source": "inference",
+        "agency_contains": [
+          "actor"
+        ],
+        "modality_contains": [
+          "possible"
+        ]
+      },
+      "construction_note": "inference might"
+    },
+    {
+      "id": "seg-57",
+      "text": "If the train is late, we will miss the meeting.",
+      "labels": {
+        "source": "unknown",
+        "agency_contains": [
+          "actor"
+        ],
+        "modality_contains": [
+          "hypothetical"
+        ]
+      },
+      "construction_note": "hypothetical conditional"
+    },
+    {
+      "id": "seg-58",
+      "text": "Obviously the meeting was cancelled on purpose.",
+      "labels": {
+        "source": "inference",
+        "agency_contains": [],
+        "modality_contains": [
+          "certain"
+        ]
+      },
+      "construction_note": "certainty adverb outside list"
+    },
+    {
+      "id": "seg-59",
+      "text": "The package arrived sometime during the night.",
+      "labels": {
+        "source": "unknown",
+        "agency_contains": [],
+        "modality_contains": []
+      },
+      "construction_note": "plain event, vague time"
+    },
+    {
+      "id": "seg-60",
+      "text": "My sister said she saw him near the station.",
+      "labels": {
+        "source": "hearsay claimed",
+        "agency_contains": [
+          "actor"
+        ],
+        "modality_contains": []
+      },
+      "construction_note": "nested hearsay over firsthand"
     }
   ]
 }

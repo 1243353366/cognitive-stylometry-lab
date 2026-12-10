@@ -13,8 +13,8 @@ where probability is allowed to appear.
   translation, baseline style, interview conditions) — with what
   external context would discriminate. No ranking into a verdict.
 - **Probability attaches only to calibrated pattern attribution**
-  (calibration pass 1 on synthetic samples: source attribution
-  accuracy 0.822, every miss fell to "unknown", zero false claims),
+  (calibration pass 2 on synthetic samples: source attribution
+  accuracy 0.650, every miss fell to "unknown", zero false claims),
   labelled as such. **Never** a probability that a person is lying,
   and never a probability of trauma, PTSD, or any diagnosis.
 - No credibility score under any name. **Not a diagnosis.**
