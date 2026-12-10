@@ -418,3 +418,44 @@ leaving the predatory reading one click away is licensing, not
 protection. The test of a transformer is whether the overreach
 is structurally harder, not whether the intent behind it is
 stated well.
+
+## Reflexivity: the analyst is inside the frame
+
+Mapping a conflict from outside does not confer immunity from
+it. Structural analysis has its own failure mode: it can function
+as experiential avoidance (this doc's framing, extending the
+term from the nuance section above) — intellectualising an
+exchange instead
+of processing it — and a tool that analyses narrative drift can
+become a mirror the analyst mistakes for the territory. The map
+is not the territory; the pattern is not the person, including
+when the person is the user.
+
+Design implications:
+
+- **Both sides includes the side doing the analysing.** The
+  analyst's position, baseline, and stake in the outcome are part
+  of the context that discriminates explanations. A reader who
+  feels competitive reads confidence as dominance (Rees et al.
+  2024, above); a reader placed in a directing role produces
+  directing behaviour (Gillespie & Cornish 2010, above). Treat the
+  reading as saying something about the reader's position before
+  it says anything about the writer.
+- **Outputs keep the analyst in frame.** Discriminating-context
+  prompts therefore ask about the reader as well as the record:
+  what is your relationship to this account, what outcome do you
+  want, what would you expect your own writing to look like under
+  the same conditions. Those are not courtesies; they are
+  variables in the explanation.
+- **Analysis is not processing.** Producing a cleaner structural
+  account of a painful exchange is not the same act as
+  metabolising it, and the tool should not let the first
+  impersonate the second. Where material is distressing, the
+  support-first response in
+  [harm-communication.md](harm-communication.md) applies to the
+  analyst too.
+- **No observer exemption.** Every guardrail in this document —
+  competing explanations, probability only on pattern
+  attribution, no diagnosis, no verdict — applies with the same
+  force when the text under analysis is the analyst's own.
+  Self-analysis gets both sides too, ordinary causes first.

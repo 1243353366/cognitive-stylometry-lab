@@ -743,6 +743,8 @@ const BOTH_SIDES = {
   ]
 };
 
+const ANALYST_FRAME = "Analyst frame \u2014 both sides includes the side doing the analysing: what is your relationship to this account, what outcome do you want, and what would your own writing look like under the same conditions? Your position, baseline, and stake are part of the context that discriminates these explanations. The pattern is not the person, including when the person is you.";
+
 function bothSides(ingested) {
   const segments = (ingested.segments ?? []).filter(
     (s) => s && typeof s === 'object',
@@ -787,7 +789,12 @@ function bothSides(ingested) {
       });
     }
   }
-  return { note: BOTH_SIDES_NOTE, total_segments: segments.length, patterns };
+  return {
+    note: BOTH_SIDES_NOTE,
+    analyst_frame: ANALYST_FRAME,
+    total_segments: segments.length,
+    patterns,
+  };
 }
 
 export function explain(ingested, { enforceMinimum: enforce = true } = {}) {
@@ -890,6 +897,7 @@ export function renderText(explanation) {
       for (const line of entry.explanations) lines.push(`      ${line}`);
       lines.push(`      ${entry.discriminating_context}`);
     }
+    lines.push(`  ${both.analyst_frame || ANALYST_FRAME}`);
     lines.push('');
   }
   lines.push(explanation.limits || LIMITS);

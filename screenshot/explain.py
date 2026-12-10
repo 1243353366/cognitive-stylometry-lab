@@ -240,6 +240,16 @@ _BOTH_SIDES = {
 }
 
 
+ANALYST_FRAME = (
+    "Analyst frame — both sides includes the side doing the "
+    "analysing: what is your relationship to this account, what "
+    "outcome do you want, and what would your own writing look "
+    "like under the same conditions? Your position, baseline, and "
+    "stake are part of the context that discriminates these "
+    "explanations. The pattern is not the person, including when "
+    "the person is you."
+)
+
 def _both_sides(ingested: dict) -> dict:
     segments = [
         s for s in ingested.get("segments", []) if isinstance(s, dict)
@@ -287,6 +297,7 @@ def _both_sides(ingested: dict) -> dict:
             )
     return {
         "note": BOTH_SIDES_NOTE,
+        "analyst_frame": ANALYST_FRAME,
         "total_segments": len(segments),
         "patterns": patterns,
     }
@@ -746,6 +757,7 @@ def render_text(explanation: dict) -> str:
             for explanation_line in entry["explanations"]:
                 lines.append(f"      {explanation_line}")
             lines.append(f"      {entry['discriminating_context']}")
+        lines.append(f"  {both_sides.get('analyst_frame', ANALYST_FRAME)}")
         lines.append("")
     lines.append(explanation.get("limits", LIMITS))
     lines.append("")
