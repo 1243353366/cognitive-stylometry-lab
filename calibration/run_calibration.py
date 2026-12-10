@@ -1,9 +1,9 @@
-"""Calibration pass 1 runner: score the engine against synthetic
+"""Calibration runner: score the engine against synthetic
 labels known by construction.
 
 Boundary: synthetic samples only. No real user submissions are used
-in calibration, ever — submissions are token-owned with 30-day
-retention, and that privacy architecture is not a data source.
+in calibration, ever — the live tool stores nothing (browser-only
+analysis), and user text is not a data source.
 
 Deterministic, stdlib only. Run from the repo root:
 

@@ -159,9 +159,10 @@ whitespace definition, stated rather than hidden. On the landing
 page, typed text and
 uploaded text files (`.txt`, `.md`) are counted locally in the
 browser; PDFs and screenshots cannot be word-counted on the page,
-so it says so and asks for pasted text or a text file. Submitting
-sends the text to the deployed backend for analysis and storage
-for token retrieval (see `worker/README.md`).
+so it says so and asks for pasted text or a text file. Analysis
+runs in the browser; the text is never sent anywhere and nothing
+is stored — the copy-paste export is the only copy. (An optional
+server deployment exists in `worker/`; it is not deployed.)
 
 The library functions take an explicit `enforce_minimum=False`
 opt-out for unit tests and research fixtures with deliberately short

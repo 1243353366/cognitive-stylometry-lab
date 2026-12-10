@@ -408,7 +408,7 @@ there leaves its users undefended against people who use it
 without guardrails. A tool that keeps the capability and binds
 it — competing explanations instead of verdicts, probability only
 on pattern attribution, no diagnosis, no credibility score,
-retention limits, own-data retrieval — is built to make the
+nothing stored — is built to make the
 dangerous reading harder to reach than the careful one.
 
 This connects directly to the moral-licensing nuance above:

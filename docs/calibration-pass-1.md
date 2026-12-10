@@ -8,9 +8,10 @@ synthetic samples**, not validation of real-world performance.
 ## Boundary
 
 Synthetic samples only, ground truth known by construction. **No
-real user submissions are used in calibration, ever.** Submissions
-are token-owned with 30-day retention; that privacy architecture is
-not a data source. Any future real-text calibration needs a
+real user submissions are used in calibration, ever.** (At pass 1,
+submissions were token-owned with 30-day retention; the backend was
+retired 2026-12-10 and the live tool now stores nothing. Either way,
+user text is not a data source.) Any future real-text calibration needs a
 consented corpus protocol, separately approved.
 
 ## What was measured
