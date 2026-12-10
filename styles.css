@@ -97,7 +97,12 @@ main:focus {
     transition: none;
   }
 
-  .btn:hover {
+  .btn:hover,
+  .method-card:hover,
+  .feature-card:hover,
+  .audit-card:hover,
+  .interaction-card:hover,
+  .mini-card:hover {
     transform: none;
   }
 }
@@ -813,4 +818,127 @@ main:focus {
     flex-direction: column;
     align-items: flex-start;
   }
+}
+
+/* Visual polish pass: typography, rhythm, depth. Accessibility
+   floor unchanged: focus outlines, targets, reduced motion. */
+body {
+  line-height: 1.65;
+  font-size: 1.0625rem;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+.hero-copy h1 {
+  letter-spacing: -0.02em;
+  line-height: 1.08;
+}
+
+.hero-copy p {
+  max-width: 62ch;
+}
+
+.section {
+  padding-top: clamp(3.5rem, 8vw, 5.5rem);
+  padding-bottom: clamp(3.5rem, 8vw, 5.5rem);
+}
+
+.section-head h2 {
+  letter-spacing: -0.015em;
+  line-height: 1.15;
+}
+
+.section-head p {
+  max-width: 68ch;
+  line-height: 1.7;
+}
+
+.method-card,
+.feature-card,
+.audit-card,
+.interaction-card,
+.mini-card,
+.example-card,
+.panel-card,
+.results-box,
+.queue-box {
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+}
+
+.method-card,
+.feature-card,
+.audit-card,
+.interaction-card,
+.mini-card {
+  transition: transform 180ms ease, border-color 180ms ease;
+}
+
+.method-card:hover,
+.feature-card:hover,
+.audit-card:hover,
+.interaction-card:hover,
+.mini-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(123, 216, 255, 0.42);
+}
+
+.btn {
+  min-height: 2.75rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.btn-primary:hover {
+  box-shadow: 0 22px 48px rgba(69, 181, 239, 0.38);
+}
+
+.eyebrow {
+  padding: 0.35rem 0.8rem;
+  border: 1px solid rgba(123, 216, 255, 0.35);
+  border-radius: 999px;
+  background: rgba(123, 216, 255, 0.08);
+}
+
+.hero-points li {
+  padding: 0.4rem 0.85rem;
+  border-radius: 999px;
+  background: rgba(142, 240, 200, 0.08);
+}
+
+.results-box textarea {
+  line-height: 1.6;
+  border-radius: 14px;
+}
+
+.token-line code {
+  padding: 0.2rem 0.55rem;
+  border-radius: 8px;
+  background: rgba(123, 216, 255, 0.1);
+  overflow-wrap: anywhere;
+}
+
+.site-footer {
+  border-top: 1px solid var(--border);
+  padding: 2.5rem 0;
+}
+
+.footer-wrap p {
+  color: var(--muted);
+  max-width: 52ch;
+}
+
+::selection {
+  background: rgba(123, 216, 255, 0.35);
+}
+
+@media (max-width: 720px) {
+  body {
+    font-size: 1rem;
+  }
+
+  .hero {
+    padding-top: 48px;
+  }
+
 }
