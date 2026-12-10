@@ -496,14 +496,42 @@ role, and the borrowed strength evaporates because it was
 never the recruiter's.
 
 A related form, labelled here with the author's term
-*Munchausen-by-proxy as conflict method* — his paraphrase, not
-established doctrine and not the clinical factitious disorder
-imposed on another, which is a diagnosis this doc does not
-make: manufacture or amplify a crisis, route the harm through
+*Munchausen-by-proxy as conflict method*. Explicitly: this is
+an **analogy** — his paraphrase for a conflict method — not
+the clinical term factitious disorder imposed on another,
+not established doctrine, and not a diagnosis of anyone.
+Manufacture or amplify a crisis, route the harm through
 another person, collect the sympathy and significance, and
 never be the one who acted. The analogy is structural
 (harm routed through a proxy, benefit collected by the
 arranger), not clinical.
+
+Read as competing hypotheses, case-study style, never as a
+label applied to a person:
+
+* Observable conduct: who acted, who was exposed, who
+  collected sympathy or significance, in what sequence.
+* Possible mechanisms: borrowed strength, crisis manufacture,
+  responsibility displacement — each a hypothesis, not a
+  finding.
+* Network effects: how the support herd consolidated, who
+  bore consequences, whether duplicated sources masqueraded
+  as independent ones.
+* Evidence: preserved records with provenance, not retold
+  summaries; supporting and contradicting evidence both kept.
+* Alternative explanations: genuine danger, legitimate
+  advocacy, a real crisis badly handled, ordinary conflict
+  escalated by several parties at once.
+* Confidence limits: motive and internal state stay inferred;
+  risk allocation is the observable part.
+* Explanation vs excuse: explaining a structure does not
+  excuse conduct inside it, for recruiter or collateral.
+
+Boundary, stated plainly: this section is for recognition,
+not use. Do not deliberately dirty water, provoke escalation,
+or engineer legal consequences for anyone. Preserve evidence,
+maintain distance, and let the structure starve for lack of
+collateral.
 
 ### Fish and water
 
@@ -517,12 +545,14 @@ population, not territory, is the aim.
 
 Applied to interpersonal conflict, defensively: the recruiter
 is the fish, the support herd is the water. The counter is
-separation — not attacking the collateral, but dirtying the
-water with the observable structure: *you are taking the
+recognition and separation, not a campaign: do not deliberately
+dirty water, provoke, or engineer consequences (boundary
+above). What separation means in practice is declining the
+collateral role and, where you are already in the conversation,
+naming only the observable structure: *you are taking the
 exposure and the consequences while they remain insulated.*
 Whether the recruiter cares is an inference; who bears the
-risk is observable, and that is the sentence the water needs
-to hear. In this model, doubt in the support population can
+risk is observable. In this model, doubt in the support population can
 isolate the recruiter more reliably than confrontation,
 because confrontation is what the collateral was recruited to
 absorb. Consolidation inside a herd can breed recklessness,
