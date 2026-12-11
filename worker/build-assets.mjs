@@ -2,7 +2,7 @@
 // The Worker serves the site itself; GitHub Pages serves the same
 // files. Analysis runs in the browser either way, so the engine module
 // is part of the asset map too, at the path script.js imports.
-// Run after any index.html / styles.css / script.js change:
+// Run after any index.html / styles.css / script.js / usage.js change:
 //   node worker/build-assets.mjs
 import { readFileSync, writeFileSync } from 'node:fs';
 
@@ -12,6 +12,7 @@ const assets = {
   '/index.html': ['index.html', 'text/html; charset=utf-8'],
   '/styles.css': ['styles.css', 'text/css; charset=utf-8'],
   '/script.js': ['script.js', 'text/javascript; charset=utf-8'],
+  '/usage.js': ['usage.js', 'text/javascript; charset=utf-8'],
   '/worker/src/engine.js': [
     'worker/src/engine.js',
     'text/javascript; charset=utf-8',

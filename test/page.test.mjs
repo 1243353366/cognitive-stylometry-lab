@@ -104,7 +104,11 @@ test('the page promises no storage, so it must not show token controls', () => {
 test('the page says where analysis happens and what leaves the machine', () => {
   assert.match(indexHtml, /Analysis runs in your browser/);
   assert.match(indexHtml, /not uploaded to a server and not logged/);
-  assert.match(scriptJs, /Nothing was uploaded and nothing is stored|nothing was uploaded and nothing was stored/i);
+  assert.match(scriptJs, /nothing was uploaded and no IP address was collected/i);
+  assert.match(indexHtml, /No IP addresses/);
+  assert.match(indexHtml, /USAGE COOKIE/);
+  assert.match(indexHtml, /aggregate usage counts only/);
+  assert.ok(scriptJs.includes("import('./usage.js')"));
 });
 
 // --- the local pipeline produces the documented output --------------
@@ -150,7 +154,7 @@ test('the page and the engine agree on the 200-word message', () => {
 test('canary tag is disclosed boldly before use, local profile opt-in', () => {
   const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
   const script = readFileSync(new URL('../script.js', import.meta.url), 'utf8');
-  assert.match(html, /DISCLOSED CANARY TAG/);
+  assert.match(html, /DISCLOSED CANARY TAG \+ USAGE COOKIE/);
   assert.match(html, /never a person/);
   assert.match(html, /id="localProfileOptIn"/);
   assert.match(html, /id="clearLocalProfileBtn"/);

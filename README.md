@@ -8,7 +8,10 @@ intake and copy-paste export.
 > runs (`worker/src/engine.js`), served as static files by GitHub
 > Pages at
 > <https://1243353366.github.io/cognitive-stylometry-lab/>. Analysis
-> runs **in the browser**: no server, no upload, no storage. The
+> runs **in the browser**: no server, no upload, and no IP
+> addresses collected, stored, or transmitted. The only storage
+> is disclosed on the page: an opt-in local baseline and a
+> counts-only session cookie (see Honesty notes). The
 > analysis is rule-based and template-driven — there is no language
 > model. Python modules (`bridge/`, `corpus/`, `screenshot/`) do the
 > same work locally, and `worker/` is an optional server deployment
@@ -115,6 +118,7 @@ python3 -m http.server 8000
 | `index.html` | Landing page: method, features, audit, interaction system, forensic and stacked-profile sections, evidence intake |
 | `styles.css` | Page styling |
 | `script.js` | 200-word gate, in-browser analysis through the lazily imported engine, export copy, and the stacked profile rendered from `PROFILE_LAYERS` |
+| `usage.js` | Disclosed usage-count session cookie: aggregate counts only (scans, export copies, genre distribution), no IP address, no text, no identifier, no fingerprinting signals; fails open if cookies are blocked |
 | `test/page.test.mjs` | Holds the no-backend arrangement together: the engine must stay browser-loadable, the page must make no network call and show no token controls, and the local pipeline must still produce the seven sections (8 tests) |
 | `bridge/profile.py` | Complementary Python bridge: the same seven-layer stack, observations, and profile-formation rules (stdlib only, no analysis, no diagnosis) |
 | `bridge/__init__.py` | Package marker (imports nothing, so `python3 -m bridge.profile` runs cleanly) |
@@ -228,6 +232,26 @@ similar outwardly while having different mechanisms.
   is never uploaded, so there is nothing to store, retain, or delete.
   The page says so before you submit, and the export is the only copy
   of a result.
+- **No IP addresses, by design.** The tool does not collect, store,
+  or transmit IP addresses: there is no server and the page makes no
+  network calls, so there is nothing to leak. Honestly: the host
+  serving the page necessarily sees a visitor address to serve it,
+  and on reload the counts cookie is sent back to this site's host
+  and may be logged by the host alongside that address; the tool
+  itself collects and aggregates nothing remotely.
+- **Usage cookie, disclosed.** One first-party session cookie
+  (`usage.js`) holds aggregate usage counts only — scans run,
+  exports copied, a count per document genre. No text, no
+  identifier (not even the canary session tag), no fingerprinting
+  signals. Session-scoped on purpose: it resets when the browser
+  session ends (browsers with session restore may restore the
+  session cookie), is path-scoped to this page, `SameSite=Strict`
+  (the cookie is only read client-side, so nothing needs it sent on
+  cross-site navigation), `Secure` on HTTPS, and clears in the same
+  one click as the opt-in local profile. Blocked cookies fail open;
+  the tool works identically. With no server, counts are visible to
+  the user in the export and are never aggregated remotely —
+  monitoring without a collector.
 
 ## Validation
 
@@ -279,8 +303,9 @@ they cannot run pre-commit.
   server deployment kept for anyone who wants stored submissions with
   token retrieval; it is **not currently deployed**, and the live page
   does not call it. See [worker/README.md](worker/README.md).
-- A result cannot be retrieved later, because nothing is stored.
-  Copy the export before leaving the page.
+- A result cannot be retrieved later, because no result is stored.
+  Copy the export before leaving the page. The disclosed session
+  cookie holds usage counts only, never results or text.
 - No CI; validation is the local pre-commit gate above, plus
   live-page checks against the Pages URL.
 - No PDF parsing or OCR upload endpoint; text intake only.

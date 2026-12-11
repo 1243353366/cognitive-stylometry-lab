@@ -57,14 +57,14 @@ repos:
         entry: node --test worker/test/*.mjs
         language: system
         pass_filenames: false
-        files: ^(worker/|index\.html$|script\.js$|styles\.css$)
+        files: ^(worker/|index\.html$|script\.js$|usage\.js$|styles\.css$)
 
       - id: page-tests
         name: page tests (browser-only analysis, no backend)
         entry: node --test test/*.mjs
         language: system
         pass_filenames: false
-        files: ^(test/|index\.html$|script\.js$|styles\.css$|worker/src/engine\.js$)
+        files: ^(test/|index\.html$|script\.js$|usage\.js$|styles\.css$|worker/src/engine\.js$)
   - repo: https://github.com/pre-commit/mirrors-mypy
     rev: v2.4.1
     hooks:

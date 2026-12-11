@@ -60,7 +60,7 @@ export default [
   },
   {
     // Worker backend modules (ES modules, Workers runtime globals).
-    files: ["worker/src/*.js"],
+    files: ["worker/src/*.js", "usage.js"],
     languageOptions: {
       ecmaVersion: 2022,
       sourceType: "module",

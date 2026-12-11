@@ -34,7 +34,9 @@ const countWords = (text, limit = MIN_SAMPLE_WORDS) => {
 // Analysis runs here, in this browser. The rule engine is the same
 // module the optional Worker backend uses (worker/src/engine.js),
 // imported lazily on the first analysis so the page stays light.
-// No text leaves the browser, and nothing is stored.
+// No text leaves the browser. The only storage is disclosed:
+// an opt-in local baseline and a counts-only session cookie
+// (usage.js). No IP address is collected, stored, or transmitted.
 const ENGINE_PATH = './worker/src/engine.js';
 const MODULE_UNAVAILABLE_MESSAGE =
   'The analysis module could not be loaded. Open the GitHub Pages address rather than the file itself, then try again.';
@@ -276,16 +278,32 @@ if (analyzeBtn && statusEl) {
         enforceMinimum: false,
       });
       const explanation = engine.explain(ingested);
+      // Disclosed usage counts (usage.js): session cookie, counts
+      // only, no IP address, no text, no identifier. Blocked
+      // cookies fail open -- the scan is identical either way.
+      const usage = await loadUsage();
+      const usageCounts = usage
+        ? usage.recordScan(
+            document,
+            explanation.writing_profile &&
+              explanation.writing_profile.genre,
+            location,
+          )
+        : null;
       const bodyText =
-        engine.renderText(explanation) + canaryFooter(explanation);
+        engine.renderText(explanation) +
+        canaryFooter(
+          explanation,
+          usage ? usage.formatUsage(usageCounts) : null,
+        );
       showResults(
         bodyText +
           (await provenanceFooter(explanation, submittedText, bodyText)),
       );
       statusEl.textContent =
         localProfileOptIn && localProfileOptIn.checked
-          ? 'Analysis complete. It ran in this browser: nothing was uploaded; pattern counts were remembered on this device only.'
-          : 'Analysis complete. It ran in this browser: nothing was uploaded and nothing was stored.';
+          ? 'Analysis complete. It ran in this browser: nothing was uploaded and no IP address was collected; pattern counts were remembered on this device only, plus disclosed usage counts in a session cookie.'
+          : 'Analysis complete. It ran in this browser: nothing was uploaded and no IP address was collected; only disclosed usage counts were kept, in a session cookie on this device.';
     } catch {
       statusEl.textContent = engineUnavailable
         ? MODULE_UNAVAILABLE_MESSAGE
@@ -304,6 +322,17 @@ if (analyzeBtn && statusEl) {
 // fingerprinting. The local profile is opt-in, browser-storage only,
 // and clearable in one click.
 const LOCAL_PROFILE_KEY = 'csl-local-profile-v1';
+
+// Usage-count cookie module, imported lazily like the engine. Any
+// failure (module unavailable, cookies blocked) fails open: counts
+// are simply not kept and the tool works identically.
+let usagePromise = null;
+const loadUsage = () => {
+  if (!usagePromise) {
+    usagePromise = import('./usage.js').catch(() => null);
+  }
+  return usagePromise;
+};
 const localProfileOptIn = document.getElementById('localProfileOptIn');
 const clearLocalProfileBtn = document.getElementById('clearLocalProfileBtn');
 const localProfileStatus = document.getElementById('localProfileStatus');
@@ -327,16 +356,22 @@ const readLocalProfile = () => {
 };
 
 if (clearLocalProfileBtn) {
-  clearLocalProfileBtn.addEventListener('click', () => {
+  clearLocalProfileBtn.addEventListener('click', async () => {
     try {
       localStorage.removeItem(LOCAL_PROFILE_KEY);
     } catch {
       // Storage blocked: nothing was stored either.
     }
+    // One click clears the usage cookie together with the baseline.
+    const usage = await loadUsage();
+    const cookieCleared = usage
+      ? usage.clearUsage(document, location)
+      : false;
     if (localProfileOptIn) localProfileOptIn.checked = false;
     if (localProfileStatus) {
-      localProfileStatus.textContent =
-        'Local profile cleared. Nothing was ever uploaded.';
+      localProfileStatus.textContent = cookieCleared
+        ? 'Local profile and usage-count cookie cleared. Nothing was ever uploaded, and no IP address was ever collected.'
+        : 'Local profile cleared. Nothing was ever uploaded, and no IP address was ever collected.';
     }
   });
 }
@@ -381,8 +416,9 @@ const provenanceFooter = async (explanation, submittedText, bodyText) => {
     '  source calibration: pass 2, accuracy 0.650, synthetic',
     `  input sha256: ${inputHash}`,
     `  report body sha256: ${bodyHash}`,
-    '  retention: nothing stored server-side; opt-in local ' +
-      'baseline only, on this device, clearable on the page.',
+    '  retention: nothing stored server-side and no IP address ' +
+      'collected; opt-in local baseline and disclosed counts-only ' +
+      'session cookie only, on this device, clearable on the page.',
     '  Verify a shared copy by re-running the exact original ' +
       'text, unchanged, and comparing both hashes; a changed ' +
       'input hash means a substituted input, a changed body ' +
@@ -390,7 +426,7 @@ const provenanceFooter = async (explanation, submittedText, bodyText) => {
   ].join('\n');
 };
 
-const canaryFooter = (explanation) => {
+const canaryFooter = (explanation, usageLine) => {
   const tag = canaryTag();
   const lines = [
     '',
@@ -400,6 +436,7 @@ const canaryFooter = (explanation) => {
       'nothing was sent anywhere. If this report is shared, the ' +
       'tag shows which scan it came from.',
   ];
+  if (usageLine) lines.push(usageLine);
   if (localProfileOptIn && localProfileOptIn.checked) {
     const profile = explanation.writing_profile || {};
     const entry = {
@@ -472,6 +509,8 @@ if (copyExportBtn && exportTextEl) {
     try {
       await navigator.clipboard.writeText(exportTextEl.value);
       if (resultsStatus) resultsStatus.textContent = 'Export copied.';
+      const usage = await loadUsage();
+      if (usage) usage.recordCopy(document, location);
     } catch {
       exportTextEl.select();
       if (resultsStatus) {

@@ -224,6 +224,7 @@ test('site assets served and fresh against repo files', async () => {
     ['/', 'index.html'],
     ['/styles.css', 'styles.css'],
     ['/script.js', 'script.js'],
+    ['/usage.js', 'usage.js'],
   ]) {
     assert.equal(
       ASSETS[path].content,

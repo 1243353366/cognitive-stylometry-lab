@@ -535,8 +535,8 @@
               Minimum sample: 200 words — this method is meant for more than a couple of sentences. Recommended: 20–50 pages, 2–5 documents, or a transcript with timeline context and surrounding conversation.
             </div>
 
-            <div class="canary-badge" aria-label="Disclosed canary tag disclosure">
-              <strong><span role="img" aria-label="canary">🐤</span> DISCLOSED CANARY TAG</strong>
+            <div class="canary-badge" aria-label="Disclosed canary tag and usage cookie disclosure">
+              <strong><span role="img" aria-label="canary">🐤</span> DISCLOSED CANARY TAG + USAGE COOKIE — NO IP ADDRESSES</strong>
               <p>
                 Every export carries a <strong>visible session tag</strong>
                 (like <code>CANARY-1a2b3c4d</code>) so a shared or leaked
@@ -550,6 +550,28 @@
                 verified and tampering or retelling drift detected.
                 Provenance yes; manipulation no.
               </p>
+              <p>
+                <strong>Usage cookie, disclosed:</strong> this page keeps
+                one first-party <strong>session cookie</strong> with
+                <strong>aggregate usage counts only</strong> — scans run,
+                exports copied, and a count per document genre. No text,
+                no identifier, no fingerprinting signals. It resets when
+                the browser session ends (browsers with session restore
+                may restore the session cookie) and clears with the
+                button below. If cookies are blocked, the tool works
+                identically.
+              </p>
+              <p>
+                <strong>No IP addresses:</strong> this tool does not
+                collect, store, or transmit your IP address. There is no
+                server and the page makes no network calls, so there is
+                nothing to leak — a design refusal, not a policy promise.
+                Honestly: the host serving this page necessarily sees
+                your visitor address to serve it, and on reload the
+                counts cookie is sent back to this site's host and may
+                be logged by the host alongside that address; the tool
+                itself collects and aggregates nothing remotely.
+              </p>
               <label class="canary-optin">
                 <input type="checkbox" id="localProfileOptIn">
                 Remember my scan patterns on this device only, so repeat
@@ -557,12 +579,12 @@
                 this browser, never uploaded, clearable below.
               </label>
               <button type="button" class="btn canary-clear" id="clearLocalProfileBtn">
-                Clear my local profile
+                Clear my local profile + usage cookie
               </button>
               <p class="sample-count" id="localProfileStatus" role="status" aria-live="polite"></p>
             </div>
             <div class="note-box">
-              Analysis runs in your browser, on your machine. Your text is not uploaded to a server and not logged: nothing leaves this page. The only storage is the opt-in local profile above, on this device, clearable in one click. Copy the export if you want a record of the result.
+              Analysis runs in your browser, on your machine. Your text is not uploaded to a server and not logged, and your IP address is not collected: nothing leaves this page. The only storage is the opt-in local profile and the disclosed counts-only session cookie above, on this device, clearable in one click. Copy the export if you want a record of the result.
             </div>
           </div>
 
@@ -605,10 +627,12 @@
         <div class="results-box" id="resultsBox" hidden>
           <h3>Your analysis</h3>
           <p class="privacy-note">
-            This ran in your browser. Nothing was uploaded, so there is
-            no submission to retrieve later. If you opted in above, scan
-            pattern counts (not your text) are remembered on this device
-            only. Copy the export if you want to keep the result.
+            This ran in your browser. Nothing was uploaded and no IP
+            address was collected, so there is no submission to retrieve
+            later. Disclosed usage counts (not your text) are kept in a
+            session cookie on this device; if you opted in above, scan
+            pattern counts are remembered locally too. Copy the export
+            if you want to keep the result.
           </p>
           <label class="sample-label" for="exportText">Copy-paste export (original + summary + seven sections)</label>
           <textarea id="exportText" rows="14" readonly></textarea>
