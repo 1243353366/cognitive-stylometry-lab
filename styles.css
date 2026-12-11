@@ -68,6 +68,9 @@ textarea {
 }
 
 .skip-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
   position: absolute;
   left: 16px;
   top: 12px;
@@ -98,6 +101,26 @@ main:focus {
   outline: none;
 }
 
+/* Programmatic-focus targets (error, results, status) get a visible
+   outline so keyboard and screen-reader users can see where focus
+   landed; main is the exception above (skip-link target). */
+.sample-error:focus,
+.results-box:focus,
+.status:focus {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+}
+
+/* Inline links in prose must not rely on colour alone: the global
+   rule removes underlines, so restore them (and a distinct colour)
+   where a link sits inside a paragraph. */
+.section-head p a,
+.upload-copy p a {
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -124,7 +147,7 @@ main:focus {
   top: 0;
   z-index: 10;
   backdrop-filter: blur(12px);
-  background: rgb(7 17 29 / 65%);
+  background: rgb(7 17 29 / 92%);
   border-bottom: 1px solid rgb(162 195 232 / 8%);
 }
 
@@ -171,6 +194,8 @@ main:focus {
 .nav a {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
+  min-width: 2.75rem;
   min-height: 2.75rem;
   padding: 0.5rem 0.25rem;
 }
@@ -584,9 +609,10 @@ main:focus {
 }
 
 .dropzone {
+  position: relative;
   display: block;
   padding: 28px;
-  border: 1.5px dashed rgb(123 216 255 / 40%);
+  border: 1.5px dashed rgb(123 216 255 / 50%);
   border-radius: var(--radius);
   background: rgb(123 216 255 / 4%);
   text-align: center;
@@ -669,12 +695,17 @@ main:focus {
 .results-box textarea {
   width: 100%;
   padding: 14px;
-  border: 1px solid var(--border);
+  border: 1px solid rgb(123 216 255 / 50%);
   border-radius: 14px;
   background: rgb(7 17 29 / 70%);
   color: var(--text);
   line-height: 1.6;
   resize: vertical;
+}
+
+textarea::placeholder {
+  color: var(--muted);
+  opacity: 1;
 }
 
 .sample-hint,
@@ -744,7 +775,7 @@ main:focus {
   min-height: 2.75rem;
   margin-bottom: 16px;
   padding: 0.7rem 0.9rem;
-  border: 1px solid var(--border);
+  border: 1px solid rgb(123 216 255 / 50%);
   border-radius: 12px;
   background: rgb(7 17 29 / 70%);
   color: var(--text);
@@ -857,7 +888,9 @@ main:focus {
 }
 .canary-badge strong { letter-spacing: 0.02em; }
 .canary-badge code { font-weight: 700; }
-.canary-optin { display: block; margin: 0.6rem 0; cursor: pointer; }
+.canary-optin { display: block; min-height: 2.75rem; margin: 0.6rem 0; padding-block: 0.35rem; cursor: pointer; }
+.canary-optin input[type="checkbox"] { width: 1.25rem; height: 1.25rem; vertical-align: -0.3rem; }
+.canary-badge :focus-visible { outline-color: #7a5c00; }
 .canary-clear { margin-top: 0.3rem; }
 @media (prefers-color-scheme: dark) {
   .canary-badge { background: #3a2f05; color: #ffe9a8; border-color: #ffd23f; }
@@ -868,4 +901,5 @@ main:focus {
 @media (prefers-color-scheme: dark) {
   .canary-badge .canary-clear { color: #ffe9a8; background: #57450a; border-color: #ffd23f; }
   .canary-badge .sample-count { color: #ffe9a8; }
+  .canary-badge :focus-visible { outline-color: var(--primary); }
 }

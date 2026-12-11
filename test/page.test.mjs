@@ -162,3 +162,28 @@ test('canary tag is disclosed boldly before use, local profile opt-in', () => {
   assert.match(script, /CANARY-/);
   assert.doesNotMatch(script, /fetch\(|sendBeacon|XMLHttpRequest/);
 });
+
+test('accessibility floor: named canary, hidden decoration, focus, targets', () => {
+  const styles = read('styles.css');
+  // A named generic div is ignored by assistive tech; role="note"
+  // makes the disclosure label real.
+  assert.match(indexHtml, /class="canary-badge" role="note" aria-label=/);
+  // Decorative feature glyphs must not be announced.
+  assert.equal((indexHtml.match(/class="icon" aria-hidden="true"/g) || []).length, 4);
+  // Skip link present and first; targets and focus stay at the floor.
+  assert.match(indexHtml, /<a class="skip-link" href="#main">/);
+  assert.match(styles, /\.nav a \{[^}]*min-width: 2\.75rem;[^}]*min-height: 2\.75rem;/s);
+  assert.match(styles, /\.btn \{[^}]*min-height: 2\.75rem;/s);
+  assert.match(styles, /@media \(prefers-reduced-motion: reduce\)/);
+  // Focus outline on the light canary badge was 1.50:1 in --primary;
+  // the badge overrides it, and restores it in dark scheme.
+  assert.match(styles, /\.canary-badge :focus-visible \{ outline-color: #7a5c00; \}/);
+  // Sticky header near-opaque so nav text keeps contrast over the
+  // light canary badge scrolling underneath (3.28:1 at 65%).
+  assert.match(styles, /\.site-header \{[^}]*background: rgb\(7 17 29 \/ 92%\);/s);
+  // Inline prose links underlined, placeholder coloured explicitly,
+  // dropzone anchors its absolutely-positioned file input.
+  assert.match(styles, /\.section-head p a,[^}]*text-decoration: underline;/s);
+  assert.match(styles, /textarea::placeholder \{\s*color: var\(--muted\);/);
+  assert.match(styles, /\.dropzone \{\s*position: relative;/);
+});
