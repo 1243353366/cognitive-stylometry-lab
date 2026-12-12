@@ -535,8 +535,10 @@ collateral.
 
 ### Fish and water
 
-Mao, *On Guerrilla Warfare* (1937), ch. 6: the people may be
-likened to water, the troops to the fish who inhabit it.
+Griffith's translation of *On Guerrilla Warfare*, ch. 6
+(1938 collective Yan'an text conventionally attributed to
+Mao; see `grievance-stalking.md` §8.1): the people may
+be likened to water, the troops to the fish who inhabit it.
 Galula, *Counterinsurgency Warfare: Theory and Practice*
 (1964): victory is destruction of the insurgent's forces plus
 the permanent isolation of the insurgent from the population,
@@ -552,10 +554,12 @@ collateral role and, where you are already in the conversation,
 naming only the observable structure: *you are taking the
 exposure and the consequences while they remain insulated.*
 Whether the recruiter cares is an inference; who bears the
-risk is observable. In this model, doubt in the support population can
-isolate the recruiter more reliably than confrontation,
-because confrontation is what the collateral was recruited to
-absorb. Consolidation inside a herd can breed recklessness,
+risk is observable. Hypothesis, unverified: doubt in the
+support population may isolate a recruiter more reliably than
+confrontation, because confrontation is what collateral was
+recruited to absorb. That is not a licence to contact recruited
+people to turn them, seed doubt, or run a counter-campaign —
+recognition and separation only. Consolidation inside a herd can breed recklessness,
 and legal consequences often land first on the collateral —
 though they can reach a recruiter too, depending on
 jurisdiction and facts.
@@ -568,9 +572,10 @@ borrowed strength instead of owned action. That reading is a
 position in a conflict system, not a trait or a diagnosis of
 any person who stalks, and competing explanations (fixation,
 grievance, disorder, ordinary conflict escalated) remain open
-in any individual case. As principle: pity fits the structure
-better than anger, because anger is the exposure the structure
-was built to harvest, and pity declines to supply it.
+in any individual case. Whether pity or anger is the right frame
+for it is, in the author's words, unsettled — "Maybe the frame
+is pity. Not anger. Idk" — an open question, not a settled
+stance (see `grievance-stalking.md`).
 
 ### Extraction candidates, interpretation cautious
 
