@@ -14,8 +14,9 @@
 > score under any name. Genre comes before inference. Claims
 > sort into observed / reported / uncertain. A character mirror
 > is not a confession (see `docs/fiction-myth-medium.md`).
-> The author's personal verdict below is a verdict on a
-> *method*, not a diagnosis or verdict on any person.
+> The author's personal verdict on this is his own and is
+> recorded as his. This lab itself issues no verdicts and
+> diagnoses nobody.
 >
 > Crisis rule unchanged: in the US, 988 for crisis support,
 > 911 in immediate danger. A person in crisis needs human
@@ -376,11 +377,11 @@ That combination is a hypothesis about structure, readable
 only from observable conduct (sequence, exposure, who
 collects), never from presumed motive.
 
-Author's personal verdict on the method (his, recorded as
-his): pity fits the structure better than anger, because
-anger is the exposure the structure was built to harvest,
-and pity declines to supply it. That is a stance toward a
-method. It diagnoses nobody and acquits nobody.
+Author's personal verdict on this is his own and is recorded
+as his; this lab itself issues no verdicts and diagnoses
+nobody. Whether pity or anger is the right frame for it is,
+in his words, unsettled — "Maybe the frame is pity. Not
+anger. Idk" — an open question, not a settled stance.
 
 ## 9. Writing angle: what this lab can and cannot see
 
