@@ -122,6 +122,15 @@ output before any psychology does.
 5. **Useful, permitted output:** what was said, known, inferred,
    unknown — including naming displacement itself. No mapping
    fictional statements to supposed direct equivalents.
+6. **Mechanical shadow, counted not interpreted.** The
+   stylometry layer (`docs/stylometry-action-pronouns.md`) counts
+   third-person-action segments — third-person pronoun co-occurring
+   with an action verb, no first-person pronoun; co-occurrence
+   only, not actor identification — as observed textual
+   positioning. Consistent with fictional framing, equally
+   consistent with ordinary narrative about other people and
+   with emotion regulation. Counts attached make the
+   no-confession guardrail more necessary, not less.
 
 ## 5. Open questions
 

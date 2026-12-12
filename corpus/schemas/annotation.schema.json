@@ -10,6 +10,8 @@
       "enum": [
         "part_of_speech",
         "verb_semantics",
+        "verb_abstraction",
+        "pronoun_reference",
         "agency",
         "tense_aspect",
         "modality",

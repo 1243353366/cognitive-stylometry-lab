@@ -131,6 +131,7 @@ python3 -m http.server 8000
 | `docs/ai-detection-vs-ai-stylometry.md` | AI-generated text detection vs. AI linguistic fingerprint analysis — Pangram baseline, feature families, three-layer research design (the source called it two-layer; it lists three), and both research questions (model identity and model contribution) |
 | `docs/emotional-forensics.md` | Emotional and Affective Linguistic Forensics (EALF) — observable emotional expression, change from baseline, distinct emotional states, and why it is not diagnosis |
 | `docs/fiction-myth-medium.md` | Fiction and myth as a medium for uncomfortable topics — adjacent research, competing explanations ordinary-first, no confession/diagnosis score, genre proposal not implemented |
+| `docs/stylometry-action-pronouns.md` | Action verbs + pronoun distancing layer — observed counts/shares only, no distancing score, synthetic misuse extremes as warnings, directive genre not assessed |
 | `docs/document-genre-layer.md` | Layer 0 — document genre classification, the eight genres and their families, the gates that follow from the reading, mixed-document detection by block, and what the rule set cannot do |
 | `docs/stacked-profile.md` | Stacking the layers into a profile — how the seven layers combine, with profile-formation rules and where they must not collapse |
 | `docs/neuropsych-patterns.md` | Neuropsychological and Personality-Associated Linguistic Variation — pattern-matching across NPD, BPD, autism, and ADHD as population-associated patterns, with differential interpretation, never a diagnosis |

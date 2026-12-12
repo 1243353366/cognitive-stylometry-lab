@@ -654,6 +654,37 @@ const VERB_CATEGORIES = {
   epistemic: ['learned', 'discovered', 'heard'],
 };
 
+// Verb abstraction after Semin & Fiedler's linguistic category
+// model; disclosed heuristic mapping, not validated LCM coding.
+// Pronoun reference is observed textual positioning only: a low
+// first-person-singular share is not a deception/trauma/diagnosis
+// reading. See docs/stylometry-action-pronouns.md.
+const VERB_ABSTRACTION = {
+  descriptive_action: ['physical_action', 'movement'],
+  interpretive_action: ['communication', 'causation', 'intentionality'],
+  state: ['mental_state', 'perception', 'epistemic'],
+};
+
+const PRONOUN_CLASSES = {
+  first_person_singular: [
+    'i', 'me', 'my', 'mine', 'myself', "i'm", "i've", "i'll", "i'd",
+  ],
+  first_person_plural: [
+    'we', 'us', 'our', 'ours', 'ourselves',
+    "we're", "we've", "we'll", "we'd", "let's",
+  ],
+  second_person: [
+    'you', 'your', 'yours', 'yourself', 'yourselves',
+    "you're", "you've", "you'll", "you'd", "y'all",
+  ],
+  third_person: [
+    'he', 'she', 'they', 'him', 'her', 'them', 'his', 'hers',
+    'their', 'theirs', 'himself', 'herself', 'themselves', 'themself',
+    "he's", "she's", "they're", "they've", "they'll", "they'd",
+  ],
+  impersonal: ['it', 'its', 'itself', "it's", 'one', 'oneself'],
+};
+
 const MODALITY_MARKERS = {
   certain: ['definitely', 'certainly', 'clearly'],
   possible: ['probably', 'maybe', 'possibly', 'might', 'could'],
@@ -726,7 +757,9 @@ function agency(segment) {
 }
 
 function stylometry(segment) {
-  const words = (segment.match(WORD) || []).map((w) => w.toLowerCase());
+  const words = (segment.replace(/\u2019/g, "'").match(WORD) || [])
+    .map((w) => w.toLowerCase().replace(/^'+|'+$/g, ''))
+    .filter(Boolean);
   if (!words.length) return [];
   const ttr = new Set(words).size / words.length;
   const fnShare =
@@ -750,7 +783,9 @@ function stylometry(segment) {
 
 export function annotateSegment(segment) {
   const annotations = [];
-  const words = segment.match(WORD) || [];
+  const words = (segment.replace(/\u2019/g, "'").match(WORD) || [])
+    .map((w) => w.replace(/^'+|'+$/g, ''))
+    .filter(Boolean);
   const verbWords = new Set(
     Object.values(VERB_CATEGORIES).flat().map((w) => w.toLowerCase()),
   );
@@ -770,6 +805,23 @@ export function annotateSegment(segment) {
   for (const word of words) {
     for (const category of verbCategories(word, segment)) {
       push('verb_semantics', `${category}:${word.toLowerCase()}`);
+    }
+  }
+  for (const word of words) {
+    const lower = word.toLowerCase();
+    const cats = verbCategories(word, segment);
+    for (const [level, categories] of Object.entries(VERB_ABSTRACTION)) {
+      if (categories.some((c) => cats.includes(c))) {
+        push('verb_abstraction', `${level}:${lower}`);
+      }
+    }
+  }
+  for (const word of words) {
+    const lower = word.toLowerCase();
+    for (const [pronounClass, forms] of Object.entries(PRONOUN_CLASSES)) {
+      if (forms.includes(lower)) {
+        push('pronoun_reference', `${pronounClass}:${lower}`);
+      }
     }
   }
   for (const label of agency(segment)) push('agency', label);
@@ -1478,6 +1530,134 @@ const PROFILE_NOTE =
   'suppresses a reading, that layer is listed as not assessed ' +
   'rather than scored.';
 
+const PRONOUN_CLASS_NAMES = [
+  'first_person_singular', 'first_person_plural', 'second_person',
+  'third_person', 'impersonal',
+];
+const VERB_CATEGORY_NAMES = [
+  'physical_action', 'communication', 'mental_state', 'causation',
+  'movement', 'intentionality', 'perception', 'epistemic',
+];
+const ABSTRACTION_LEVEL_NAMES = [
+  'descriptive_action', 'interpretive_action', 'state',
+];
+
+function annotationCounts(segment, category) {
+  const counts = {};
+  const annotations = segment.annotations || [];
+  if (!Array.isArray(annotations)) return counts;
+  for (const ann of annotations) {
+    if (
+      ann && typeof ann === 'object' &&
+      ann.category === category &&
+      typeof ann.value === 'string' && ann.value.includes(':')
+    ) {
+      const prefix = ann.value.split(':')[0];
+      counts[prefix] = (counts[prefix] || 0) + 1;
+    }
+  }
+  return counts;
+}
+
+function shareRound4(count, total) {
+  // Integer half-even rounding, matching Python exactly on ties.
+  const numerator = count * 10000;
+  let quotient = Math.floor(numerator / total);
+  const remainder = numerator - quotient * total;
+  if (
+    2 * remainder > total ||
+    (2 * remainder === total && quotient % 2 === 1)
+  ) {
+    quotient += 1;
+  }
+  return quotient / 10000;
+}
+
+function stylometryLayer(prose, directiveFamily) {
+  if (directiveFamily) {
+    return {
+      status: 'not_assessed',
+      genre_gate: 'suppressed_directive',
+      observed: null,
+      inferred: [],
+      unknown: [
+        'Pronoun and action-verb distribution: not assessed ' +
+          '\u2014 directive genre, where omitted actors are the ' +
+          'convention of the form.',
+      ],
+    };
+  }
+  const pronouns = Object.fromEntries(
+    PRONOUN_CLASS_NAMES.map((n) => [n, 0]),
+  );
+  const verbs = Object.fromEntries(VERB_CATEGORY_NAMES.map((n) => [n, 0]));
+  const abstraction = Object.fromEntries(
+    ABSTRACTION_LEVEL_NAMES.map((n) => [n, 0]),
+  );
+  let displaced = 0;
+  let experiencer = 0;
+  for (const segment of prose) {
+    const segPronouns = annotationCounts(segment, 'pronoun_reference');
+    for (const name of PRONOUN_CLASS_NAMES) {
+      pronouns[name] += segPronouns[name] || 0;
+    }
+    const segVerbs = annotationCounts(segment, 'verb_semantics');
+    for (const name of VERB_CATEGORY_NAMES) verbs[name] += segVerbs[name] || 0;
+    const segAbs = annotationCounts(segment, 'verb_abstraction');
+    for (const name of ABSTRACTION_LEVEL_NAMES) {
+      abstraction[name] += segAbs[name] || 0;
+    }
+    const action =
+      (segAbs.descriptive_action || 0) + (segAbs.interpretive_action || 0);
+    const firstPerson =
+      (segPronouns.first_person_singular || 0) +
+      (segPronouns.first_person_plural || 0);
+    if ((segPronouns.third_person || 0) && action && !firstPerson) {
+      displaced += 1;
+    }
+    if (values(segment, 'agency').includes('experiencer')) experiencer += 1;
+  }
+  const totalPronouns = Object.values(pronouns).reduce((a, b) => a + b, 0);
+  const share = (name) =>
+    totalPronouns ? shareRound4(pronouns[name], totalPronouns) : null;
+  return {
+    status: 'assessed',
+    genre_gate: 'applied',
+    observed: {
+      prose_segments: prose.length,
+      pronoun_counts: pronouns,
+      pronoun_total: totalPronouns,
+      first_person_singular_share_of_pronouns: share(
+        'first_person_singular',
+      ),
+      third_person_share_of_pronouns: share('third_person'),
+      action_verb_counts: verbs,
+      verb_abstraction_counts: abstraction,
+      third_person_action_segments: displaced,
+      first_person_experiencer_segments: experiencer,
+    },
+    inferred: [
+      'Pronoun distribution and verb abstraction describe how ' +
+        'the text positions actors and actions. Competing ' +
+        'explanations, ordinary first: genre convention and ' +
+        'audience; fictional or mythic framing, where action is ' +
+        'displaced into character (see ' +
+        'docs/fiction-myth-medium.md); emotion regulation, ' +
+        'where reduced first-person language is associated in ' +
+        'experiments with successful regulation; ordinary focus ' +
+        'on other people; and only among others, distancing ' +
+        'from the account. No explanation is selected.',
+    ],
+    unknown: [
+      'Whether any distribution reflects deception, trauma, ' +
+        'diagnosis, sincerity, or credibility: unknown, and not ' +
+        'estimated. Within-person comparison under comparable ' +
+        'genre and audience would be needed before a shift ' +
+        'means anything at all.',
+    ],
+  };
+}
+
 function writingProfile(ingested) {
   const segments = segmentsOf(ingested).filter(
     (s) => s && typeof s === 'object',
@@ -1594,6 +1774,7 @@ function writingProfile(ingested) {
     strengths,
     weaknesses,
     not_assessed: notAssessed,
+    stylometry_layer: stylometryLayer(prose, directiveFamily),
   };
 }
 
@@ -1758,6 +1939,36 @@ export function renderText(explanation) {
     for (const item of profile.weaknesses || []) lines.push(`    - ${item}`);
     for (const item of profile.not_assessed || []) {
       lines.push(`  Not assessed: ${item}`);
+    }
+    const layer = profile.stylometry_layer || {};
+    if (Object.keys(layer).length) {
+      lines.push('  Stylometry layer (action verbs, pronouns):');
+      const observed = layer.observed;
+      if (observed) {
+        const abs = observed.verb_abstraction_counts;
+        const pyFloat = (v) =>
+          v === null ? 'None' : Number.isInteger(v) ? `${v}.0` : `${v}`;
+        lines.push(
+          '    Observed: ' +
+            `${observed.pronoun_total} pronouns ` +
+            '(first-person singular share ' +
+            `${pyFloat(observed.first_person_singular_share_of_pronouns)}, ` +
+            'third-person share ' +
+            `${pyFloat(observed.third_person_share_of_pronouns)}); ` +
+            'third-person-action segments ' +
+            `${observed.third_person_action_segments} of ` +
+            `${observed.prose_segments}; verb abstraction ` +
+            `{'descriptive_action': ${abs.descriptive_action}, ` +
+            `'interpretive_action': ${abs.interpretive_action}, ` +
+            `'state': ${abs.state}}.`,
+        );
+      }
+      for (const item of layer.inferred || []) {
+        lines.push(`    Inferred: ${item}`);
+      }
+      for (const item of layer.unknown || []) {
+        lines.push(`    Unknown: ${item}`);
+      }
     }
     lines.push('');
   }

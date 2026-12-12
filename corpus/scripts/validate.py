@@ -28,7 +28,8 @@ from .normalize import normalize
 _FALLBACK_DOCUMENT_TYPES = {"baseline", "first_account", "retelling", "transformation", "other"}
 _FALLBACK_SOURCE_CATEGORIES = {"firsthand", "hearsay", "inference", "mixed", "unknown"}
 _FALLBACK_ANNOTATION_CATEGORIES = {
-    "verb_semantics", "agency", "tense_aspect", "modality",
+    "verb_semantics", "verb_abstraction", "pronoun_reference",
+    "agency", "tense_aspect", "modality",
     "source_attribution", "evidential_status", "narrative_structure",
     "stylometry", "transformation", "part_of_speech",
     "clause_mood", "directive_verb", "structure",

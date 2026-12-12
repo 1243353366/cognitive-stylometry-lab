@@ -6,9 +6,17 @@ labels what it finds. Every annotation it emits is marked
 annotator_id="rule-based-demo" and confidence="low".
 
 Layers (kept separate, joinable at analysis time):
-  verb_semantics, agency, tense_aspect, modality, source_attribution,
-  part_of_speech, stylometry, evidential_status, clause_mood,
-  directive_verb, structure
+  verb_semantics, verb_abstraction, pronoun_reference, agency,
+  tense_aspect, modality, source_attribution, part_of_speech,
+  stylometry, evidential_status, clause_mood, directive_verb,
+  structure
+
+Pronoun reference and verb abstraction are observed textual
+positioning only. A low first-person-singular share is not a
+deception, trauma, diagnosis, or credibility reading: the same
+distribution is produced by genre convention, fictional framing,
+emotion regulation, audience, and ordinary narrative focus on
+other people. See docs/stylometry-action-pronouns.md.
 
 clause_mood exists because imperatives are actions. A parser that only
 looks for subject-verb-object reports "no action verb observed" for
@@ -47,6 +55,42 @@ VERB_CATEGORIES = {
 # in "I heard that he took the phone". This demo uses the simplest
 # disambiguation: "heard that" -> epistemic, bare "heard" -> perception.
 _EPISTEMIC_HEARD = re.compile(r"\bheard that\b", re.IGNORECASE)
+
+# Verb abstraction, after Semin & Fiedler's linguistic category
+# model (descriptive action verbs < interpretive action verbs <
+# state verbs < adjectives). This is a disclosed heuristic mapping
+# of the verb lists above onto the first three levels, not a
+# validated LCM coding: adjectives are not coded, and a verb's
+# level in context can differ from its list membership.
+VERB_ABSTRACTION = {
+    "descriptive_action": {"physical_action", "movement"},
+    "interpretive_action": {"communication", "causation", "intentionality"},
+    "state": {"mental_state", "perception", "epistemic"},
+}
+
+# Pronoun reference classes. "her" is counted third-person whether
+# object or possessive; dummy "it" is impersonal, not a person.
+# Contractions keep their pronoun ("i'm" is first-person singular).
+PRONOUN_CLASSES = {
+    "first_person_singular": {
+        "i", "me", "my", "mine", "myself",
+        "i'm", "i've", "i'll", "i'd",
+    },
+    "first_person_plural": {
+        "we", "us", "our", "ours", "ourselves",
+        "we're", "we've", "we'll", "we'd", "let's",
+    },
+    "second_person": {
+        "you", "your", "yours", "yourself", "yourselves",
+        "you're", "you've", "you'll", "you'd", "y'all",
+    },
+    "third_person": {
+        "he", "she", "they", "him", "her", "them", "his", "hers",
+        "their", "theirs", "himself", "herself", "themselves", "themself",
+        "he's", "she's", "they're", "they've", "they'll", "they'd",
+    },
+    "impersonal": {"it", "its", "itself", "it's", "one", "oneself"},
+}
 
 MODALITY_MARKERS = {
     # "deliberately" is intent, not certainty — it belongs to the
@@ -145,7 +189,8 @@ def _stylometry(segment):
     Type-token ratio and function-word share. These are measurements,
     not labels — they describe the text, they do not classify it.
     """
-    words = [w.lower() for w in _WORD.findall(segment)]
+    words = [w.lower().strip("'") for w in _WORD.findall(segment.replace("\u2019", "'"))]
+    words = [w for w in words if w]
     if not words:
         return []
     ttr = len(set(words)) / len(words)
@@ -163,7 +208,8 @@ def annotate_segment(segment):
     Source attribution and evidential status are separate layers:
     a firsthand-source claim is NOT automatically corroborated.
 
-    Layers emitted here: verb_semantics, agency, tense_aspect,
+    Layers emitted here: verb_semantics, verb_abstraction,
+    pronoun_reference, agency, tense_aspect,
     modality, source_attribution, part_of_speech, stylometry,
     evidential_status (always "unavailable"), plus structure:heading
     for a heading line, and clause_mood plus directive_verb when the
@@ -173,7 +219,8 @@ def annotate_segment(segment):
     data (transformation), not segment rules.
     """
     annotations = []
-    words = _WORD.findall(segment)
+    words = [w.strip("'") for w in _WORD.findall(segment.replace("\u2019", "'"))]
+    words = [w for w in words if w]
 
     # part_of_speech: heuristic only — a word in the verb lists is
     # tagged VERB. spaCy, when wired in, should replace this.
@@ -195,6 +242,27 @@ def annotate_segment(segment):
                 "annotator_id": "rule-based-demo",
                 "confidence": "low",
             })
+
+    for word in words:
+        lower = word.lower()
+        for level, categories in VERB_ABSTRACTION.items():
+            if categories & set(_verb_categories(word, segment)):
+                annotations.append({
+                    "category": "verb_abstraction",
+                    "value": f"{level}:{lower}",
+                    "annotator_id": "rule-based-demo",
+                    "confidence": "low",
+                })
+    for word in words:
+        lower = word.lower()
+        for pronoun_class, forms in PRONOUN_CLASSES.items():
+            if lower in forms:
+                annotations.append({
+                    "category": "pronoun_reference",
+                    "value": f"{pronoun_class}:{lower}",
+                    "annotator_id": "rule-based-demo",
+                    "confidence": "low",
+                })
 
     for label in _agency(segment):
         annotations.append({

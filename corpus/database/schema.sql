@@ -67,12 +67,14 @@ CREATE TABLE IF NOT EXISTS segments (
 CREATE TABLE IF NOT EXISTS annotations (
     annotation_id TEXT PRIMARY KEY,
     segment_id TEXT NOT NULL REFERENCES segments (segment_id),
-    -- Enforced against the codebook's ten layers, so the database
+    -- Enforced against the codebook layers, so the database
     -- rejects an off-codebook category instead of silently storing it.
     category TEXT NOT NULL CHECK (category IN (
         'part_of_speech', 'verb_semantics', 'agency', 'tense_aspect',
         'modality', 'source_attribution', 'evidential_status',
-        'narrative_structure', 'stylometry', 'transformation'
+        'narrative_structure', 'stylometry', 'transformation',
+        'clause_mood', 'directive_verb', 'structure',
+        'verb_abstraction', 'pronoun_reference'
     )),
     value TEXT NOT NULL,
     annotator_id TEXT NOT NULL DEFAULT 'rule-based-demo',

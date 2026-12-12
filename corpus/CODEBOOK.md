@@ -21,6 +21,22 @@ is not automatically independently corroborated.
 A verb can sit in more than one category by design. Classify by
 function in context, not by word form alone.
 
+## Verb abstraction
+
+Heuristic mapping of verb-semantics categories onto Semin &
+Fiedler's linguistic category model levels: descriptive_action
+(physical_action, movement), interpretive_action (communication,
+causation, intentionality), state (mental_state, perception,
+epistemic). Not validated LCM coding; adjectives not coded.
+
+## Pronoun reference
+
+Each pronoun token by class: first_person_singular,
+first_person_plural, second_person, third_person, impersonal.
+Observed textual positioning only — never a deception, trauma,
+diagnosis, or credibility reading. See
+docs/stylometry-action-pronouns.md.
+
 ## Agency
 
 | Value | Definition |

@@ -347,6 +347,138 @@ PROFILE_NOTE = (
 )
 
 
+_PRONOUN_CLASSES = (
+    "first_person_singular", "first_person_plural", "second_person",
+    "third_person", "impersonal",
+)
+_VERB_CATEGORIES = (
+    "physical_action", "communication", "mental_state", "causation",
+    "movement", "intentionality", "perception", "epistemic",
+)
+_ABSTRACTION_LEVELS = ("descriptive_action", "interpretive_action", "state")
+
+
+def _annotation_counts(segment: dict, category: str) -> dict:
+    """Occurrence counts by value prefix; _values() deduplicates."""
+    counts: dict = {}
+    annotations = segment.get("annotations", [])
+    if not isinstance(annotations, list):
+        return counts
+    for ann in annotations:
+        if (
+            isinstance(ann, dict)
+            and ann.get("category") == category
+            and isinstance(ann.get("value"), str)
+            and ":" in ann["value"]
+        ):
+            prefix = ann["value"].split(":", 1)[0]
+            counts[prefix] = counts.get(prefix, 0) + 1
+    return counts
+
+
+def _stylometry_layer(prose: list, directive_family: bool) -> dict:
+    """Action verbs + pronoun distancing, observed/inferred/unknown.
+
+    Counts are textual positioning only. Pronoun distribution is
+    never converted into a deception, trauma, diagnosis, or
+    credibility reading: genre convention, fictional framing,
+    emotion regulation, audience, and ordinary focus on other
+    people produce the same distributions. Directive genre is
+    not assessed: omitted actors and second-person address are
+    the convention of the form.
+    """
+    if directive_family:
+        return {
+            "status": "not_assessed",
+            "genre_gate": "suppressed_directive",
+            "observed": None,
+            "inferred": [],
+            "unknown": [
+                "Pronoun and action-verb distribution: not assessed "
+                "— directive genre, where omitted actors are the "
+                "convention of the form.",
+            ],
+        }
+    pronouns = {name: 0 for name in _PRONOUN_CLASSES}
+    verbs = {name: 0 for name in _VERB_CATEGORIES}
+    abstraction = {name: 0 for name in _ABSTRACTION_LEVELS}
+    displaced = 0
+    experiencer = 0
+    for segment in prose:
+        seg_pronouns = _annotation_counts(segment, "pronoun_reference")
+        for name in pronouns:
+            pronouns[name] += seg_pronouns.get(name, 0)
+        seg_verbs = _annotation_counts(segment, "verb_semantics")
+        for name in verbs:
+            verbs[name] += seg_verbs.get(name, 0)
+        seg_abs = _annotation_counts(segment, "verb_abstraction")
+        for name in abstraction:
+            abstraction[name] += seg_abs.get(name, 0)
+        action = (
+            seg_abs.get("descriptive_action", 0)
+            + seg_abs.get("interpretive_action", 0)
+        )
+        first_person = (
+            seg_pronouns.get("first_person_singular", 0)
+            + seg_pronouns.get("first_person_plural", 0)
+        )
+        if seg_pronouns.get("third_person", 0) and action and not first_person:
+            displaced += 1
+        if "experiencer" in _values(segment, "agency"):
+            experiencer += 1
+    total_pronouns = sum(pronouns.values())
+
+    def share(name):
+        if not total_pronouns:
+            return None
+        # Integer half-even rounding so Python and JS agree exactly
+        # on tie cases (float round() acts on binary representation).
+        numerator = pronouns[name] * 10000
+        quotient, remainder = divmod(numerator, total_pronouns)
+        if 2 * remainder > total_pronouns or (
+            2 * remainder == total_pronouns and quotient % 2 == 1
+        ):
+            quotient += 1
+        return quotient / 10000
+
+    return {
+        "status": "assessed",
+        "genre_gate": "applied",
+        "observed": {
+            "prose_segments": len(prose),
+            "pronoun_counts": pronouns,
+            "pronoun_total": total_pronouns,
+            "first_person_singular_share_of_pronouns": share(
+                "first_person_singular"
+            ),
+            "third_person_share_of_pronouns": share("third_person"),
+            "action_verb_counts": verbs,
+            "verb_abstraction_counts": abstraction,
+            "third_person_action_segments": displaced,
+            "first_person_experiencer_segments": experiencer,
+        },
+        "inferred": [
+            "Pronoun distribution and verb abstraction describe how "
+            "the text positions actors and actions. Competing "
+            "explanations, ordinary first: genre convention and "
+            "audience; fictional or mythic framing, where action is "
+            "displaced into character (see "
+            "docs/fiction-myth-medium.md); emotion regulation, "
+            "where reduced first-person language is associated in "
+            "experiments with successful regulation; ordinary focus "
+            "on other people; and only among others, distancing "
+            "from the account. No explanation is selected.",
+        ],
+        "unknown": [
+            "Whether any distribution reflects deception, trauma, "
+            "diagnosis, sincerity, or credibility: unknown, and not "
+            "estimated. Within-person comparison under comparable "
+            "genre and audience would be needed before a shift "
+            "means anything at all.",
+        ],
+    }
+
+
 def _writing_profile(ingested: dict) -> dict:
     """Stacked strengths/weaknesses of the writing patterns.
 
@@ -458,6 +590,7 @@ def _writing_profile(ingested: dict) -> dict:
         "strengths": strengths,
         "weaknesses": weaknesses,
         "not_assessed": not_assessed,
+        "stylometry_layer": _stylometry_layer(prose, directive_family),
     }
 
 
@@ -1064,6 +1197,27 @@ def render_text(explanation: dict) -> str:
             lines.append(f"    - {item}")
         for item in profile.get("not_assessed", []):
             lines.append(f"  Not assessed: {item}")
+        layer = profile.get("stylometry_layer") or {}
+        if layer:
+            lines.append("  Stylometry layer (action verbs, pronouns):")
+            observed = layer.get("observed")
+            if observed:
+                lines.append(
+                    "    Observed: "
+                    f"{observed['pronoun_total']} pronouns "
+                    f"(first-person singular share "
+                    f"{observed['first_person_singular_share_of_pronouns']}, "
+                    f"third-person share "
+                    f"{observed['third_person_share_of_pronouns']}); "
+                    f"third-person-action segments "
+                    f"{observed['third_person_action_segments']} of "
+                    f"{observed['prose_segments']}; verb abstraction "
+                    f"{observed['verb_abstraction_counts']}."
+                )
+            for item in layer.get("inferred", []):
+                lines.append(f"    Inferred: {item}")
+            for item in layer.get("unknown", []):
+                lines.append(f"    Unknown: {item}")
         lines.append("")
     lines.append(explanation.get("limits", LIMITS))
     lines.append("")
