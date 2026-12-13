@@ -46,7 +46,9 @@ VERB_CATEGORIES = {
     "movement": {"entered", "left", "approached"},
     "intentionality": {"planned", "intended", "attempted"},
     "perception": {"saw", "heard", "noticed", "felt"},
-    "epistemic": {"learned", "discovered", "heard"},
+    # "heard" is added to epistemic only in the "heard that" context
+    # (see _verb_categories); listing it here double-counted bare heard.
+    "epistemic": {"learned", "discovered"},
 }
 
 # A verb can sit in more than one category by design (see the doc):
@@ -88,8 +90,9 @@ PRONOUN_CLASSES = {
         "he", "she", "they", "him", "her", "them", "his", "hers",
         "their", "theirs", "himself", "herself", "themselves", "themself",
         "he's", "she's", "they're", "they've", "they'll", "they'd",
+        "he'll", "she'll",
     },
-    "impersonal": {"it", "its", "itself", "it's", "one", "oneself"},
+    "impersonal": {"it", "its", "itself", "it's", "it'll", "one", "one's", "oneself"},
 }
 
 MODALITY_MARKERS = {
@@ -139,12 +142,25 @@ def _modality(segment):
     lower = segment.lower()
     found = set()
     for label, markers in MODALITY_MARKERS.items():
-        if any(m in lower for m in markers):
+        # Word boundaries: substring matching fired on "life" (if),
+        # "mighty" (might), and "unplanned" (planned).
+        if any(re.search(rf"\b{re.escape(m)}(?:n't)?\b", lower) for m in markers):
             found.add(label)
     return sorted(found)
 
 
 def _source_attribution(segment):
+    # Quoted firsthand is hearsay for this writer; hypothetical
+    # firsthand ("If I saw him tomorrow") claims no observation.
+    _speech = r"(said|told|reported|whispered|replied|added)"
+    if re.search(r"[\"“'][^\"”']*\b(I|we)\s+(saw|heard|noticed|felt)\b[^\"”']*[\"”']\s*,?\s*\w+\s+" + _speech + r"\b", segment, re.IGNORECASE):
+        return "hearsay claimed"
+    if re.search(r"\b\w+\s+" + _speech + r"\b[^\"“']*[\"“'][^\"”']*\b(I|we)\s+(saw|heard|noticed|felt)\b", segment, re.IGNORECASE):
+        return "hearsay claimed"
+    if re.match(r"\s*(what if|suppose)\b[^.!?]*\b(I|we)\s+(saw|heard|noticed|felt)\b", segment, re.IGNORECASE):
+        return "unknown"
+    if re.match(r"\s*if\b[^.!?]*\b(I|we)\s+(saw|heard|noticed|felt)\b[^.!?]*\b(tomorrow|would)\b", segment, re.IGNORECASE):
+        return "unknown"
     for pattern, label in SOURCE_PATTERNS:
         if pattern.search(segment):
             return label

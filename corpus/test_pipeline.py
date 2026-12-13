@@ -63,6 +63,34 @@ class AnnotateTests(unittest.TestCase):
     def test_bare_heard_is_perception(self):
         values = self._values("I heard the door close.", "verb_semantics")
         self.assertIn("perception:heard", values)
+        self.assertNotIn("epistemic:heard", values)
+
+    def test_modality_word_boundaries(self):
+        # Substring matching fired on life/mighty/unplanned (FP/FN eval).
+        self.assertEqual(self._values("Life is different.", "modality"), set())
+        self.assertEqual(self._values("The mighty river rose.", "modality"), set())
+        self.assertEqual(self._values("It was unplanned.", "modality"), set())
+        self.assertIn("possible", self._values("It might rain.", "modality"))
+        self.assertIn("possible", self._values("It couldn't rain.", "modality"))
+        self.assertIn("hypothetical", self._values("It wouldn't rain.", "modality"))
+
+    def test_quoted_and_hypothetical_firsthand_not_firsthand(self):
+        self.assertEqual(
+            self._values('"I saw him leave," she said.', "source_attribution"),
+            {"hearsay claimed"},
+        )
+        self.assertEqual(
+            self._values("If I saw him tomorrow, I would ask.", "source_attribution"),
+            {"unknown"},
+        )
+        self.assertEqual(
+            self._values('"I saw him leave," Mary said.', "source_attribution"),
+            {"hearsay claimed"},
+        )
+        self.assertEqual(
+            self._values('She said, "I saw him leave."', "source_attribution"),
+            {"hearsay claimed"},
+        )
 
     def test_evidential_status_never_inferred(self):
         values = self._values("I saw him leave.", "evidential_status")

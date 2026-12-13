@@ -1,0 +1,3692 @@
+{
+ "existing_genre": {
+  "n": 64,
+  "accuracy": 0.469,
+  "macro_F1": 0.418,
+  "per_class": {
+   "narrative": {
+    "TP": 4,
+    "FP": 15,
+    "FN": 4,
+    "precision": 0.211,
+    "recall": 0.5,
+    "F1": 0.296,
+    "TN": 41,
+    "accuracy": 0.703,
+    "specificity": 0.732,
+    "support": 8
+   },
+   "testimony": {
+    "TP": 2,
+    "FP": 2,
+    "FN": 6,
+    "precision": 0.5,
+    "recall": 0.25,
+    "F1": 0.333,
+    "TN": 54,
+    "accuracy": 0.875,
+    "specificity": 0.964,
+    "support": 8
+   },
+   "policy": {
+    "TP": 6,
+    "FP": 7,
+    "FN": 2,
+    "precision": 0.462,
+    "recall": 0.75,
+    "F1": 0.571,
+    "TN": 49,
+    "accuracy": 0.859,
+    "specificity": 0.875,
+    "support": 8
+   },
+   "procedure": {
+    "TP": 6,
+    "FP": 8,
+    "FN": 2,
+    "precision": 0.429,
+    "recall": 0.75,
+    "F1": 0.545,
+    "TN": 48,
+    "accuracy": 0.844,
+    "specificity": 0.857,
+    "support": 8
+   },
+   "instruction": {
+    "TP": 6,
+    "FP": 1,
+    "FN": 2,
+    "precision": 0.857,
+    "recall": 0.75,
+    "F1": 0.8,
+    "TN": 55,
+    "accuracy": 0.953,
+    "specificity": 0.982,
+    "support": 8
+   },
+   "argument": {
+    "TP": 0,
+    "FP": 0,
+    "FN": 8,
+    "precision": null,
+    "recall": 0.0,
+    "F1": null,
+    "TN": 56,
+    "accuracy": 0.875,
+    "specificity": 1.0,
+    "support": 8
+   },
+   "research": {
+    "TP": 0,
+    "FP": 0,
+    "FN": 8,
+    "precision": null,
+    "recall": 0.0,
+    "F1": null,
+    "TN": 56,
+    "accuracy": 0.875,
+    "specificity": 1.0,
+    "support": 8
+   },
+   "reflection": {
+    "TP": 6,
+    "FP": 1,
+    "FN": 2,
+    "precision": 0.857,
+    "recall": 0.75,
+    "F1": 0.8,
+    "TN": 55,
+    "accuracy": 0.953,
+    "specificity": 0.982,
+    "support": 8
+   }
+  },
+  "confusion": {
+   "argument->narrative": 1,
+   "argument->policy": 5,
+   "argument->reflection": 1,
+   "argument->testimony": 1,
+   "instruction->procedure": 2,
+   "narrative->policy": 1,
+   "narrative->procedure": 3,
+   "policy->procedure": 2,
+   "procedure->instruction": 1,
+   "procedure->narrative": 1,
+   "reflection->narrative": 1,
+   "reflection->testimony": 1,
+   "research->narrative": 6,
+   "research->policy": 1,
+   "research->procedure": 1,
+   "testimony->narrative": 6
+  },
+  "family": {
+   "n": 64,
+   "accuracy": 0.641,
+   "macro_F1": 0.552,
+   "per_class": {
+    "account": {
+     "TP": 12,
+     "FP": 11,
+     "FN": 4,
+     "precision": 0.522,
+     "recall": 0.75,
+     "F1": 0.615,
+     "TN": 37,
+     "accuracy": 0.766,
+     "specificity": 0.771,
+     "support": 16
+    },
+    "directive": {
+     "TP": 23,
+     "FP": 11,
+     "FN": 1,
+     "precision": 0.676,
+     "recall": 0.958,
+     "F1": 0.793,
+     "TN": 29,
+     "accuracy": 0.812,
+     "specificity": 0.725,
+     "support": 24
+    },
+    "exposition": {
+     "TP": 0,
+     "FP": 0,
+     "FN": 16,
+     "precision": null,
+     "recall": 0.0,
+     "F1": null,
+     "TN": 48,
+     "accuracy": 0.75,
+     "specificity": 1.0,
+     "support": 16
+    },
+    "reflection": {
+     "TP": 6,
+     "FP": 1,
+     "FN": 2,
+     "precision": 0.857,
+     "recall": 0.75,
+     "F1": 0.8,
+     "TN": 55,
+     "accuracy": 0.953,
+     "specificity": 0.982,
+     "support": 8
+    }
+   },
+   "confusion": {
+    "account->directive": 4,
+    "directive->account": 1,
+    "exposition->account": 8,
+    "exposition->directive": 7,
+    "exposition->reflection": 1,
+    "reflection->account": 2
+   }
+  },
+  "directive_gate_suppression": {
+   "TP": 23,
+   "FP": 11,
+   "FN": 1,
+   "precision": 0.676,
+   "recall": 0.958,
+   "F1": 0.793,
+   "TN": 29,
+   "accuracy": 0.812,
+   "specificity": 0.725
+  },
+  "confidence_strata": {
+   "low": "10/28",
+   "moderate": "20/36"
+  },
+  "mixed_flagged": 0,
+  "errors": [
+   {
+    "id": "narrative-3",
+    "truth": "narrative",
+    "pred": "procedure",
+    "confidence": "low",
+    "margin": 0.11,
+    "mixed": false,
+    "text": "She ran down the stairs, grabbed her coat from the hook, and pushed through the gate. The street was empty. Somewhere behind her a dog barked twice and then stopped, and she kept running toward the station."
+   },
+   {
+    "id": "narrative-6",
+    "truth": "narrative",
+    "pred": "policy",
+    "confidence": "moderate",
+    "margin": 0.27,
+    "mixed": false,
+    "text": "He opened the box and found photographs he had never seen. One showed his mother as a girl standing by a car. Another showed a house he did not recognise, with a garden full of tall sunflowers."
+   },
+   {
+    "id": "narrative-7",
+    "truth": "narrative",
+    "pred": "procedure",
+    "confidence": "low",
+    "margin": 0.03,
+    "mixed": false,
+    "text": "After dinner they walked along the canal and talked about the old days. She told him about the winter the water froze solid. He laughed and said he remembered skating there as a boy."
+   },
+   {
+    "id": "narrative-8",
+    "truth": "narrative",
+    "pred": "procedure",
+    "confidence": "low",
+    "margin": 0.12,
+    "mixed": false,
+    "text": "The letter arrived on Tuesday. She read it standing in the hallway, then sat down on the stairs and read it again more slowly, while the kettle boiled dry in the kitchen behind her."
+   },
+   {
+    "id": "testimony-1",
+    "truth": "testimony",
+    "pred": "narrative",
+    "confidence": "moderate",
+    "margin": 0.19,
+    "mixed": false,
+    "text": "I saw the man leave the building at about nine. I was standing across the street and I noticed he was carrying a red bag. I heard him say something to the driver before the car pulled away."
+   },
+   {
+    "id": "testimony-2",
+    "truth": "testimony",
+    "pred": "narrative",
+    "confidence": "moderate",
+    "margin": 0.19,
+    "mixed": false,
+    "text": "I was present when the argument started. I heard raised voices from the kitchen and I saw my brother push the chair back. I did not see anyone strike anyone else while I was in the room."
+   },
+   {
+    "id": "testimony-3",
+    "truth": "testimony",
+    "pred": "narrative",
+    "confidence": "moderate",
+    "margin": 0.23,
+    "mixed": false,
+    "text": "We arrived at the scene at approximately 14:20. I observed broken glass near the doorway. I noticed the alarm was sounding. I recorded the registration of the vehicle parked outside the premises."
+   },
+   {
+    "id": "testimony-5",
+    "truth": "testimony",
+    "pred": "narrative",
+    "confidence": "moderate",
+    "margin": 0.18,
+    "mixed": false,
+    "text": "I witnessed the collision from the pavement. The blue car entered the junction first. I heard the brakes, then the impact. I ran over and I saw the driver was conscious and speaking."
+   },
+   {
+    "id": "testimony-6",
+    "truth": "testimony",
+    "pred": "narrative",
+    "confidence": "moderate",
+    "margin": 0.33,
+    "mixed": false,
+    "text": "I was told by my manager that the meeting had been cancelled. I did not attend. I later heard from a colleague that people had gathered anyway, but I cannot confirm that myself."
+   },
+   {
+    "id": "testimony-7",
+    "truth": "testimony",
+    "pred": "narrative",
+    "confidence": "moderate",
+    "margin": 0.23,
+    "mixed": false,
+    "text": "I noticed the window was open when I returned home. I checked the rooms and I found my desk drawer disturbed. I called the police and I waited outside until they arrived."
+   },
+   {
+    "id": "policy-2",
+    "truth": "policy",
+    "pred": "procedure",
+    "confidence": "moderate",
+    "margin": 0.37,
+    "mixed": false,
+    "text": "- Revoke access immediately on termination\n- Rotate shared credentials quarterly\n- Document all exceptions in the register\n- Notify the security team of any suspected exposure"
+   },
+   {
+    "id": "policy-6",
+    "truth": "policy",
+    "pred": "procedure",
+    "confidence": "moderate",
+    "margin": 0.56,
+    "mixed": false,
+    "text": "- Keep records for seven years\n- Store backups off site\n- Review access lists monthly\n- Escalate breaches within one hour of discovery"
+   },
+   {
+    "id": "procedure-6",
+    "truth": "procedure",
+    "pred": "instruction",
+    "confidence": "moderate",
+    "margin": 0.57,
+    "mixed": false,
+    "text": "Open the settings panel and select network. Choose the wired connection and click configure. Enter the address provided by your administrator, then save and restart the interface to apply changes."
+   },
+   {
+    "id": "procedure-8",
+    "truth": "procedure",
+    "pred": "narrative",
+    "confidence": "low",
+    "margin": 0.0,
+    "mixed": false,
+    "text": "Rinse the filter under running water. Shake off excess water and leave it to dry fully. Refit the filter, close the housing, and run a short cycle to check for leaks."
+   },
+   {
+    "id": "instruction-1",
+    "truth": "instruction",
+    "pred": "procedure",
+    "confidence": "moderate",
+    "margin": 0.33,
+    "mixed": false,
+    "text": "Do not delete the logs. Keep them exactly as they are. Send a copy to the incident mailbox and wait for confirmation before you touch anything else on that machine today."
+   },
+   {
+    "id": "instruction-2",
+    "truth": "instruction",
+    "pred": "procedure",
+    "confidence": "moderate",
+    "margin": 0.34,
+    "mixed": false,
+    "text": "Rotate your credentials now. Use the password manager to generate the new secret. Confirm the old one no longer works, then update the shared vault entry for the team."
+   },
+   {
+    "id": "argument-1",
+    "truth": "argument",
+    "pred": "policy",
+    "confidence": "moderate",
+    "margin": 0.26,
+    "mixed": false,
+    "text": "The proposal should be rejected because it costs too much and delivers too little. Supporters claim it will save money, but their figures ignore maintenance. A cheaper alternative exists and deserves serious consideration first."
+   },
+   {
+    "id": "argument-2",
+    "truth": "argument",
+    "pred": "policy",
+    "confidence": "low",
+    "margin": 0.07,
+    "mixed": false,
+    "text": "Critics argue that the policy restricts freedom, yet the evidence shows it prevents real harm. The question is not whether regulation is perfect but whether the alternative is better. On that test the policy clearly wins."
+   },
+   {
+    "id": "argument-3",
+    "truth": "argument",
+    "pred": "policy",
+    "confidence": "low",
+    "margin": 0.06,
+    "mixed": false,
+    "text": "It is often said that markets self-correct, but this case shows the opposite. Without oversight, incentives reward the behaviour that caused the failure. Therefore some form of independent checking is necessary, not optional."
+   },
+   {
+    "id": "argument-4",
+    "truth": "argument",
+    "pred": "policy",
+    "confidence": "moderate",
+    "margin": 0.26,
+    "mixed": false,
+    "text": "The author's conclusion does not follow from the premises. Even if the first claim is true, the second needs independent support. Readers should therefore treat the argument as suggestive rather than decisive overall."
+   },
+   {
+    "id": "argument-5",
+    "truth": "argument",
+    "pred": "reflection",
+    "confidence": "low",
+    "margin": 0.05,
+    "mixed": false,
+    "text": "Some argue the book is overrated; I disagree. Its influence is measurable in every later work in the genre. Dismissing it because its style is dated confuses fashion with quality and misses the point entirely."
+   },
+   {
+    "id": "argument-6",
+    "truth": "argument",
+    "pred": "narrative",
+    "confidence": "low",
+    "margin": 0.0,
+    "mixed": false,
+    "text": "If we accept the premise, the conclusion is unavoidable. The premise, however, is exactly what needs proving. Circular reasoning of this kind persuades only those already convinced, which is why the debate stalls."
+   },
+   {
+    "id": "argument-7",
+    "truth": "argument",
+    "pred": "policy",
+    "confidence": "moderate",
+    "margin": 0.26,
+    "mixed": false,
+    "text": "The strongest objection is cost, but cost must be weighed against inaction. Doing nothing also has a price, and it falls on those least able to pay. That asymmetry should decide the matter."
+   },
+   {
+    "id": "argument-8",
+    "truth": "argument",
+    "pred": "testimony",
+    "confidence": "low",
+    "margin": 0.25,
+    "mixed": false,
+    "text": "Two explanations compete here. The first blames individual choices; the second points to structure. The data favour structure, because outcomes track incentives far more closely than they track stated intentions or effort."
+   },
+   {
+    "id": "research-1",
+    "truth": "research",
+    "pred": "procedure",
+    "confidence": "low",
+    "margin": 0.12,
+    "mixed": false,
+    "text": "Participants completed the task under two conditions. Reaction times were significantly faster in the primed condition. The effect remained after controlling for age, suggesting the manipulation influenced processing speed rather than general ability."
+   },
+   {
+    "id": "research-2",
+    "truth": "research",
+    "pred": "narrative",
+    "confidence": "low",
+    "margin": 0.0,
+    "mixed": false,
+    "text": "We analysed data from 412 respondents across three waves. Regression models indicate that income predicts satisfaction weakly once health is included. Confidence intervals are reported for all estimates in the supplementary table."
+   },
+   {
+    "id": "research-3",
+    "truth": "research",
+    "pred": "narrative",
+    "confidence": "low",
+    "margin": 0.0,
+    "mixed": false,
+    "text": "The sample comprised 96 adults recruited from the university panel. Measures included self-report scales and a behavioural task. Results show a moderate correlation between the two, consistent with previous findings in the literature."
+   },
+   {
+    "id": "research-4",
+    "truth": "research",
+    "pred": "narrative",
+    "confidence": "low",
+    "margin": 0.0,
+    "mixed": false,
+    "text": "Hypothesis one predicted an interaction between condition and expertise. The analysis found no significant interaction. Exploratory analyses suggest the effect is confined to novice participants, though this requires confirmatory replication with larger samples."
+   },
+   {
+    "id": "research-5",
+    "truth": "research",
+    "pred": "narrative",
+    "confidence": "low",
+    "margin": 0.0,
+    "mixed": false,
+    "text": "Data were collected over eighteen months at four sites. Missing values were imputed using multiple imputation. Sensitivity analyses produced substantively identical conclusions, indicating the findings are robust to the missing-data assumptions made."
+   },
+   {
+    "id": "research-6",
+    "truth": "research",
+    "pred": "policy",
+    "confidence": "low",
+    "margin": 0.07,
+    "mixed": false,
+    "text": "This study examines how framing affects choice. In a preregistered experiment, participants randomised to the gain frame chose the risky option less often. The authors discuss implications for policy communication and future research."
+   },
+   {
+    "id": "research-7",
+    "truth": "research",
+    "pred": "narrative",
+    "confidence": "low",
+    "margin": 0.0,
+    "mixed": false,
+    "text": "Meta-analysis of 23 studies yielded a pooled effect of 0.31. Heterogeneity was substantial. Moderator analyses suggest publication year and sample type account for part of the variation between studies included."
+   },
+   {
+    "id": "research-8",
+    "truth": "research",
+    "pred": "narrative",
+    "confidence": "low",
+    "margin": 0.0,
+    "mixed": false,
+    "text": "We report two experiments testing the proposed mechanism. Experiment one establishes the basic effect. Experiment two rules out the main alternative explanation by manipulating the mediator directly rather than measuring it."
+   },
+   {
+    "id": "reflection-1",
+    "truth": "reflection",
+    "pred": "testimony",
+    "confidence": "moderate",
+    "margin": 0.12,
+    "mixed": false,
+    "text": "I keep thinking about why that conversation stayed with me. Maybe it was not what she said but how tired I felt hearing it. I wonder whether I was looking for reassurance and calling it honesty."
+   },
+   {
+    "id": "reflection-7",
+    "truth": "reflection",
+    "pred": "narrative",
+    "confidence": "low",
+    "margin": 0.01,
+    "mixed": false,
+    "text": "What I miss is not the job but the people I ate lunch with. I did not expect that. The work itself I could take or leave, but those ordinary half hours turned out to matter."
+   }
+  ],
+  "repeated_to_200w_accuracy": 0.469,
+  "joined_8_same_genre": [
+   [
+    "narrative",
+    "narrative",
+    290
+   ],
+   [
+    "testimony",
+    "narrative",
+    275
+   ],
+   [
+    "policy",
+    "policy",
+    229
+   ],
+   [
+    "procedure",
+    "procedure",
+    255
+   ],
+   [
+    "instruction",
+    "instruction",
+    232
+   ],
+   [
+    "argument",
+    "policy",
+    269
+   ],
+   [
+    "research",
+    "narrative",
+    257
+   ],
+   [
+    "reflection",
+    "reflection",
+    289
+   ]
+  ]
+ },
+ "existing_source": {
+  "n": 60,
+  "accuracy": 0.65,
+  "macro_F1": 0.608,
+  "per_class": {
+   "firsthand claimed": {
+    "TP": 5,
+    "FP": 0,
+    "FN": 5,
+    "precision": 1.0,
+    "recall": 0.5,
+    "F1": 0.667,
+    "TN": 50,
+    "accuracy": 0.917,
+    "specificity": 1.0,
+    "support": 10
+   },
+   "hearsay claimed": {
+    "TP": 7,
+    "FP": 0,
+    "FN": 7,
+    "precision": 1.0,
+    "recall": 0.5,
+    "F1": 0.667,
+    "TN": 46,
+    "accuracy": 0.883,
+    "specificity": 1.0,
+    "support": 14
+   },
+   "inference": {
+    "TP": 3,
+    "FP": 0,
+    "FN": 9,
+    "precision": 1.0,
+    "recall": 0.25,
+    "F1": 0.4,
+    "TN": 48,
+    "accuracy": 0.85,
+    "specificity": 1.0,
+    "support": 12
+   },
+   "unknown": {
+    "TP": 24,
+    "FP": 21,
+    "FN": 0,
+    "precision": 0.533,
+    "recall": 1.0,
+    "F1": 0.696,
+    "TN": 15,
+    "accuracy": 0.65,
+    "specificity": 0.417,
+    "support": 24
+   }
+  },
+  "confusion": {
+   "firsthand claimed->unknown": 5,
+   "hearsay claimed->unknown": 7,
+   "inference->unknown": 9
+  },
+  "claimed_vs_unknown": {
+   "TP": 15,
+   "FP": 0,
+   "FN": 21,
+   "precision": 1.0,
+   "recall": 0.417,
+   "F1": 0.588,
+   "TN": 24,
+   "accuracy": 0.65,
+   "specificity": 1.0
+  }
+ },
+ "existing_agency_exhaustive_relabel": {
+  "n_segments": 60,
+  "exact_set_match": "31/60",
+  "per_label": {
+   "actor": {
+    "TP": 27,
+    "FP": 1,
+    "FN": 20,
+    "precision": 0.964,
+    "recall": 0.574,
+    "F1": 0.72,
+    "TN": 12,
+    "accuracy": 0.65,
+    "specificity": 0.923
+   },
+   "recipient": {
+    "TP": 14,
+    "FP": 2,
+    "FN": 1,
+    "precision": 0.875,
+    "recall": 0.933,
+    "F1": 0.903,
+    "TN": 43,
+    "accuracy": 0.95,
+    "specificity": 0.956
+   },
+   "experiencer": {
+    "TP": 7,
+    "FP": 1,
+    "FN": 7,
+    "precision": 0.875,
+    "recall": 0.5,
+    "F1": 0.636,
+    "TN": 45,
+    "accuracy": 0.867,
+    "specificity": 0.978
+   }
+  },
+  "micro": {
+   "TP": 48,
+   "FP": 4,
+   "FN": 28,
+   "precision": 0.923,
+   "recall": 0.632,
+   "F1": 0.75
+  }
+ },
+ "existing_modality_exhaustive_relabel": {
+  "n_segments": 60,
+  "exact_set_match": "54/60",
+  "per_label": {
+   "certain": {
+    "TP": 3,
+    "FP": 0,
+    "FN": 4,
+    "precision": 1.0,
+    "recall": 0.429,
+    "F1": 0.6,
+    "TN": 53,
+    "accuracy": 0.933,
+    "specificity": 1.0
+   },
+   "possible": {
+    "TP": 6,
+    "FP": 0,
+    "FN": 2,
+    "precision": 1.0,
+    "recall": 0.75,
+    "F1": 0.857,
+    "TN": 52,
+    "accuracy": 0.967,
+    "specificity": 1.0
+   },
+   "intended": {
+    "TP": 3,
+    "FP": 0,
+    "FN": 1,
+    "precision": 1.0,
+    "recall": 0.75,
+    "F1": 0.857,
+    "TN": 56,
+    "accuracy": 0.983,
+    "specificity": 1.0
+   },
+   "hypothetical": {
+    "TP": 3,
+    "FP": 0,
+    "FN": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "F1": 1.0,
+    "TN": 57,
+    "accuracy": 1.0,
+    "specificity": 1.0
+   }
+  },
+  "micro": {
+   "TP": 15,
+   "FP": 0,
+   "FN": 7,
+   "precision": 1.0,
+   "recall": 0.682,
+   "F1": 0.811
+  }
+ },
+ "existing_agency_errors": [
+  {
+   "text": "I watched him leave through the side gate.",
+   "truth": [
+    "actor",
+    "experiencer",
+    "recipient"
+   ],
+   "pred": [
+    "actor",
+    "recipient"
+   ]
+  },
+  {
+   "text": "My own eyes were on the register the whole time.",
+   "truth": [
+    "experiencer"
+   ],
+   "pred": []
+  },
+  {
+   "text": "Standing there, the whole argument unfolded in front of me.",
+   "truth": [
+    "experiencer"
+   ],
+   "pred": [
+    "recipient"
+   ]
+  },
+  {
+   "text": "I heard that he took the phone from the table.",
+   "truth": [
+    "actor"
+   ],
+   "pred": [
+    "actor",
+    "experiencer"
+   ]
+  },
+  {
+   "text": "Someone said the meeting had been cancelled.",
+   "truth": [
+    "actor"
+   ],
+   "pred": []
+  },
+  {
+   "text": "According to Sarah, he left before noon.",
+   "truth": [
+    "actor"
+   ],
+   "pred": []
+  },
+  {
+   "text": "My neighbor mentioned that the gate was left open.",
+   "truth": [
+    "actor"
+   ],
+   "pred": []
+  },
+  {
+   "text": "Word around the office is that the budget was cut.",
+   "truth": [
+    "actor"
+   ],
+   "pred": []
+  },
+  {
+   "text": "People are saying the manager resigned yesterday.",
+   "truth": [
+    "actor"
+   ],
+   "pred": []
+  },
+  {
+   "text": "I assumed she already knew about the change.",
+   "truth": [
+    "actor",
+    "experiencer"
+   ],
+   "pred": [
+    "actor"
+   ]
+  },
+  {
+   "text": "It seemed to me that he was avoiding the question.",
+   "truth": [
+    "experiencer"
+   ],
+   "pred": [
+    "recipient"
+   ]
+  },
+  {
+   "text": "Probably the package arrived while we were out.",
+   "truth": [
+    "actor"
+   ],
+   "pred": []
+  },
+  {
+   "text": "Rain fell on the roof throughout the night.",
+   "truth": [
+    "actor"
+   ],
+   "pred": []
+  },
+  {
+   "text": "She was pushed against the wall.",
+   "truth": [
+    "recipient"
+   ],
+   "pred": [
+    "actor"
+   ]
+  },
+  {
+   "text": "Obviously he took the phone.",
+   "truth": [
+    "actor"
+   ],
+   "pred": []
+  },
+  {
+   "text": "Undoubtedly she knew about it beforehand.",
+   "truth": [
+    "actor"
+   ],
+   "pred": []
+  },
+  {
+   "text": "Maybe he took the phone by mistake.",
+   "truth": [
+    "actor"
+   ],
+   "pred": []
+  },
+  {
+   "text": "Perhaps she left through the side gate.",
+   "truth": [
+    "actor"
+   ],
+   "pred": []
+  },
+  {
+   "text": "If he returns, we would ask him directly.",
+   "truth": [
+    "actor",
+    "recipient"
+   ],
+   "pred": [
+    "recipient"
+   ]
+  },
+  {
+   "text": "Someone said he might have borrowed the car.",
+   "truth": [
+    "actor"
+   ],
+   "pred": []
+  },
+  {
+   "text": "Someone said he took the car without asking.",
+   "truth": [
+    "actor"
+   ],
+   "pred": []
+  },
+  {
+   "text": "My neighbour mentioned the gate was open all night.",
+   "truth": [
+    "actor"
+   ],
+   "pred": []
+  },
+  {
+   "text": "Word is the manager resigned on Friday.",
+   "truth": [
+    "actor"
+   ],
+   "pred": []
+  },
+  {
+   "text": "I was standing there when the window broke.",
+   "truth": [
+    "actor",
+    "experiencer"
+   ],
+   "pred": [
+    "actor"
+   ]
+  },
+  {
+   "text": "We watched the car leave at midnight.",
+   "truth": [
+    "actor",
+    "experiencer"
+   ],
+   "pred": [
+    "actor"
+   ]
+  },
+  {
+   "text": "Someone told us the road was closed.",
+   "truth": [
+    "actor",
+    "recipient"
+   ],
+   "pred": [
+    "recipient"
+   ]
+  },
+  {
+   "text": "If the train is late, we will miss the meeting.",
+   "truth": [
+    "actor"
+   ],
+   "pred": []
+  },
+  {
+   "text": "The package arrived sometime during the night.",
+   "truth": [
+    "actor"
+   ],
+   "pred": []
+  },
+  {
+   "text": "My sister said she saw him near the station.",
+   "truth": [
+    "actor",
+    "recipient"
+   ],
+   "pred": [
+    "recipient"
+   ]
+  }
+ ],
+ "existing_modality_errors": [
+  {
+   "text": "He must have left early, given the empty desk.",
+   "truth": [
+    "certain"
+   ],
+   "pred": []
+  },
+  {
+   "text": "Obviously he took the phone.",
+   "truth": [
+    "certain"
+   ],
+   "pred": []
+  },
+  {
+   "text": "Undoubtedly she knew about it beforehand.",
+   "truth": [
+    "certain"
+   ],
+   "pred": []
+  },
+  {
+   "text": "Perhaps she left through the side gate.",
+   "truth": [
+    "possible"
+   ],
+   "pred": []
+  },
+  {
+   "text": "It seems the letter never arrived.",
+   "truth": [
+    "possible"
+   ],
+   "pred": []
+  },
+  {
+   "text": "Obviously the meeting was cancelled on purpose.",
+   "truth": [
+    "certain",
+    "intended"
+   ],
+   "pred": []
+  }
+ ],
+ "synthetic_source": {
+  "n": 60,
+  "accuracy": 0.433,
+  "macro_F1": 0.411,
+  "per_class": {
+   "firsthand claimed": {
+    "TP": 4,
+    "FP": 0,
+    "FN": 11,
+    "precision": 1.0,
+    "recall": 0.267,
+    "F1": 0.421,
+    "TN": 45,
+    "accuracy": 0.817,
+    "specificity": 1.0,
+    "support": 15
+   },
+   "hearsay claimed": {
+    "TP": 4,
+    "FP": 0,
+    "FN": 11,
+    "precision": 1.0,
+    "recall": 0.267,
+    "F1": 0.421,
+    "TN": 45,
+    "accuracy": 0.817,
+    "specificity": 1.0,
+    "support": 15
+   },
+   "inference": {
+    "TP": 3,
+    "FP": 0,
+    "FN": 12,
+    "precision": 1.0,
+    "recall": 0.2,
+    "F1": 0.333,
+    "TN": 45,
+    "accuracy": 0.8,
+    "specificity": 1.0,
+    "support": 15
+   },
+   "unknown": {
+    "TP": 15,
+    "FP": 34,
+    "FN": 0,
+    "precision": 0.306,
+    "recall": 1.0,
+    "F1": 0.469,
+    "TN": 11,
+    "accuracy": 0.433,
+    "specificity": 0.244,
+    "support": 15
+   }
+  },
+  "confusion": {
+   "firsthand claimed->unknown": 11,
+   "hearsay claimed->unknown": 11,
+   "inference->unknown": 12
+  },
+  "claimed_vs_unknown": {
+   "TP": 11,
+   "FP": 0,
+   "FN": 34,
+   "precision": 1.0,
+   "recall": 0.244,
+   "F1": 0.393,
+   "TN": 15,
+   "accuracy": 0.433,
+   "specificity": 1.0
+  },
+  "errors": [
+   {
+    "text": "We watched the gate close behind them.",
+    "truth": "firsthand claimed",
+    "pred": "unknown"
+   },
+   {
+    "text": "I was present when the alarm sounded.",
+    "truth": "firsthand claimed",
+    "pred": "unknown"
+   },
+   {
+    "text": "My own eyes were on the register the whole time.",
+    "truth": "firsthand claimed",
+    "pred": "unknown"
+   },
+   {
+    "text": "Standing in the doorway, I could see the whole room.",
+    "truth": "firsthand claimed",
+    "pred": "unknown"
+   },
+   {
+    "text": "I did not see anyone enter the building.",
+    "truth": "firsthand claimed",
+    "pred": "unknown"
+   },
+   {
+    "text": "The whole thing happened right in front of me.",
+    "truth": "firsthand claimed",
+    "pred": "unknown"
+   },
+   {
+    "text": "We observed the van circling the block.",
+    "truth": "firsthand claimed",
+    "pred": "unknown"
+   },
+   {
+    "text": "I remember the smell of smoke that night.",
+    "truth": "firsthand claimed",
+    "pred": "unknown"
+   },
+   {
+    "text": "She handed it to me while I stood there.",
+    "truth": "firsthand claimed",
+    "pred": "unknown"
+   },
+   {
+    "text": "I looked through the window and the room was empty.",
+    "truth": "firsthand claimed",
+    "pred": "unknown"
+   },
+   {
+    "text": "We were there when it started.",
+    "truth": "firsthand claimed",
+    "pred": "unknown"
+   },
+   {
+    "text": "According to the report, the gate was open.",
+    "truth": "hearsay claimed",
+    "pred": "unknown"
+   },
+   {
+    "text": "My neighbour mentioned the road was closed.",
+    "truth": "hearsay claimed",
+    "pred": "unknown"
+   },
+   {
+    "text": "Word is the manager resigned.",
+    "truth": "hearsay claimed",
+    "pred": "unknown"
+   },
+   {
+    "text": "People are saying the shop will close.",
+    "truth": "hearsay claimed",
+    "pred": "unknown"
+   },
+   {
+    "text": "My sister said she saw him near the station.",
+    "truth": "hearsay claimed",
+    "pred": "unknown"
+   },
+   {
+    "text": "The announcement stated that trains were delayed.",
+    "truth": "hearsay claimed",
+    "pred": "unknown"
+   },
+   {
+    "text": "Rumour has it that he resigned.",
+    "truth": "hearsay claimed",
+    "pred": "unknown"
+   },
+   {
+    "text": "He claimed the door was already open.",
+    "truth": "hearsay claimed",
+    "pred": "unknown"
+   },
+   {
+    "text": "She whispered to me that he had gone.",
+    "truth": "hearsay claimed",
+    "pred": "unknown"
+   },
+   {
+    "text": "They say the bridge is unsafe.",
+    "truth": "hearsay claimed",
+    "pred": "unknown"
+   },
+   {
+    "text": "A witness reported seeing a red car.",
+    "truth": "hearsay claimed",
+    "pred": "unknown"
+   },
+   {
+    "text": "It seems the letter never arrived.",
+    "truth": "inference",
+    "pred": "unknown"
+   },
+   {
+    "text": "He must have left early, given the empty desk.",
+    "truth": "inference",
+    "pred": "unknown"
+   },
+   {
+    "text": "Probably she planned it weeks ago.",
+    "truth": "inference",
+    "pred": "unknown"
+   },
+   {
+    "text": "Perhaps the train was delayed by snow.",
+    "truth": "inference",
+    "pred": "unknown"
+   },
+   {
+    "text": "Obviously the meeting was cancelled on purpose.",
+    "truth": "inference",
+    "pred": "unknown"
+   },
+   {
+    "text": "She might have taken the wrong train.",
+    "truth": "inference",
+    "pred": "unknown"
+   },
+   {
+    "text": "I suspect the lock was forced.",
+    "truth": "inference",
+    "pred": "unknown"
+   },
+   {
+    "text": "The empty desk suggests he left early.",
+    "truth": "inference",
+    "pred": "unknown"
+   },
+   {
+    "text": "Clearly someone had been in the room.",
+    "truth": "inference",
+    "pred": "unknown"
+   },
+   {
+    "text": "It looked as if he had left.",
+    "truth": "inference",
+    "pred": "unknown"
+   },
+   {
+    "text": "Maybe he borrowed the car.",
+    "truth": "inference",
+    "pred": "unknown"
+   },
+   {
+    "text": "Undoubtedly she knew beforehand.",
+    "truth": "inference",
+    "pred": "unknown"
+   }
+  ]
+ },
+ "synthetic_agency": {
+  "n_segments": 60,
+  "exact_set_match": "21/60",
+  "per_label": {
+   "actor": {
+    "TP": 27,
+    "FP": 0,
+    "FN": 23,
+    "precision": 1.0,
+    "recall": 0.54,
+    "F1": 0.701,
+    "TN": 10,
+    "accuracy": 0.617,
+    "specificity": 1.0
+   },
+   "recipient": {
+    "TP": 10,
+    "FP": 4,
+    "FN": 0,
+    "precision": 0.714,
+    "recall": 1.0,
+    "F1": 0.833,
+    "TN": 46,
+    "accuracy": 0.933,
+    "specificity": 0.92
+   },
+   "experiencer": {
+    "TP": 6,
+    "FP": 3,
+    "FN": 14,
+    "precision": 0.667,
+    "recall": 0.3,
+    "F1": 0.414,
+    "TN": 37,
+    "accuracy": 0.717,
+    "specificity": 0.925
+   }
+  },
+  "micro": {
+   "TP": 43,
+   "FP": 7,
+   "FN": 37,
+   "precision": 0.86,
+   "recall": 0.537,
+   "F1": 0.662
+  }
+ },
+ "synthetic_agency_errors": [
+  {
+   "text": "We watched the gate close behind them.",
+   "truth": [
+    "actor",
+    "experiencer"
+   ],
+   "pred": [
+    "actor",
+    "recipient"
+   ]
+  },
+  {
+   "text": "I was present when the alarm sounded.",
+   "truth": [
+    "actor",
+    "experiencer"
+   ],
+   "pred": [
+    "actor"
+   ]
+  },
+  {
+   "text": "My own eyes were on the register the whole time.",
+   "truth": [
+    "experiencer"
+   ],
+   "pred": []
+  },
+  {
+   "text": "Standing in the doorway, I could see the whole room.",
+   "truth": [
+    "actor",
+    "experiencer"
+   ],
+   "pred": []
+  },
+  {
+   "text": "I did not see anyone enter the building.",
+   "truth": [
+    "actor",
+    "experiencer"
+   ],
+   "pred": [
+    "actor"
+   ]
+  },
+  {
+   "text": "I noticed her hands shaking.",
+   "truth": [
+    "actor",
+    "experiencer"
+   ],
+   "pred": [
+    "actor",
+    "experiencer",
+    "recipient"
+   ]
+  },
+  {
+   "text": "The whole thing happened right in front of me.",
+   "truth": [
+    "experiencer"
+   ],
+   "pred": [
+    "recipient"
+   ]
+  },
+  {
+   "text": "I felt the floor shake under us.",
+   "truth": [
+    "actor",
+    "experiencer"
+   ],
+   "pred": [
+    "actor",
+    "experiencer",
+    "recipient"
+   ]
+  },
+  {
+   "text": "We observed the van circling the block.",
+   "truth": [
+    "actor",
+    "experiencer"
+   ],
+   "pred": [
+    "actor"
+   ]
+  },
+  {
+   "text": "I remember the smell of smoke that night.",
+   "truth": [
+    "actor",
+    "experiencer"
+   ],
+   "pred": [
+    "actor"
+   ]
+  },
+  {
+   "text": "She handed it to me while I stood there.",
+   "truth": [
+    "actor",
+    "experiencer",
+    "recipient"
+   ],
+   "pred": [
+    "actor",
+    "recipient"
+   ]
+  },
+  {
+   "text": "I looked through the window and the room was empty.",
+   "truth": [
+    "actor",
+    "experiencer"
+   ],
+   "pred": [
+    "actor"
+   ]
+  },
+  {
+   "text": "We were there when it started.",
+   "truth": [
+    "actor",
+    "experiencer"
+   ],
+   "pred": [
+    "actor"
+   ]
+  },
+  {
+   "text": "My neighbour mentioned the road was closed.",
+   "truth": [
+    "actor"
+   ],
+   "pred": []
+  },
+  {
+   "text": "Word is the manager resigned.",
+   "truth": [
+    "actor"
+   ],
+   "pred": []
+  },
+  {
+   "text": "People are saying the shop will close.",
+   "truth": [
+    "actor"
+   ],
+   "pred": []
+  },
+  {
+   "text": "\"I saw him leave,\" she said.",
+   "truth": [
+    "actor",
+    "recipient"
+   ],
+   "pred": [
+    "experiencer",
+    "recipient"
+   ]
+  },
+  {
+   "text": "My sister said she saw him near the station.",
+   "truth": [
+    "actor",
+    "recipient"
+   ],
+   "pred": [
+    "recipient"
+   ]
+  },
+  {
+   "text": "I heard that the meeting had moved.",
+   "truth": [
+    "actor"
+   ],
+   "pred": [
+    "actor",
+    "experiencer"
+   ]
+  },
+  {
+   "text": "The announcement stated that trains were delayed.",
+   "truth": [
+    "actor"
+   ],
+   "pred": []
+  },
+  {
+   "text": "Rumour has it that he resigned.",
+   "truth": [
+    "actor"
+   ],
+   "pred": []
+  },
+  {
+   "text": "Someone told us the road was closed.",
+   "truth": [
+    "actor",
+    "recipient"
+   ],
+   "pred": [
+    "recipient"
+   ]
+  },
+  {
+   "text": "A witness reported seeing a red car.",
+   "truth": [
+    "actor"
+   ],
+   "pred": []
+  },
+  {
+   "text": "Probably she planned it weeks ago.",
+   "truth": [
+    "actor"
+   ],
+   "pred": []
+  },
+  {
+   "text": "Perhaps the train was delayed by snow.",
+   "truth": [
+    "actor"
+   ],
+   "pred": []
+  },
+  {
+   "text": "I suspect the lock was forced.",
+   "truth": [
+    "actor",
+    "experiencer"
+   ],
+   "pred": [
+    "actor"
+   ]
+  },
+  {
+   "text": "The empty desk suggests he left early.",
+   "truth": [
+    "actor"
+   ],
+   "pred": []
+  },
+  {
+   "text": "Clearly someone had been in the room.",
+   "truth": [
+    "actor"
+   ],
+   "pred": []
+  },
+  {
+   "text": "I assumed she already knew.",
+   "truth": [
+    "actor",
+    "experiencer"
+   ],
+   "pred": [
+    "actor"
+   ]
+  },
+  {
+   "text": "It looked as if he had left.",
+   "truth": [
+    "actor"
+   ],
+   "pred": []
+  },
+  {
+   "text": "Maybe he borrowed the car.",
+   "truth": [
+    "actor"
+   ],
+   "pred": []
+  },
+  {
+   "text": "Undoubtedly she knew beforehand.",
+   "truth": [
+    "actor"
+   ],
+   "pred": []
+  },
+  {
+   "text": "Rain fell on the roof all night.",
+   "truth": [
+    "actor"
+   ],
+   "pred": []
+  },
+  {
+   "text": "Maria grabbed the keys from the table.",
+   "truth": [
+    "actor"
+   ],
+   "pred": []
+  },
+  {
+   "text": "If I saw him tomorrow, I would tell you.",
+   "truth": [
+    "actor",
+    "recipient"
+   ],
+   "pred": [
+    "experiencer",
+    "recipient"
+   ]
+  },
+  {
+   "text": "Did you see him leave?",
+   "truth": [
+    "actor",
+    "recipient"
+   ],
+   "pred": [
+    "recipient"
+   ]
+  },
+  {
+   "text": "I see your point about the budget.",
+   "truth": [
+    "actor",
+    "experiencer"
+   ],
+   "pred": [
+    "actor"
+   ]
+  },
+  {
+   "text": "A mighty river flooded the town.",
+   "truth": [
+    "actor"
+   ],
+   "pred": []
+  },
+  {
+   "text": "The unplanned outage lasted an hour.",
+   "truth": [
+    "actor"
+   ],
+   "pred": []
+  }
+ ],
+ "synthetic_modality": {
+  "n_segments": 60,
+  "exact_set_match": "52/60",
+  "per_label": {
+   "certain": {
+    "TP": 2,
+    "FP": 0,
+    "FN": 3,
+    "precision": 1.0,
+    "recall": 0.4,
+    "F1": 0.571,
+    "TN": 55,
+    "accuracy": 0.95,
+    "specificity": 1.0
+   },
+   "possible": {
+    "TP": 3,
+    "FP": 1,
+    "FN": 4,
+    "precision": 0.75,
+    "recall": 0.429,
+    "F1": 0.545,
+    "TN": 52,
+    "accuracy": 0.917,
+    "specificity": 0.981
+   },
+   "intended": {
+    "TP": 2,
+    "FP": 0,
+    "FN": 1,
+    "precision": 1.0,
+    "recall": 0.667,
+    "F1": 0.8,
+    "TN": 57,
+    "accuracy": 0.983,
+    "specificity": 1.0
+   },
+   "hypothetical": {
+    "TP": 2,
+    "FP": 1,
+    "FN": 0,
+    "precision": 0.667,
+    "recall": 1.0,
+    "F1": 0.8,
+    "TN": 57,
+    "accuracy": 0.983,
+    "specificity": 0.983
+   }
+  },
+  "micro": {
+   "TP": 9,
+   "FP": 2,
+   "FN": 8,
+   "precision": 0.818,
+   "recall": 0.529,
+   "F1": 0.643
+  }
+ },
+ "synthetic_modality_errors": [
+  {
+   "text": "Standing in the doorway, I could see the whole room.",
+   "truth": [],
+   "pred": [
+    "possible"
+   ]
+  },
+  {
+   "text": "It seems the letter never arrived.",
+   "truth": [
+    "possible"
+   ],
+   "pred": []
+  },
+  {
+   "text": "He must have left early, given the empty desk.",
+   "truth": [
+    "certain"
+   ],
+   "pred": []
+  },
+  {
+   "text": "Perhaps the train was delayed by snow.",
+   "truth": [
+    "possible"
+   ],
+   "pred": []
+  },
+  {
+   "text": "Obviously the meeting was cancelled on purpose.",
+   "truth": [
+    "certain",
+    "intended"
+   ],
+   "pred": []
+  },
+  {
+   "text": "The empty desk suggests he left early.",
+   "truth": [
+    "possible"
+   ],
+   "pred": []
+  },
+  {
+   "text": "It looked as if he had left.",
+   "truth": [
+    "possible"
+   ],
+   "pred": [
+    "hypothetical"
+   ]
+  },
+  {
+   "text": "Undoubtedly she knew beforehand.",
+   "truth": [
+    "certain"
+   ],
+   "pred": []
+  }
+ ],
+ "synthetic_pronoun_counts": {
+  "n_segments": 30,
+  "exact_segment_match": "29/30",
+  "mean_abs_count_error_per_segment_all_classes": 0.033,
+  "per_class": {
+   "fps": {
+    "TP": 12,
+    "FP": 0,
+    "FN": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "F1": 1.0
+   },
+   "fpp": {
+    "TP": 10,
+    "FP": 0,
+    "FN": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "F1": 1.0
+   },
+   "sp": {
+    "TP": 6,
+    "FP": 0,
+    "FN": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "F1": 1.0
+   },
+   "tp": {
+    "TP": 33,
+    "FP": 0,
+    "FN": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "F1": 1.0
+   },
+   "imp": {
+    "TP": 10,
+    "FP": 1,
+    "FN": 0,
+    "precision": 0.909,
+    "recall": 1.0,
+    "F1": 0.952
+   }
+  },
+  "micro": {
+   "TP": 71,
+   "FP": 1,
+   "FN": 0,
+   "precision": 0.986,
+   "recall": 1.0,
+   "F1": 0.993
+  },
+  "errors": [
+   {
+    "text": "One day, one of them left.",
+    "truth": {
+     "imp": 1,
+     "tp": 1
+    },
+    "pred": {
+     "imp": 2,
+     "tp": 1
+    }
+   }
+  ]
+ },
+ "synthetic_verb_semantics_counts": {
+  "n_segments": 30,
+  "exact_segment_match": "16/30",
+  "mean_abs_count_error_per_segment_all_classes": 1.1,
+  "per_class": {
+   "phys": {
+    "TP": 7,
+    "FP": 0,
+    "FN": 9,
+    "precision": 1.0,
+    "recall": 0.438,
+    "F1": 0.609
+   },
+   "comm": {
+    "TP": 1,
+    "FP": 0,
+    "FN": 9,
+    "precision": 1.0,
+    "recall": 0.1,
+    "F1": 0.182
+   },
+   "mental": {
+    "TP": 3,
+    "FP": 0,
+    "FN": 4,
+    "precision": 1.0,
+    "recall": 0.429,
+    "F1": 0.6
+   },
+   "caus": {
+    "TP": 4,
+    "FP": 0,
+    "FN": 2,
+    "precision": 1.0,
+    "recall": 0.667,
+    "F1": 0.8
+   },
+   "move": {
+    "TP": 6,
+    "FP": 1,
+    "FN": 5,
+    "precision": 0.857,
+    "recall": 0.545,
+    "F1": 0.667
+   },
+   "intent": {
+    "TP": 3,
+    "FP": 0,
+    "FN": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "F1": 1.0
+   },
+   "perc": {
+    "TP": 4,
+    "FP": 2,
+    "FN": 1,
+    "precision": 0.667,
+    "recall": 0.8,
+    "F1": 0.727
+   },
+   "epist": {
+    "TP": 3,
+    "FP": 0,
+    "FN": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "F1": 1.0
+   }
+  },
+  "micro": {
+   "TP": 31,
+   "FP": 3,
+   "FN": 30,
+   "precision": 0.912,
+   "recall": 0.508,
+   "F1": 0.653
+  },
+  "errors": [
+   {
+    "text": "I pushed him and she whispered to me.",
+    "truth": {
+     "phys": 1,
+     "comm": 1
+    },
+    "pred": {}
+   },
+   {
+    "text": "We are running toward them while you watch us.",
+    "truth": {
+     "move": 1,
+     "perc": 1
+    },
+    "pred": {}
+   },
+   {
+    "text": "He strikes the table, tells her a story, and thinks about it.",
+    "truth": {
+     "phys": 1,
+     "comm": 1,
+     "mental": 1
+    },
+    "pred": {}
+   },
+   {
+    "text": "The saw cut her felt hat on the left side.",
+    "truth": {
+     "phys": 1
+    },
+    "pred": {
+     "perc": 2,
+     "move": 1,
+     "phys": 1
+    }
+   },
+   {
+    "text": "She will grab it, force the door, and prevent a fall.",
+    "truth": {
+     "phys": 1,
+     "caus": 2
+    },
+    "pred": {}
+   },
+   {
+    "text": "He'll tell her himself when she's ready.",
+    "truth": {
+     "comm": 1
+    },
+    "pred": {}
+   },
+   {
+    "text": "Let's ask y'all whether we're ready.",
+    "truth": {
+     "comm": 1
+    },
+    "pred": {}
+   },
+   {
+    "text": "Do not touch my phone; you must not take it.",
+    "truth": {
+     "phys": 2
+    },
+    "pred": {}
+   },
+   {
+    "text": "The children were running, shouting, and chasing her.",
+    "truth": {
+     "move": 2,
+     "phys": 1,
+     "comm": 1
+    },
+    "pred": {}
+   },
+   {
+    "text": "I suspect, assume, and believe her.",
+    "truth": {
+     "mental": 3
+    },
+    "pred": {}
+   },
+   {
+    "text": "They say, mention, repeat, and threaten us.",
+    "truth": {
+     "comm": 4
+    },
+    "pred": {}
+   },
+   {
+    "text": "You and yours will follow theirs.",
+    "truth": {
+     "phys": 1
+    },
+    "pred": {}
+   },
+   {
+    "text": "She had been waiting when he arrived.",
+    "truth": {
+     "move": 1
+    },
+    "pred": {}
+   },
+   {
+    "text": "Tomorrow we are going to leave and she is going to follow.",
+    "truth": {
+     "phys": 2,
+     "move": 1
+    },
+    "pred": {}
+   }
+  ]
+ },
+ "synthetic_verb_abstraction_counts": {
+  "n_segments": 30,
+  "exact_segment_match": "16/30",
+  "mean_abs_count_error_per_segment_all_classes": 1.0,
+  "per_class": {
+   "desc": {
+    "TP": 8,
+    "FP": 0,
+    "FN": 12,
+    "precision": 1.0,
+    "recall": 0.4,
+    "F1": 0.571
+   },
+   "interp": {
+    "TP": 8,
+    "FP": 0,
+    "FN": 11,
+    "precision": 1.0,
+    "recall": 0.421,
+    "F1": 0.593
+   },
+   "state": {
+    "TP": 10,
+    "FP": 2,
+    "FN": 5,
+    "precision": 0.833,
+    "recall": 0.667,
+    "F1": 0.741
+   }
+  },
+  "micro": {
+   "TP": 26,
+   "FP": 2,
+   "FN": 28,
+   "precision": 0.929,
+   "recall": 0.481,
+   "F1": 0.634
+  },
+  "errors": [
+   {
+    "text": "I pushed him and she whispered to me.",
+    "truth": {
+     "desc": 1,
+     "interp": 1
+    },
+    "pred": {}
+   },
+   {
+    "text": "We are running toward them while you watch us.",
+    "truth": {
+     "desc": 1,
+     "state": 1
+    },
+    "pred": {}
+   },
+   {
+    "text": "He strikes the table, tells her a story, and thinks about it.",
+    "truth": {
+     "desc": 1,
+     "interp": 1,
+     "state": 1
+    },
+    "pred": {}
+   },
+   {
+    "text": "The saw cut her felt hat on the left side.",
+    "truth": {
+     "desc": 1
+    },
+    "pred": {
+     "state": 2,
+     "desc": 1
+    }
+   },
+   {
+    "text": "She will grab it, force the door, and prevent a fall.",
+    "truth": {
+     "desc": 1,
+     "interp": 2
+    },
+    "pred": {}
+   },
+   {
+    "text": "He'll tell her himself when she's ready.",
+    "truth": {
+     "interp": 1
+    },
+    "pred": {}
+   },
+   {
+    "text": "Let's ask y'all whether we're ready.",
+    "truth": {
+     "interp": 1
+    },
+    "pred": {}
+   },
+   {
+    "text": "Do not touch my phone; you must not take it.",
+    "truth": {
+     "desc": 2
+    },
+    "pred": {}
+   },
+   {
+    "text": "The children were running, shouting, and chasing her.",
+    "truth": {
+     "desc": 2,
+     "interp": 1
+    },
+    "pred": {}
+   },
+   {
+    "text": "I suspect, assume, and believe her.",
+    "truth": {
+     "state": 3
+    },
+    "pred": {}
+   },
+   {
+    "text": "They say, mention, repeat, and threaten us.",
+    "truth": {
+     "interp": 4
+    },
+    "pred": {}
+   },
+   {
+    "text": "You and yours will follow theirs.",
+    "truth": {
+     "desc": 1
+    },
+    "pred": {}
+   },
+   {
+    "text": "She had been waiting when he arrived.",
+    "truth": {
+     "desc": 1
+    },
+    "pred": {}
+   },
+   {
+    "text": "Tomorrow we are going to leave and she is going to follow.",
+    "truth": {
+     "desc": 2
+    },
+    "pred": {}
+   }
+  ]
+ },
+ "synthetic_tense": {
+  "n_segments": 30,
+  "exact_set_match": "15/30",
+  "per_label": {
+   "past": {
+    "TP": 7,
+    "FP": 0,
+    "FN": 11,
+    "precision": 1.0,
+    "recall": 0.389,
+    "F1": 0.56,
+    "TN": 12,
+    "accuracy": 0.633,
+    "specificity": 1.0
+   },
+   "future": {
+    "TP": 3,
+    "FP": 0,
+    "FN": 2,
+    "precision": 1.0,
+    "recall": 0.6,
+    "F1": 0.75,
+    "TN": 25,
+    "accuracy": 0.933,
+    "specificity": 1.0
+   },
+   "ongoing": {
+    "TP": 2,
+    "FP": 1,
+    "FN": 1,
+    "precision": 0.667,
+    "recall": 0.667,
+    "F1": 0.667,
+    "TN": 26,
+    "accuracy": 0.933,
+    "specificity": 0.963
+   }
+  },
+  "micro": {
+   "TP": 12,
+   "FP": 1,
+   "FN": 14,
+   "precision": 0.923,
+   "recall": 0.462,
+   "F1": 0.615
+  }
+ },
+ "synthetic_tense_errors": [
+  {
+   "text": "I pushed him and she whispered to me.",
+   "truth": [
+    "past"
+   ],
+   "pred": []
+  },
+  {
+   "text": "I heard that she learned the news.",
+   "truth": [
+    "past"
+   ],
+   "pred": []
+  },
+  {
+   "text": "I heard the bell and felt the cold air.",
+   "truth": [
+    "past"
+   ],
+   "pred": []
+  },
+  {
+   "text": "You planned, attempted, and intended the escape.",
+   "truth": [
+    "past"
+   ],
+   "pred": []
+  },
+  {
+   "text": "It's clear that it'll rain on us.",
+   "truth": [
+    "future"
+   ],
+   "pred": []
+  },
+  {
+   "text": "He'll tell her himself when she's ready.",
+   "truth": [
+    "future"
+   ],
+   "pred": []
+  },
+  {
+   "text": "Her brother followed them there.",
+   "truth": [
+    "past"
+   ],
+   "pred": []
+  },
+  {
+   "text": "I forced myself to help us.",
+   "truth": [
+    "past"
+   ],
+   "pred": []
+  },
+  {
+   "text": "I\u2019m sure she\u2019s told them it\u2019s hers.",
+   "truth": [
+    "past"
+   ],
+   "pred": []
+  },
+  {
+   "text": "We'd thought they'd believed us.",
+   "truth": [
+    "past"
+   ],
+   "pred": []
+  },
+  {
+   "text": "She noticed, realized, and discovered the error.",
+   "truth": [
+    "past"
+   ],
+   "pred": []
+  },
+  {
+   "text": "He caused, allowed, and prevented delays.",
+   "truth": [
+    "past"
+   ],
+   "pred": []
+  },
+  {
+   "text": "I myself saw myself in the mirror.",
+   "truth": [
+    "past"
+   ],
+   "pred": []
+  },
+  {
+   "text": "She had been waiting when he arrived.",
+   "truth": [
+    "ongoing",
+    "past"
+   ],
+   "pred": [
+    "past"
+   ]
+  },
+  {
+   "text": "Tomorrow we are going to leave and she is going to follow.",
+   "truth": [
+    "future"
+   ],
+   "pred": [
+    "future",
+    "ongoing"
+   ]
+  }
+ ],
+ "synthetic_pos_verb_tokens": {
+  "TP": 26,
+  "FP": 2,
+  "FN": 57,
+  "precision": 0.929,
+  "recall": 0.313,
+  "F1": 0.468
+ },
+ "synthetic_pos_errors": [
+  {
+   "text": "I pushed him and she whispered to me.",
+   "truth_verb_tokens": 2,
+   "pred": 0
+  },
+  {
+   "text": "We are running toward them while you watch us.",
+   "truth_verb_tokens": 3,
+   "pred": 0
+  },
+  {
+   "text": "He strikes the table, tells her a story, and thinks about it.",
+   "truth_verb_tokens": 3,
+   "pred": 0
+  },
+  {
+   "text": "The saw cut her felt hat on the left side.",
+   "truth_verb_tokens": 1,
+   "pred": 3
+  },
+  {
+   "text": "She will grab it, force the door, and prevent a fall.",
+   "truth_verb_tokens": 4,
+   "pred": 0
+  },
+  {
+   "text": "One keeps one's own counsel.",
+   "truth_verb_tokens": 1,
+   "pred": 0
+  },
+  {
+   "text": "It's clear that it'll rain on us.",
+   "truth_verb_tokens": 3,
+   "pred": 0
+  },
+  {
+   "text": "He'll tell her himself when she's ready.",
+   "truth_verb_tokens": 3,
+   "pred": 0
+  },
+  {
+   "text": "Let's ask y'all whether we're ready.",
+   "truth_verb_tokens": 3,
+   "pred": 0
+  },
+  {
+   "text": "I forced myself to help us.",
+   "truth_verb_tokens": 2,
+   "pred": 1
+  },
+  {
+   "text": "I\u2019m sure she\u2019s told them it\u2019s hers.",
+   "truth_verb_tokens": 4,
+   "pred": 1
+  },
+  {
+   "text": "We'd thought they'd believed us.",
+   "truth_verb_tokens": 4,
+   "pred": 2
+  },
+  {
+   "text": "Do not touch my phone; you must not take it.",
+   "truth_verb_tokens": 4,
+   "pred": 0
+  },
+  {
+   "text": "The children were running, shouting, and chasing her.",
+   "truth_verb_tokens": 4,
+   "pred": 0
+  },
+  {
+   "text": "I suspect, assume, and believe her.",
+   "truth_verb_tokens": 3,
+   "pred": 0
+  },
+  {
+   "text": "They say, mention, repeat, and threaten us.",
+   "truth_verb_tokens": 4,
+   "pred": 0
+  },
+  {
+   "text": "Her coat was hers; his was on him.",
+   "truth_verb_tokens": 2,
+   "pred": 0
+  },
+  {
+   "text": "You and yours will follow theirs.",
+   "truth_verb_tokens": 2,
+   "pred": 0
+  },
+  {
+   "text": "She had been waiting when he arrived.",
+   "truth_verb_tokens": 4,
+   "pred": 0
+  },
+  {
+   "text": "Tomorrow we are going to leave and she is going to follow.",
+   "truth_verb_tokens": 6,
+   "pred": 0
+  }
+ ],
+ "stylometry_aggregate": {
+  "observed": {
+   "prose_segments": 30,
+   "pronoun_counts": {
+    "first_person_singular": 12,
+    "first_person_plural": 10,
+    "second_person": 6,
+    "third_person": 33,
+    "impersonal": 11
+   },
+   "pronoun_total": 72,
+   "first_person_singular_share_of_pronouns": 0.1667,
+   "third_person_share_of_pronouns": 0.4583,
+   "action_verb_counts": {
+    "physical_action": 7,
+    "communication": 1,
+    "mental_state": 3,
+    "causation": 4,
+    "movement": 7,
+    "intentionality": 3,
+    "perception": 6,
+    "epistemic": 3
+   },
+   "verb_abstraction_counts": {
+    "descriptive_action": 8,
+    "interpretive_action": 8,
+    "state": 12
+   },
+   "third_person_action_segments": 5,
+   "first_person_experiencer_segments": 2
+  },
+  "hand_pronouns": {
+   "first_person_singular": 12,
+   "first_person_plural": 10,
+   "second_person": 6,
+   "third_person": 33,
+   "impersonal": 10
+  },
+  "hand_verbs": {
+   "physical_action": 16,
+   "communication": 10,
+   "mental_state": 7,
+   "causation": 6,
+   "movement": 11,
+   "intentionality": 3,
+   "perception": 5,
+   "epistemic": 3
+  },
+  "hand_abstraction": {
+   "descriptive_action": 20,
+   "interpretive_action": 19,
+   "state": 15
+  },
+  "hand_third_person_action_segments": 11
+ },
+ "directive_imperative_mood": {
+  "TP": 8,
+  "FP": 5,
+  "FN": 12,
+  "precision": 0.615,
+  "recall": 0.4,
+  "F1": 0.485,
+  "TN": 27,
+  "accuracy": 0.673,
+  "specificity": 0.844
+ },
+ "directive_function": {
+  "TP": 8,
+  "FP": 5,
+  "FN": 20,
+  "precision": 0.615,
+  "recall": 0.286,
+  "F1": 0.39,
+  "TN": 19,
+  "accuracy": 0.519,
+  "specificity": 0.792
+ },
+ "heading": {
+  "TP": 6,
+  "FP": 4,
+  "FN": 2,
+  "precision": 0.6,
+  "recall": 0.75,
+  "F1": 0.667,
+  "TN": 40,
+  "accuracy": 0.885,
+  "specificity": 0.909
+ },
+ "directive_errors": [
+  {
+   "text": "Don\u2019t touch the evidence.",
+   "imperative": 1,
+   "function": 1,
+   "pred_verb": ""
+  },
+  {
+   "text": "Stir the sauce gently.",
+   "imperative": 1,
+   "function": 1,
+   "pred_verb": ""
+  },
+  {
+   "text": "Preheat the oven to 200 degrees.",
+   "imperative": 1,
+   "function": 1,
+   "pred_verb": ""
+  },
+  {
+   "text": "Please send the report today.",
+   "imperative": 1,
+   "function": 1,
+   "pred_verb": ""
+  },
+  {
+   "text": "Click the blue button.",
+   "imperative": 1,
+   "function": 1,
+   "pred_verb": ""
+  },
+  {
+   "text": "Sign here.",
+   "imperative": 1,
+   "function": 1,
+   "pred_verb": ""
+  },
+  {
+   "text": "Read the instructions carefully.",
+   "imperative": 1,
+   "function": 1,
+   "pred_verb": ""
+  },
+  {
+   "text": "Call me when you arrive.",
+   "imperative": 1,
+   "function": 1,
+   "pred_verb": ""
+  },
+  {
+   "text": "Turn left at the lights.",
+   "imperative": 1,
+   "function": 1,
+   "pred_verb": ""
+  },
+  {
+   "text": "Add two cups of flour.",
+   "imperative": 1,
+   "function": 1,
+   "pred_verb": ""
+  },
+  {
+   "text": "Wait outside.",
+   "imperative": 1,
+   "function": 1,
+   "pred_verb": ""
+  },
+  {
+   "text": "Bring your passport.",
+   "imperative": 1,
+   "function": 1,
+   "pred_verb": ""
+  },
+  {
+   "text": "You must rotate keys.",
+   "imperative": 0,
+   "function": 1,
+   "pred_verb": ""
+  },
+  {
+   "text": "You should send the report.",
+   "imperative": 0,
+   "function": 1,
+   "pred_verb": ""
+  },
+  {
+   "text": "Staff must wear badges.",
+   "imperative": 0,
+   "function": 1,
+   "pred_verb": ""
+  },
+  {
+   "text": "All visitors are required to sign in.",
+   "imperative": 0,
+   "function": 1,
+   "pred_verb": ""
+  },
+  {
+   "text": "No smoking in the building.",
+   "imperative": 0,
+   "function": 1,
+   "pred_verb": ""
+  },
+  {
+   "text": "Passwords must be changed monthly.",
+   "imperative": 0,
+   "function": 1,
+   "pred_verb": ""
+  },
+  {
+   "text": "You need to submit the form.",
+   "imperative": 0,
+   "function": 1,
+   "pred_verb": ""
+  },
+  {
+   "text": "Everyone please remain seated.",
+   "imperative": 0,
+   "function": 1,
+   "pred_verb": ""
+  },
+  {
+   "text": "Never have I seen such a mess.",
+   "imperative": 0,
+   "function": 0,
+   "pred_verb": "have"
+  },
+  {
+   "text": "Always ready, she waited by the door.",
+   "imperative": 0,
+   "function": 0,
+   "pred_verb": "ready"
+  },
+  {
+   "text": "Check: the locks were secure.",
+   "imperative": 0,
+   "function": 0,
+   "pred_verb": "check"
+  },
+  {
+   "text": "Open doors let in the cold.",
+   "imperative": 0,
+   "function": 0,
+   "pred_verb": "open"
+  },
+  {
+   "text": "Close friends gathered at noon.",
+   "imperative": 0,
+   "function": 0,
+   "pred_verb": "close"
+  }
+ ],
+ "heading_errors": [
+  {
+   "text": "Rotate Credentials Now",
+   "truth": 0,
+   "pred": true
+  },
+  {
+   "text": "credential rotation",
+   "truth": 1,
+   "pred": false
+  },
+  {
+   "text": "Scope:",
+   "truth": 1,
+   "pred": false
+  },
+  {
+   "text": "Maria Walked Home",
+   "truth": 0,
+   "pred": true
+  },
+  {
+   "text": "The Committee Approved The Budget",
+   "truth": 0,
+   "pred": true
+  },
+  {
+   "text": "The Door Was Open",
+   "truth": 0,
+   "pred": true
+  }
+ ],
+ "synthetic_genre_single": {
+  "n": 24,
+  "accuracy": 0.625,
+  "macro_F1": 0.562,
+  "per_class": {
+   "narrative": {
+    "TP": 1,
+    "FP": 2,
+    "FN": 2,
+    "precision": 0.333,
+    "recall": 0.333,
+    "F1": 0.333,
+    "TN": 19,
+    "accuracy": 0.833,
+    "specificity": 0.905,
+    "support": 3
+   },
+   "testimony": {
+    "TP": 1,
+    "FP": 0,
+    "FN": 2,
+    "precision": 1.0,
+    "recall": 0.333,
+    "F1": 0.5,
+    "TN": 21,
+    "accuracy": 0.917,
+    "specificity": 1.0,
+    "support": 3
+   },
+   "policy": {
+    "TP": 3,
+    "FP": 2,
+    "FN": 0,
+    "precision": 0.6,
+    "recall": 1.0,
+    "F1": 0.75,
+    "TN": 19,
+    "accuracy": 0.917,
+    "specificity": 0.905,
+    "support": 3
+   },
+   "procedure": {
+    "TP": 3,
+    "FP": 3,
+    "FN": 0,
+    "precision": 0.5,
+    "recall": 1.0,
+    "F1": 0.667,
+    "TN": 18,
+    "accuracy": 0.875,
+    "specificity": 0.857,
+    "support": 3
+   },
+   "instruction": {
+    "TP": 3,
+    "FP": 0,
+    "FN": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "F1": 1.0,
+    "TN": 21,
+    "accuracy": 1.0,
+    "specificity": 1.0,
+    "support": 3
+   },
+   "argument": {
+    "TP": 0,
+    "FP": 0,
+    "FN": 3,
+    "precision": null,
+    "recall": 0.0,
+    "F1": null,
+    "TN": 21,
+    "accuracy": 0.875,
+    "specificity": 1.0,
+    "support": 3
+   },
+   "research": {
+    "TP": 1,
+    "FP": 0,
+    "FN": 2,
+    "precision": 1.0,
+    "recall": 0.333,
+    "F1": 0.5,
+    "TN": 21,
+    "accuracy": 0.917,
+    "specificity": 1.0,
+    "support": 3
+   },
+   "reflection": {
+    "TP": 3,
+    "FP": 2,
+    "FN": 0,
+    "precision": 0.6,
+    "recall": 1.0,
+    "F1": 0.75,
+    "TN": 19,
+    "accuracy": 0.917,
+    "specificity": 0.905,
+    "support": 3
+   }
+  },
+  "confusion": {
+   "argument->policy": 2,
+   "argument->reflection": 1,
+   "narrative->procedure": 2,
+   "research->procedure": 1,
+   "research->reflection": 1,
+   "testimony->narrative": 2
+  },
+  "family": {
+   "n": 24,
+   "accuracy": 0.708,
+   "macro_F1": 0.655,
+   "per_class": {
+    "account": {
+     "TP": 4,
+     "FP": 0,
+     "FN": 2,
+     "precision": 1.0,
+     "recall": 0.667,
+     "F1": 0.8,
+     "TN": 18,
+     "accuracy": 0.917,
+     "specificity": 1.0,
+     "support": 6
+    },
+    "directive": {
+     "TP": 9,
+     "FP": 5,
+     "FN": 0,
+     "precision": 0.643,
+     "recall": 1.0,
+     "F1": 0.783,
+     "TN": 10,
+     "accuracy": 0.792,
+     "specificity": 0.667,
+     "support": 9
+    },
+    "exposition": {
+     "TP": 1,
+     "FP": 0,
+     "FN": 5,
+     "precision": 1.0,
+     "recall": 0.167,
+     "F1": 0.286,
+     "TN": 18,
+     "accuracy": 0.792,
+     "specificity": 1.0,
+     "support": 6
+    },
+    "reflection": {
+     "TP": 3,
+     "FP": 2,
+     "FN": 0,
+     "precision": 0.6,
+     "recall": 1.0,
+     "F1": 0.75,
+     "TN": 19,
+     "accuracy": 0.917,
+     "specificity": 0.905,
+     "support": 3
+    }
+   },
+   "confusion": {
+    "account->directive": 2,
+    "exposition->directive": 3,
+    "exposition->reflection": 2
+   }
+  }
+ },
+ "synthetic_gate_suppression_all32": {
+  "TP": 10,
+  "FP": 7,
+  "FN": 0,
+  "precision": 0.588,
+  "recall": 1.0,
+  "F1": 0.741,
+  "TN": 15,
+  "accuracy": 0.781,
+  "specificity": 0.682
+ },
+ "synthetic_stylometry_not_assessed_vs_directive_truth": {
+  "TP": 10,
+  "FP": 7,
+  "FN": 0,
+  "precision": 0.588,
+  "recall": 1.0,
+  "F1": 0.741,
+  "TN": 15,
+  "accuracy": 0.781,
+  "specificity": 0.682
+ },
+ "synthetic_genre_errors": [
+  {
+   "id": "narr-1",
+   "truth": "narrative",
+   "pred": "procedure",
+   "family": "directive",
+   "confidence": "low",
+   "margin": 0.09,
+   "mixed": false,
+   "blocks": [
+    {
+     "index": 0,
+     "word_tokens": 55,
+     "primary": "procedure",
+     "score": 0.2,
+     "confidence": "low"
+    }
+   ],
+   "gates": {
+    "source_provenance": "suppressed",
+    "agency_omission": "suppressed",
+    "imperative_action": "applied"
+   },
+   "stylometry": "not_assessed",
+   "scores": [
+    {
+     "genre": "procedure",
+     "score": 0.2
+    },
+    {
+     "genre": "narrative",
+     "score": 0.11
+    },
+    {
+     "genre": "reflection",
+     "score": 0.11
+    }
+   ]
+  },
+  {
+   "id": "narr-3",
+   "truth": "narrative",
+   "pred": "procedure",
+   "family": "directive",
+   "confidence": "low",
+   "margin": 0.12,
+   "mixed": false,
+   "blocks": [
+    {
+     "index": 0,
+     "word_tokens": 52,
+     "primary": "procedure",
+     "score": 0.29,
+     "confidence": "low"
+    }
+   ],
+   "gates": {
+    "source_provenance": "suppressed",
+    "agency_omission": "suppressed",
+    "imperative_action": "applied"
+   },
+   "stylometry": "not_assessed",
+   "scores": [
+    {
+     "genre": "procedure",
+     "score": 0.29
+    },
+    {
+     "genre": "narrative",
+     "score": 0.17
+    },
+    {
+     "genre": "reflection",
+     "score": 0.17
+    }
+   ]
+  },
+  {
+   "id": "test-1",
+   "truth": "testimony",
+   "pred": "narrative",
+   "family": "account",
+   "confidence": "moderate",
+   "margin": 0.2,
+   "mixed": false,
+   "blocks": [
+    {
+     "index": 0,
+     "word_tokens": 53,
+     "primary": "narrative",
+     "score": 0.57,
+     "confidence": "moderate"
+    }
+   ],
+   "gates": {
+    "source_provenance": "applied",
+    "agency_omission": "applied",
+    "imperative_action": "applied"
+   },
+   "stylometry": "assessed",
+   "scores": [
+    {
+     "genre": "narrative",
+     "score": 0.57
+    },
+    {
+     "genre": "testimony",
+     "score": 0.52
+    },
+    {
+     "genre": "reflection",
+     "score": 0.37
+    }
+   ]
+  },
+  {
+   "id": "test-2",
+   "truth": "testimony",
+   "pred": "narrative",
+   "family": "account",
+   "confidence": "moderate",
+   "margin": 0.18,
+   "mixed": false,
+   "blocks": [
+    {
+     "index": 0,
+     "word_tokens": 48,
+     "primary": "narrative",
+     "score": 0.58,
+     "confidence": "moderate"
+    }
+   ],
+   "gates": {
+    "source_provenance": "applied",
+    "agency_omission": "applied",
+    "imperative_action": "applied"
+   },
+   "stylometry": "assessed",
+   "scores": [
+    {
+     "genre": "narrative",
+     "score": 0.58
+    },
+    {
+     "genre": "testimony",
+     "score": 0.52
+    },
+    {
+     "genre": "reflection",
+     "score": 0.4
+    }
+   ]
+  },
+  {
+   "id": "arg-1",
+   "truth": "argument",
+   "pred": "policy",
+   "family": "directive",
+   "confidence": "moderate",
+   "margin": 0.24,
+   "mixed": false,
+   "blocks": [
+    {
+     "index": 0,
+     "word_tokens": 52,
+     "primary": "policy",
+     "score": 0.47,
+     "confidence": "moderate"
+    }
+   ],
+   "gates": {
+    "source_provenance": "suppressed",
+    "agency_omission": "suppressed",
+    "imperative_action": "applied"
+   },
+   "stylometry": "not_assessed",
+   "scores": [
+    {
+     "genre": "policy",
+     "score": 0.47
+    },
+    {
+     "genre": "argument",
+     "score": 0.23
+    },
+    {
+     "genre": "instruction",
+     "score": 0.21
+    }
+   ]
+  },
+  {
+   "id": "arg-2",
+   "truth": "argument",
+   "pred": "policy",
+   "family": "directive",
+   "confidence": "moderate",
+   "margin": 0.44,
+   "mixed": false,
+   "blocks": [
+    {
+     "index": 0,
+     "word_tokens": 52,
+     "primary": "policy",
+     "score": 0.44,
+     "confidence": "moderate"
+    }
+   ],
+   "gates": {
+    "source_provenance": "suppressed",
+    "agency_omission": "suppressed",
+    "imperative_action": "applied"
+   },
+   "stylometry": "not_assessed",
+   "scores": [
+    {
+     "genre": "policy",
+     "score": 0.44
+    },
+    {
+     "genre": "procedure",
+     "score": 0.42
+    },
+    {
+     "genre": "instruction",
+     "score": 0.4
+    }
+   ]
+  },
+  {
+   "id": "arg-3",
+   "truth": "argument",
+   "pred": "reflection",
+   "family": "reflection",
+   "confidence": "low",
+   "margin": 0.09,
+   "mixed": false,
+   "blocks": [
+    {
+     "index": 0,
+     "word_tokens": 52,
+     "primary": "reflection",
+     "score": 0.17,
+     "confidence": "low"
+    }
+   ],
+   "gates": {
+    "source_provenance": "applied",
+    "agency_omission": "applied",
+    "imperative_action": "applied"
+   },
+   "stylometry": "assessed",
+   "scores": [
+    {
+     "genre": "reflection",
+     "score": 0.17
+    },
+    {
+     "genre": "narrative",
+     "score": 0.08
+    },
+    {
+     "genre": "testimony",
+     "score": 0.04
+    }
+   ]
+  },
+  {
+   "id": "res-1",
+   "truth": "research",
+   "pred": "procedure",
+   "family": "directive",
+   "confidence": "low",
+   "margin": 0.12,
+   "mixed": false,
+   "blocks": [
+    {
+     "index": 0,
+     "word_tokens": 51,
+     "primary": "procedure",
+     "score": 0.29,
+     "confidence": "low"
+    }
+   ],
+   "gates": {
+    "source_provenance": "suppressed",
+    "agency_omission": "suppressed",
+    "imperative_action": "applied"
+   },
+   "stylometry": "not_assessed",
+   "scores": [
+    {
+     "genre": "procedure",
+     "score": 0.29
+    },
+    {
+     "genre": "narrative",
+     "score": 0.17
+    },
+    {
+     "genre": "reflection",
+     "score": 0.17
+    }
+   ]
+  },
+  {
+   "id": "res-3",
+   "truth": "research",
+   "pred": "reflection",
+   "family": "reflection",
+   "confidence": "low",
+   "margin": 0.07,
+   "mixed": false,
+   "blocks": [
+    {
+     "index": 0,
+     "word_tokens": 48,
+     "primary": "reflection",
+     "score": 0.23,
+     "confidence": "low"
+    }
+   ],
+   "gates": {
+    "source_provenance": "applied",
+    "agency_omission": "applied",
+    "imperative_action": "applied"
+   },
+   "stylometry": "assessed",
+   "scores": [
+    {
+     "genre": "reflection",
+     "score": 0.23
+    },
+    {
+     "genre": "narrative",
+     "score": 0.16
+    },
+    {
+     "genre": "procedure",
+     "score": 0.15
+    }
+   ]
+  },
+  {
+   "id": "mix-2",
+   "truth": "mixed",
+   "pred": "narrative",
+   "family": "account",
+   "confidence": "moderate",
+   "margin": 0.18,
+   "mixed": false,
+   "blocks": [
+    {
+     "index": 0,
+     "word_tokens": 84,
+     "primary": "narrative",
+     "score": 0.57,
+     "confidence": "moderate"
+    }
+   ],
+   "gates": {
+    "source_provenance": "applied",
+    "agency_omission": "applied",
+    "imperative_action": "applied"
+   },
+   "stylometry": "assessed",
+   "scores": [
+    {
+     "genre": "narrative",
+     "score": 0.57
+    },
+    {
+     "genre": "testimony",
+     "score": 0.51
+    },
+    {
+     "genre": "reflection",
+     "score": 0.39
+    }
+   ]
+  },
+  {
+   "id": "mix-4",
+   "truth": "mixed",
+   "pred": "policy",
+   "family": "directive",
+   "confidence": "moderate",
+   "margin": 0.25,
+   "mixed": false,
+   "blocks": [
+    {
+     "index": 0,
+     "word_tokens": 48,
+     "primary": "policy",
+     "score": 0.38,
+     "confidence": "moderate"
+    },
+    {
+     "index": 1,
+     "word_tokens": 33,
+     "primary": "policy",
+     "score": 0.32,
+     "confidence": "low"
+    }
+   ],
+   "gates": {
+    "source_provenance": "suppressed",
+    "agency_omission": "suppressed",
+    "imperative_action": "applied"
+   },
+   "stylometry": "not_assessed",
+   "scores": [
+    {
+     "genre": "policy",
+     "score": 0.5
+    },
+    {
+     "genre": "procedure",
+     "score": 0.27
+    },
+    {
+     "genre": "argument",
+     "score": 0.25
+    }
+   ]
+  },
+  {
+   "id": "mix-5",
+   "truth": "mixed",
+   "pred": "instruction",
+   "family": "directive",
+   "confidence": "moderate",
+   "margin": 0.32,
+   "mixed": false,
+   "blocks": [
+    {
+     "index": 0,
+     "word_tokens": 41,
+     "primary": "instruction",
+     "score": 0.4,
+     "confidence": "moderate"
+    },
+    {
+     "index": 1,
+     "word_tokens": 41,
+     "primary": "procedure",
+     "score": 0.25,
+     "confidence": "low"
+    }
+   ],
+   "gates": {
+    "source_provenance": "suppressed",
+    "agency_omission": "suppressed",
+    "imperative_action": "applied"
+   },
+   "stylometry": "not_assessed",
+   "scores": [
+    {
+     "genre": "instruction",
+     "score": 0.4
+    },
+    {
+     "genre": "procedure",
+     "score": 0.14
+    },
+    {
+     "genre": "narrative",
+     "score": 0.08
+    }
+   ]
+  },
+  {
+   "id": "mix-7",
+   "truth": "mixed-directive",
+   "pred": "policy",
+   "family": "directive",
+   "confidence": "moderate",
+   "margin": 0.41,
+   "mixed": false,
+   "blocks": [
+    {
+     "index": 0,
+     "word_tokens": 33,
+     "primary": "policy",
+     "score": 0.67,
+     "confidence": "moderate"
+    },
+    {
+     "index": 1,
+     "word_tokens": 38,
+     "primary": "procedure",
+     "score": 0.62,
+     "confidence": "moderate"
+    }
+   ],
+   "gates": {
+    "source_provenance": "suppressed",
+    "agency_omission": "suppressed",
+    "imperative_action": "applied"
+   },
+   "stylometry": "not_assessed",
+   "scores": [
+    {
+     "genre": "policy",
+     "score": 0.65
+    },
+    {
+     "genre": "procedure",
+     "score": 0.65
+    },
+    {
+     "genre": "instruction",
+     "score": 0.53
+    }
+   ]
+  },
+  {
+   "id": "mix-8",
+   "truth": "mixed",
+   "pred": "testimony",
+   "family": "account",
+   "confidence": "moderate",
+   "margin": 0.35,
+   "mixed": false,
+   "blocks": [
+    {
+     "index": 0,
+     "word_tokens": 52,
+     "primary": "testimony",
+     "score": 0.4,
+     "confidence": "moderate"
+    },
+    {
+     "index": 1,
+     "word_tokens": 35,
+     "primary": "narrative",
+     "score": 0.58,
+     "confidence": "moderate"
+    }
+   ],
+   "gates": {
+    "source_provenance": "applied",
+    "agency_omission": "applied",
+    "imperative_action": "applied"
+   },
+   "stylometry": "assessed",
+   "scores": [
+    {
+     "genre": "testimony",
+     "score": 0.58
+    },
+    {
+     "genre": "narrative",
+     "score": 0.57
+    },
+    {
+     "genre": "reflection",
+     "score": 0.23
+    }
+   ]
+  }
+ ],
+ "synthetic_mixed_flag": {
+  "truth_mixed_flagged": 3,
+  "truth_mixed_total": 8,
+  "single_flagged_mixed": 0
+ },
+ "probes": {
+  "named_actor_account": {
+   "genre": "narrative",
+   "gates": {
+    "source_provenance": "applied",
+    "agency_omission": "applied",
+    "imperative_action": "applied"
+   },
+   "both_sides": {
+    "Segments whose information source could not be classified": 5,
+    "Segments with blurred or unclear agency": 4,
+    "Short, fragmented segments": 2
+   },
+   "profile_strengths": [
+    "No pattern strengths observed in this sample under the readings that apply to its genre."
+   ],
+   "profile_weaknesses": [
+    "Source unmarked in 5 of 5 prose segments: firsthand, hearsay, and inference cannot be separated there.",
+    "Agency blurred or absent in 5 of 5 prose segments: who did what is unclear there. Ordinary, trauma-consistent, and strategic-consistent explanations all remain open; see both sides.",
+    "2 short fragmented segment(s): connective detail a reader needs may be missing. Exhaustion, medium, and second language are ordinary causes."
+   ],
+   "stylometry_status": "assessed"
+  },
+  "complete_short_sentences": {
+   "genre": "narrative",
+   "gates": {
+    "source_provenance": "applied",
+    "agency_omission": "applied",
+    "imperative_action": "applied"
+   },
+   "both_sides": {
+    "Segments whose information source could not be classified": 3,
+    "Short, fragmented segments": 4
+   },
+   "profile_strengths": [
+    "Source marking present in 1 of 4 prose segments: how information was obtained is stated, which lets a reader weigh it.",
+    "Agency named in 4 of 4 prose segments: who acted is stated."
+   ],
+   "profile_weaknesses": [
+    "Source unmarked in 3 of 4 prose segments: firsthand, hearsay, and inference cannot be separated there.",
+    "4 short fragmented segment(s): connective detail a reader needs may be missing. Exhaustion, medium, and second language are ordinary causes."
+   ],
+   "stylometry_status": "assessed"
+  },
+  "normal_repetition": {
+   "genre": "procedure",
+   "gates": {
+    "source_provenance": "suppressed",
+    "agency_omission": "suppressed",
+    "imperative_action": "applied"
+   },
+   "both_sides": {
+    "Repeated words or phrases": 1
+   },
+   "profile_strengths": [
+    "No pattern strengths observed in this sample under the readings that apply to its genre."
+   ],
+   "profile_weaknesses": [
+    "No pattern weaknesses observed in this sample under the readings that apply to its genre."
+   ],
+   "stylometry_status": "not_assessed"
+  },
+  "directive_doc": {
+   "genre": "policy",
+   "gates": {
+    "source_provenance": "suppressed",
+    "agency_omission": "suppressed",
+    "imperative_action": "applied"
+   },
+   "both_sides": {
+    "Segments stated as directives (imperative, actor omitted by convention)": 20
+   },
+   "profile_strengths": [
+    "No pattern strengths observed in this sample under the readings that apply to its genre."
+   ],
+   "profile_weaknesses": [
+    "No pattern weaknesses observed in this sample under the readings that apply to its genre."
+   ],
+   "stylometry_status": "not_assessed"
+  },
+  "substring_modality": {
+   "genre": "narrative",
+   "gates": {
+    "source_provenance": "applied",
+    "agency_omission": "applied",
+    "imperative_action": "applied"
+   },
+   "both_sides": {
+    "Segments whose information source could not be classified": 3,
+    "Segments with blurred or unclear agency": 3,
+    "Short, fragmented segments": 1
+   },
+   "profile_strengths": [
+    "No pattern strengths observed in this sample under the readings that apply to its genre."
+   ],
+   "profile_weaknesses": [
+    "Source unmarked in 3 of 3 prose segments: firsthand, hearsay, and inference cannot be separated there.",
+    "Agency blurred or absent in 3 of 3 prose segments: who did what is unclear there. Ordinary, trauma-consistent, and strategic-consistent explanations all remain open; see both sides.",
+    "1 short fragmented segment(s): connective detail a reader needs may be missing. Exhaustion, medium, and second language are ordinary causes."
+   ],
+   "stylometry_status": "assessed"
+  },
+  "stored_genre_override": {
+   "gates_applied_source": "In 'I saw him leave yesterday.': no source claim was observed, and none is expected \u2014 this reads as a directive or policy statement, which does not make a provenance claim, so source attribution is not applied to it.",
+   "stylometry": "not_assessed",
+   "not_assessed": [
+    "Source marking: not assessed \u2014 directive genre, where source claims are not the form's job.",
+    "Agency omission: not assessed \u2014 directive genre, where the omitted actor is the convention of the form."
+   ]
+  }
+ },
+ "bridge_conformance": {
+  "cases": [
+   {
+    "case": "two layers possible",
+    "expected": "possible",
+    "got": "possible",
+    "pass": true
+   },
+   {
+    "case": "two layers low",
+    "expected": "low",
+    "got": "low",
+    "pass": true
+   },
+   {
+    "case": "same layer twice possible",
+    "expected": "low",
+    "got": "low",
+    "pass": true
+   },
+   {
+    "case": "support vs oppose",
+    "expected": "uncertain",
+    "got": "uncertain",
+    "pass": true
+   },
+   {
+    "case": "uncertain obs present",
+    "expected": "uncertain",
+    "got": "uncertain",
+    "pass": true
+   },
+   {
+    "case": "single possible",
+    "expected": "low",
+    "got": "low",
+    "pass": true
+   },
+   {
+    "case": "frequency 50 single layer",
+    "expected": "low",
+    "got": "low",
+    "pass": true
+   },
+   {
+    "case": "two possible + unclear low third layer",
+    "expected": "possible",
+    "got": "low",
+    "pass": false
+   },
+   {
+    "case": "opposes only two layers",
+    "expected": "low",
+    "got": "low",
+    "pass": true
+   },
+   {
+    "case": "unclear only",
+    "expected": "low",
+    "got": "low",
+    "pass": true
+   },
+   {
+    "case": "three layers possible",
+    "expected": "possible",
+    "got": "possible",
+    "pass": true
+   },
+   {
+    "case": "empty profile dimension",
+    "expected": "low",
+    "got": "low",
+    "pass": true
+   }
+  ],
+  "validation": [
+   {
+    "case": "unknown layer",
+    "raised": true,
+    "error": "unknown layer: 'nope'"
+   },
+   {
+    "case": "empty evidence",
+    "raised": true,
+    "error": "observation requires exact evidence, not an empty string"
+   },
+   {
+    "case": "bad confidence",
+    "raised": true,
+    "error": "unknown confidence: 'high'"
+   },
+   {
+    "case": "bad EALF dimension",
+    "raised": true,
+    "error": "EALF dimension must be one of ['stress', 'anger', 'fear', 'trauma-related expression', 'moral outrage', 'shame', 'grief'], not 'narcissism'"
+   },
+   {
+    "case": "frequency 0",
+    "raised": true,
+    "error": "frequency must be at least 1"
+   },
+   {
+    "case": "empty alternatives+context accepted",
+    "raised": false
+   }
+  ],
+  "pass": "11/12"
+ }
+}

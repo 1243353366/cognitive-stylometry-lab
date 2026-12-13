@@ -651,7 +651,8 @@ const VERB_CATEGORIES = {
   movement: ['entered', 'left', 'approached'],
   intentionality: ['planned', 'intended', 'attempted'],
   perception: ['saw', 'heard', 'noticed', 'felt'],
-  epistemic: ['learned', 'discovered', 'heard'],
+  // 'heard' joins epistemic only in 'heard that' context (verbCategories).
+  epistemic: ['learned', 'discovered'],
 };
 
 // Verb abstraction after Semin & Fiedler's linguistic category
@@ -681,8 +682,9 @@ const PRONOUN_CLASSES = {
     'he', 'she', 'they', 'him', 'her', 'them', 'his', 'hers',
     'their', 'theirs', 'himself', 'herself', 'themselves', 'themself',
     "he's", "she's", "they're", "they've", "they'll", "they'd",
+    "he'll", "she'll",
   ],
-  impersonal: ['it', 'its', 'itself', "it's", 'one', 'oneself'],
+  impersonal: ['it', 'its', 'itself', "it's", "it'll", 'one', "one's", 'oneself'],
 };
 
 const MODALITY_MARKERS = {
@@ -723,12 +725,26 @@ function modality(segment) {
   const lower = segment.toLowerCase();
   const found = new Set();
   for (const [label, markers] of Object.entries(MODALITY_MARKERS)) {
-    if (markers.some((marker) => lower.includes(marker))) found.add(label);
+    // Word boundaries: substring matching fired on life/mighty/unplanned.
+    if (markers.some((marker) => new RegExp(`\\b${marker}(?:n't)?\\b`).test(lower))) found.add(label);
   }
   return [...found].sort();
 }
 
 function sourceAttribution(segment) {
+  const speech = '(said|told|reported|whispered|replied|added)';
+  if (new RegExp(`["“'][^"”']*\\b(I|we)\\s+(saw|heard|noticed|felt)\\b[^"”']*["”']\\s*,?\\s*\\w+\\s+${speech}\\b`, 'i').test(segment)) {
+    return 'hearsay claimed';
+  }
+  if (new RegExp(`\\b\\w+\\s+${speech}\\b[^"“']*["“'][^"”']*\\b(I|we)\\s+(saw|heard|noticed|felt)\\b`, 'i').test(segment)) {
+    return 'hearsay claimed';
+  }
+  if (/^\s*(what if|suppose)\b[^.!?]*\b(I|we)\s+(saw|heard|noticed|felt)\b/i.test(segment)) {
+    return 'unknown';
+  }
+  if (/^\s*if\b[^.!?]*\b(I|we)\s+(saw|heard|noticed|felt)\b[^.!?]*\b(tomorrow|would)\b/i.test(segment)) {
+    return 'unknown';
+  }
   for (const [pattern, label] of SOURCE_PATTERNS) {
     if (pattern.test(segment)) return label;
   }

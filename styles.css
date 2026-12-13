@@ -886,6 +886,7 @@ textarea::placeholder {
   margin: 1rem 0;
   box-shadow: 0 0 0 3px rgb(181 137 0 / 25%);
 }
+.upload-copy .canary-badge p { color: inherit; }
 .canary-badge strong { letter-spacing: 0.02em; }
 .canary-badge code { font-weight: 700; }
 .canary-optin { display: block; min-height: 2.75rem; margin: 0.6rem 0; padding-block: 0.35rem; cursor: pointer; }
