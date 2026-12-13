@@ -64,3 +64,20 @@ Tests after fixes: corpus 43, screenshot 93, bridge 24,
 calibration 4, Node 46/46 (parity golden unchanged).
 
 Reproducible: `evaluation/fpfn_evaluate.py` + `evaluation/fpfn_datasets.py` + `evaluation/fpfn-report.md` + `evaluation/fpfn-results.json` (rerun post-fix; numbers above are pre-fix measurement, fixes regression-tested separately).
+
+## Pa11y htmlcs one-off (2026-12-12, second engine)
+
+Pa11y 10.0.0, `--runner htmlcs --standard WCAG2AA`, installed in
+`/tmp` only — **no permanent dependency added**. `index.html`:
+**0 errors** (errors-only run `[]`, exit 0); with warnings/notices:
+238 warnings / 68 notices, of which 231 are contrast
+"cannot determine" (Alpha/BgImage/Abs — transparency/gradient
+backgrounds htmlcs cannot resolve; axe likewise left 230 contrast
+nodes incomplete — both engines abstain on essentially the same
+nodes, so Pa11y gives NO contrast corroboration; only the canary
+badge ratios were computed, 12.40:1 light / 11.00:1 dark).
+Remaining warnings: H42×3 (meter bars, not headings — false
+positive) and H48×4 (CTA link groups; list markup arguable,
+warning only, not a WCAG failure). Notices are
+manual-check prompts. WAVE still UNTESTED (API key), deliberately
+not chased; redundancy did not earn a permanent dependency.
