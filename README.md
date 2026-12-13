@@ -297,9 +297,12 @@ because no PostgreSQL server is assumed.
 
 HTML and CSS are not gated locally (no Node project in this repo);
 they were checked with html-validate, stylelint, and axe on
-2026-12-08. Live-page checks (WAVE, the W3C HTML and CSS
-validators, PageSpeed Insights) run against the public Pages URL;
-they cannot run pre-commit.
+2026-12-08. Live-page checks (the W3C HTML and CSS validators, PageSpeed
+Insights) can run against the public Pages URL; they cannot run
+pre-commit. WAVE is deliberately not adopted (API key + network
+dependency; see docs/scope-and-test-quality.md redundancy rule) —
+axe + Pa11y htmlcs are the accessibility receipts, manual WAVE
+extension an on-demand human check only.
 
 ## Known limitations
 

@@ -1,8 +1,10 @@
 # Validation gate. Install once with `pip install pre-commit`, then
 # `pre-commit install`. Run everything with `pre-commit run --all-files`.
-# All hooks are free and open source. The live-page checks (WAVE, W3C
-# HTML/CSS validators, PageSpeed Insights) run against the public URL
-# after GitHub Pages is enabled; they cannot run pre-commit.
+# All hooks are free and open source. Live-page checks (W3C HTML/CSS
+# validators, PageSpeed Insights) can run against the public URL;
+# they cannot run pre-commit. WAVE deliberately not adopted (see
+# docs/scope-and-test-quality.md); Pa11y gate is optional/manual
+# (scripts/pa11y-gate.sh), not a hook.
 repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v6.0.0
