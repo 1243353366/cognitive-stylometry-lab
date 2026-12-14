@@ -327,3 +327,13 @@ extension an on-demand human check only.
 ---
 
 Thanks for reading. More of my work: [github.com/1243353366](https://github.com/1243353366).
+
+---
+
+Part of a connected body of work on evidence, amplification, and extraction:
+[Cage the Amplification](https://github.com/1243353366/cage-the-amplification) ·
+[Causation](https://github.com/1243353366/causation) ·
+[cognitive-stylometry-lab](https://github.com/1243353366/cognitive-stylometry-lab) ·
+[Lacuna](https://github.com/1243353366/lacuna-forensics) ·
+[one-pixel-tollbooth](https://github.com/1243353366/one-pixel-tollbooth) ·
+[aadi-forge](https://github.com/1243353366/aadi-forge)
